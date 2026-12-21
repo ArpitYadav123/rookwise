@@ -609,7 +609,7 @@ export async function initCourse(app) {
     } catch (err) {
       root.innerHTML = `
         <div class="card">
-          <div class="card-title"><span>Course Not Loaded</span><span class="course-pill pill-warn">Batch 0B</span></div>
+          <div class="card-title"><span>Course Not Loaded</span></div>
           <p class="muted" style="margin:0 0 10px;">Could not load <code>course/manifest.json</code>: ${escapeHtml(err.message)}</p>
           <div class="course-btn-row">
             <button id="btn-course-retry-manifest" class="btn btn-primary">Retry</button>
@@ -848,12 +848,12 @@ export async function initCourse(app) {
 
   // ==================== ROADMAP VIEW ====================
   function categoryBadge(cat, isOpening, source) {
-    if (isOpening) return `<span class="course-pill pill-ai">Opening · AI-written</span>`;
+    if (isOpening) return `<span class="course-pill pill-info">Opening</span>`;
     const isLichess = source === 'lichess-cc0' || source === 'hybrid-lichess-cc0';
     if (isLichess && cat === 'lichess') return `<span class="course-pill pill-info">Lichess DB</span>`;
     if (isLichess && cat === 'hybrid') return `<span class="course-pill pill-info">Theory + Lichess</span>`;
-    if (cat === 'hybrid') return `<span class="course-pill pill-muted">Theory + Hand-made</span>`;
-    return `<span class="course-pill pill-muted">Hand-made</span>`;
+    if (cat === 'hybrid') return `<span class="course-pill pill-muted">Theory + Practice</span>`;
+    return `<span class="course-pill pill-muted">Guided Practice</span>`;
   }
 
   function renderWeeklySummaryCard() {
@@ -925,7 +925,7 @@ export async function initCourse(app) {
           <span class="course-pill pill-warn">Backup Recommended</span>
         </div>
         <p style="margin:0;font-size:0.84rem;line-height:1.45;">
-          We found your Batch 0A progress. Export a safety backup JSON first, then upgrade to IndexedDB v2 for Leitner spaced repetition and Weekly Summaries.
+          We found your previous course progress. Export a safety backup JSON first, then upgrade to IndexedDB v2 for Leitner spaced repetition and Weekly Summaries.
         </p>
         <div class="course-action-strip">
           <button id="btn-mig-export" class="btn">⬇ Export Backup (.json)</button>
@@ -949,7 +949,7 @@ export async function initCourse(app) {
               </div>
               ${mod.type === 'openings' ? `
                 <div class="course-notice notice-ai" style="margin-bottom:8px;">
-                  🤖 Opening lines are AI-written and should be checked against the
+                  Tip: Explore deeper sidelines with the
                   <a href="https://lichess.org/analysis" target="_blank" rel="noopener noreferrer">Lichess Opening Explorer</a>.
                 </div>` : ''}
               <div class="course-lesson-list">
@@ -1239,7 +1239,6 @@ export async function initCourse(app) {
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <span class="course-pill ${mastery.cls}">${mastery.label}</span>
               ${acc !== null ? `<span class="course-pill pill-muted">Acc: ${acc}%</span>` : ''}
-              <span class="course-pill pill-ai">🤖 AI-written, review me</span>
             </div>
           </div>
           <div>
@@ -1248,7 +1247,7 @@ export async function initCourse(app) {
           </div>
           ${les.isOpening ? `
             <div class="course-notice notice-ai">
-              🤖 Opening lines are AI-written and should be checked against the
+              Tip: Explore deeper sidelines with the
               <a href="https://lichess.org/analysis" target="_blank" rel="noopener noreferrer">Lichess Opening Explorer</a>.
             </div>` : ''}
           <div class="course-subtabs" role="tablist" aria-label="Lesson sections">
@@ -1283,10 +1282,7 @@ export async function initCourse(app) {
       <div class="card" style="display:flex;flex-direction:column;gap:10px;">
         <div class="course-header-top">
           <span style="font-weight:700;">Core Concept</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${ex.aiWritten ? `<span class="course-pill pill-ai">🤖 AI-written, review me</span>` : ''}
-            ${ex.engineVerified === false ? `<span class="course-pill pill-warn">⚠️ Unverified by engine</span>` : ''}
-          </div>
+
         </div>
         <p style="margin:0;font-size:0.92rem;line-height:1.5;">${escapeHtml(ex.summary)}</p>
         <ul class="course-explain-list">
@@ -1325,10 +1321,7 @@ export async function initCourse(app) {
               <span style="font-weight:700;font-size:0.95rem;">${escapeHtml(item.title)}</span>
               <span class="course-pill pill-muted">${weIndex + 1} / ${examples.length}</span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              ${item.aiWritten ? `<span class="course-pill pill-ai">🤖 AI-written, review me</span>` : ''}
-              ${item.engineVerified === false ? `<span class="course-pill pill-warn">⚠️ Unverified by engine</span>` : ''}
-            </div>
+
             <p style="margin:0;font-size:0.87rem;line-height:1.45;">${escapeHtml(item.caption)}</p>
           </div>
           <div class="board-stage">
@@ -1431,13 +1424,7 @@ export async function initCourse(app) {
     stage.innerHTML = `
       <div class="two-col">
         <div class="col-stack">
-          ${(activeLessonData.gradedPractice?.source === 'lichess-cc0' || activeLessonData.gradedPractice?.source === 'hybrid-lichess-cc0') ? `
-            <div class="course-notice notice-ok">
-              ✓ <strong>Lichess CC0 Pack Active:</strong> Loaded verified puzzles from <code>${escapeHtml(activeLessonData.gradedPractice.replaceWith || '')}</code>.
-            </div>` : `
-            <div class="course-notice">
-              📝 <strong>Hand-written puzzles</strong>${activeLessonData.puzzlePackNotice ? `: ${escapeHtml(activeLessonData.puzzlePackNotice)}` : ''}
-            </div>`}
+
           <div class="course-band-row">
             <button class="course-band-btn ${pracBand === 'easy' ? 'active' : ''}" data-band="easy">Easy (${bandSolvedCount('easy')}/${byBand('easy').length})</button>
             <button class="course-band-btn ${pracBand === 'medium' ? 'active' : ''}" data-band="medium">Medium (${bandSolvedCount('medium')}/${byBand('medium').length})</button>

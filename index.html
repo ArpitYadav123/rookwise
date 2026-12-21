@@ -1200,7 +1200,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
           <div class="card">
             <div class="card-title">
               <span id="les-active-title">Select a Lesson</span>
-              <span class="ai-badge">🤖 AI-written, review me</span>
             </div>
             <p id="les-active-body" class="muted" style="margin:0 0 8px;"></p>
             <div id="les-ex-prompt" style="font-weight:600;font-size:0.9rem;"></div>
@@ -1328,12 +1327,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
         <div class="card">
           <div class="card-title">
             <span>App Version &amp; Cache</span>
-            <span class="status-pill" id="app-version-badge">v10</span>
+            <span class="status-pill" id="app-version-badge">v11</span>
           </div>
-          <p class="muted" style="margin-top:0;">RookWise PWA v10 (cache <code>rookwise-v21</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <p class="muted" style="margin-top:0;">RookWise PWA v11 (cache <code>rookwise-v22</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
+        </div>
+
+        <div class="card" id="about-course-card">
+          <div class="card-title">About the course</div>
+          <p class="muted" style="margin:0;line-height:1.5;">Lessons are written with AI assistance. Chess moves and lines were checked with python-chess and the Stockfish engine.</p>
         </div>
 
         <div class="card">
