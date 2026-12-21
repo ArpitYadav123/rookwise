@@ -1,6 +1,14 @@
-// RookWise Service Worker (GPL-3.0) — v3: Never caches failed engine responses
-const CACHE_NAME = 'rookwise-v3';
-const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest'];
+// RookWise Service Worker (GPL-3.0) — v21: Master v10 (Chess.com-inspired mobile PWA UI polish)
+const CACHE_NAME = 'rookwise-v21';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './course.css',
+  './course.js',
+  './course/manifest.json'
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -61,10 +69,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Network-first with cache fallback for same-origin app files (never cache errors)
+  // Network-first with cache fallback for same-origin app & course files (never cache errors or HTML 404s for non-HTML files)
   e.respondWith(
     fetch(e.request).then((res) => {
-      if (res.ok && res.status === 200) {
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const isNonHtmlAsset = /\.(js|css|json|wasm|svg|webmanifest)$/i.test(url.pathname);
+      if (res.ok && res.status === 200 && (!isNonHtmlAsset || !ct.includes('text/html'))) {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
       }

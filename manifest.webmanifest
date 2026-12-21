@@ -1,24 +1,17 @@
 {
-  "name": "RookWise \u2014 Personal Chess Coach",
+  "name": "RookWise — Personal Chess Coach",
   "short_name": "RookWise",
-  "description": "Free, self-hosted personal chess coaching PWA powered by Stockfish 19 and Chessground.",
-  "id": "./",
-  "scope": "./",
+  "description": "Free, self-hosted personal chess coaching PWA powered by Stockfish and Chessground.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#161512",
+  "orientation": "portrait",
   "theme_color": "#161512",
-  "orientation": "portrait-primary",
+  "background_color": "#161512",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23161512'/%3E%3Crect x='36' y='142' width='120' height='20' rx='6' fill='%23629924'/%3E%3Cpath d='M54 138 L66 78 L126 78 L138 138 Z' fill='%23629924'/%3E%3Cpath d='M48 36 H72 V54 H88 V36 H104 V54 H120 V36 H144 V72 H48 Z' fill='%23629924'/%3E%3Ccircle cx='96' cy='108' r='11' fill='%23161512'/%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23161512'/%3E%3Crect x='96' y='380' width='320' height='52' rx='16' fill='%23629924'/%3E%3Cpath d='M144 368 L176 208 L336 208 L368 368 Z' fill='%23629924'/%3E%3Cpath d='M128 96 H192 V144 H234 V96 H278 V144 H320 V96 H384 V192 H128 Z' fill='%23629924'/%3E%3Ccircle cx='256' cy='288' r='30' fill='%23161512'/%3E%3C/svg%3E",
-      "sizes": "512x512",
+      "src": "./icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

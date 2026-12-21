@@ -2,99 +2,139 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#161512" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#161512" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="RookWise — Free, self-hosted personal chess coaching PWA powered by Stockfish 19 and Chessground." />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>RookWise — Personal Chess Coach</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lichess-org/chessground@10.1.1/assets/chessground.base.css" />
+  <link rel="stylesheet" href="./course.css" />
   <style>
-/* ==================== THEME & BASE ==================== */
+/* ==================== v10 DESIGN SYSTEM TOKENS ==================== */
 :root,
 [data-theme="dark"] {
   --bg-page: #161512;
-  --bg-surface: #262421;
-  --bg-elevated: #312e2b;
-  --border: #3d3a36;
-  --text: #e6e3df;
-  --text-muted: #9e9b95;
-  --accent: #629924;
-  --accent-hover: #73b12b;
-  --info: #3893e8;
-  --danger: #cc3333;
-  --warn-bg: #3b2a17;
+  --bg-surface: #22201d;
+  --bg-elevated: #2c2926;
+  --border: #3d3935;
+  --text: #f0ede8;
+  --text-muted: #b0aca4;
+  --accent: #4d7c1b;
+  --accent-hover: #3f6715;
+  --accent-bright: #7cb835;
+  --info: #1d6fc2;
+  --danger: #c62828;
+  --warn-bg: #362714;
   --warn-border: #d9822b;
-  --ok-bg: #1d321c;
+  --ok-bg: #1a2e18;
   --ok-border: #629924;
-  --ai-bg: #2e2640;
+  --ok-text: #a9e36b;
+  --bad-bg: #361c1c;
+  --bad-border: #d94c4c;
+  --bad-text: #ff9c9c;
+  --ai-bg: #2a223b;
   --ai-border: #8b6cd9;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-full: 999px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38);
+  --shadow-nav: 0 -4px 16px rgba(0, 0, 0, 0.36);
 }
 
 [data-theme="light"] {
-  --bg-page: #edebe9;
+  --bg-page: #f2f0ec;
   --bg-surface: #ffffff;
-  --bg-elevated: #f5f3f0;
-  --border: #d6d3ce;
-  --text: #262421;
-  --text-muted: #6c6a66;
-  --accent: #629924;
-  --accent-hover: #52831d;
-  --info: #1b78d0;
+  --bg-elevated: #ebe8e3;
+  --border: #d4d0c8;
+  --text: #1c1a17;
+  --text-muted: #57534d;
+  --accent: #4d7c1b;
+  --accent-hover: #3f6715;
+  --accent-bright: #467218;
+  --info: #1565c0;
   --danger: #c62828;
   --warn-bg: #fff3e0;
   --warn-border: #e65100;
-  --ok-bg: #eef7e8;
-  --ok-border: #629924;
+  --ok-bg: #edf6e6;
+  --ok-border: #4d7c1b;
+  --ok-text: #2e520e;
+  --bad-bg: #fdecec;
+  --bad-border: #c62828;
+  --bad-text: #8c1d1a;
   --ai-bg: #f3effc;
   --ai-border: #7c5ac2;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
+  --shadow-nav: 0 -4px 16px rgba(0, 0, 0, 0.1);
 }
 
 * { box-sizing: border-box; }
+html { min-height: 100dvh; }
 html, body {
   margin: 0;
   padding: 0;
+  min-height: 100dvh;
   background: var(--bg-page);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
 }
 .hidden { display: none !important; }
-.muted { color: var(--text-muted); font-size: 0.85rem; }
+.muted { color: var(--text-muted); font-size: var(--text-sm); }
 
-/* ==================== BOARD THEMES (Crisp 2x2 SVG Checker — all 64 squares) ==================== */
+/* ==================== BOARD THEMES ==================== */
+.board-green cg-board {
+  background-color: #eeeed2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%23769656'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23769656'/%3E%3C/svg%3E");
+  background-size: 25% 25%;
+  background-repeat: repeat;
+}
 .board-brown cg-board {
   background-color: #f0d9b5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%23b58863'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23b58863'/%3E%3C/svg%3E");
   background-size: 25% 25%;
   background-repeat: repeat;
 }
-.board-green cg-board {
-  background-color: #ffffdd;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%2386a666'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%2386a666'/%3E%3C/svg%3E");
-  background-size: 25% 25%;
-  background-repeat: repeat;
-}
 .board-blue cg-board {
   background-color: #dee3e6;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%238ca2ad'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%238ca2ad'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%237896ab'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%237896ab'/%3E%3C/svg%3E");
   background-size: 25% 25%;
   background-repeat: repeat;
 }
 .board-slate cg-board {
   background-color: #e8edf9;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%23b7c0d8'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23b7c0d8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='1' fill='%238c9bb8'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%238c9bb8'/%3E%3C/svg%3E");
   background-size: 25% 25%;
   background-repeat: repeat;
 }
 
-.cg-wrap square.last-move { background-color: rgba(155, 199, 0, 0.41); }
-.cg-wrap square.selected { background-color: rgba(20, 85, 30, 0.5); }
-.cg-wrap square.move-dest { background: radial-gradient(rgba(20, 85, 30, 0.45) 22%, rgba(0, 0, 0, 0) 24%); }
-.cg-wrap square.move-dest.oc { background: radial-gradient(transparent 0%, transparent 78%, rgba(20, 85, 0, 0.35) 80%); }
-.cg-wrap square.check { background: radial-gradient(ellipse at center, rgba(255,0,0,1) 0%, rgba(231,0,0,1) 25%, rgba(169,0,0,0) 89%); }
-.cg-wrap coords { font-size: 10px; font-weight: 700; color: rgba(0, 0, 0, 0.58); }
+.cg-wrap square.last-move { background-color: rgba(246, 246, 105, 0.52); }
+.cg-wrap square.selected { background-color: rgba(20, 85, 30, 0.52); }
+.cg-wrap square.move-dest { background: radial-gradient(rgba(0, 0, 0, 0.24) 22%, rgba(0, 0, 0, 0) 25%); }
+.cg-wrap square.move-dest.oc { background: radial-gradient(transparent 0%, transparent 74%, rgba(0, 0, 0, 0.24) 76%); }
+.cg-wrap square.check { background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.95) 0%, rgba(220, 0, 0, 0.78) 32%, rgba(169, 0, 0, 0) 88%); }
+.cg-wrap coords { font-size: 11px; font-weight: 800; color: rgba(0, 0, 0, 0.68); }
 
 /* ==================== OPEN-LICENSED PIECE SETS (lichess-org/lila) ==================== */
 .piece-cburnett piece.pawn.white   { background-image: url('https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wP.svg'); }
@@ -149,75 +189,129 @@ html, body {
 .piece-spatial piece.queen.black  { background-image: url('https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/spatial/bQ.svg'); }
 .piece-spatial piece.king.black   { background-image: url('https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/spatial/bK.svg'); }
 
-/* ==================== HEADER & TABS ==================== */
+/* ==================== COMPACT HEADER & BOTTOM TAB BAR ==================== */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 60;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
-  padding: 6px 8px 0;
+  padding: var(--sp-2) var(--sp-3);
 }
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-@media (min-width: 680px) {
-  .topbar { padding: 6px 14px; }
-  .topbar-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
 }
 .brand-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  gap: var(--sp-2);
+}
+@media (min-width: 680px) {
+  .brand-row { width: auto; gap: var(--sp-3); }
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   font-weight: 800;
-  font-size: 1.02rem;
+  font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
-.brand-logo { color: var(--accent); flex-shrink: 0; }
+.brand-logo { color: var(--accent-bright); flex-shrink: 0; }
+
 .tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
-  width: 100%;
-}
-@media (min-width: 680px) {
-  .tabs { width: auto; display: flex; gap: 4px; }
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow-nav);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
 }
 .tab {
+  position: relative;
   background: transparent;
   border: none;
-  border-bottom: 2.5px solid transparent;
   color: var(--text-muted);
-  padding: 8px 4px;
-  font-size: 0.82rem;
+  padding: 6px 2px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
-  min-height: 40px;
-  text-align: center;
-  transition: color 0.15s, border-color 0.15s;
+  border-radius: var(--r-sm);
+  transition: color 0.16s ease, background 0.16s ease;
 }
-@media (min-width: 680px) { .tab { padding: 8px 14px; font-size: 0.9rem; } }
-.tab.active {
+.tab svg { width: 20px; height: 20px; flex-shrink: 0; }
+.tab.active { color: var(--accent-bright); }
+.tab.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-bright);
+}
+
+@media (min-width: 680px) {
+  .topbar { padding: var(--sp-2) var(--sp-4); }
+  .tabs {
+    position: static;
+    display: flex;
+    gap: var(--sp-1);
+    background: transparent;
+    border-top: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .tab {
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: var(--text-sm);
+  }
+  .tab svg { width: 18px; height: 18px; }
+  .tab.active { background: var(--bg-elevated); }
+  .tab.active::before { display: none; }
+}
+
+.offline-banner {
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
   color: var(--text);
-  border-bottom-color: var(--accent);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
 }
 
 /* ==================== LAYOUT & CARDS ==================== */
 .app-main {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 8px;
+  padding: var(--sp-2) var(--sp-2) calc(74px + env(safe-area-inset-bottom, 0px));
 }
-@media (min-width: 680px) { .app-main { padding: 14px; } }
+@media (min-width: 680px) {
+  .app-main { padding: var(--sp-4); }
+}
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -225,82 +319,86 @@ html, body {
 .two-col {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: var(--sp-3);
   align-items: start;
 }
 @media (min-width: 840px) {
   .two-col {
     grid-template-columns: minmax(400px, 540px) 1fr;
-    gap: 18px;
+    gap: var(--sp-4);
   }
 }
 
-.col-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.col-stack { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: var(--r-lg);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-sm);
   min-width: 0;
 }
 .card-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: var(--text-base);
+  margin: 0 0 var(--sp-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 
 /* ==================== BOARD & EVAL BAR ==================== */
 .attack-banner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
   background: var(--bg-surface);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-bright);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
 }
 
 .player-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 10px;
+  padding: var(--sp-2) var(--sp-3);
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  gap: 8px;
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  gap: var(--sp-2);
 }
-.player-info { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.player-info { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; min-width: 0; }
 .player-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; }
 .dot-white { background: #f8f8f8; }
 .dot-black { background: #1e1e1e; }
 
 .status-pill {
-  font-size: 0.72rem;
-  padding: 2px 7px;
-  border-radius: 99px;
+  font-size: var(--text-xs);
+  padding: 3px 9px;
+  border-radius: var(--r-full);
   background: var(--bg-elevated);
+  border: 1px solid var(--border);
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 .clock {
   font-variant-numeric: tabular-nums;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
   background: var(--bg-elevated);
-  min-width: 54px;
+  min-width: 56px;
   text-align: center;
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
 }
-.clock.active-clock { background: var(--accent); color: #fff; }
+.clock.active-clock { background: var(--accent); color: #ffffff; }
 
 .board-stage {
   display: flex;
@@ -313,7 +411,7 @@ html, body {
   width: 20px;
   flex-shrink: 0;
   background: #2c2b29;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -322,7 +420,7 @@ html, body {
   bottom: 0; left: 0; right: 0;
   height: 50%;
   background: #f0f0f0;
-  transition: height 0.35s ease;
+  transition: height 0.3s ease;
 }
 .eval-text {
   position: absolute;
@@ -340,9 +438,10 @@ html, body {
   position: relative;
   flex: 1;
   aspect-ratio: 1 / 1;
-  max-width: min(100%, 520px);
-  border-radius: 6px;
+  max-width: min(100%, 540px);
+  border-radius: var(--r-md);
   overflow: hidden;
+  box-shadow: var(--shadow-md);
   touch-action: none;
 }
 .board-mount { width: 100%; height: 100%; }
@@ -358,79 +457,81 @@ html, body {
   width: 24px;
   height: 24px;
   transform: translate(12%, -12%);
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55));
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
 }
 
 /* ==================== BUTTONS & INPUTS ==================== */
 .action-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
 }
 .action-bar-4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
 .btn {
-  min-height: 44px;
-  padding: 8px 8px;
-  border-radius: 8px;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-2);
+  border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--bg-surface);
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.82rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 .btn:hover:not(:disabled) { background: var(--bg-elevated); }
-.btn:disabled { opacity: 0.42; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-.btn-info { background: var(--info); border-color: var(--info); color: #fff; }
-.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-.btn-sm { min-height: 36px; padding: 5px 10px; font-size: 0.78rem; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-info { background: var(--info); border-color: var(--info); color: #ffffff; }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: var(--text-xs); }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--text-muted); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--text-muted); }
 .field select, .field input[type="text"], .field input[type="password"], .field textarea {
   width: 100%;
-  min-height: 40px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   font-family: inherit;
 }
-.field textarea { min-height: 86px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+.field textarea { min-height: 88px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
 
-input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8px; height: 28px; }
+input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4px 0 8px; height: 28px; }
 
-.preset-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.preset-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--sp-3); }
 .chip {
   flex: 1;
   min-width: 52px;
-  min-height: 34px;
+  min-height: 38px;
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.78rem;
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
   font-weight: 700;
   cursor: pointer;
 }
-.chip.active-chip, .chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active-chip, .chip:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
 
-.toggle-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer; min-height: 32px; }
-.toggle-row input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+.toggle-list { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-3); }
+.toggle-row { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--text-sm); cursor: pointer; min-height: 40px; }
+.toggle-row input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
 
 /* ==================== FEEDBACK, EXPLANATION & BLUNDER GUARD ==================== */
 .blunder-guard {
@@ -438,39 +539,51 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
   background: var(--warn-bg);
   border: 1px solid var(--warn-border);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
 }
 .bg-actions { display: flex; gap: 6px; }
 
-.feedback-header { display: flex; align-items: center; gap: 10px; }
+.puz-card-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  border-left: 4px solid var(--ok-border);
+}
+.puz-card-bad {
+  background: var(--bad-bg);
+  border-color: var(--bad-border);
+  border-left: 4px solid var(--bad-border);
+}
+
+.feedback-header { display: flex; align-items: center; gap: var(--sp-3); }
 .feedback-icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
-.feedback-title { font-weight: 700; font-size: 0.96rem; }
-.feedback-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+.feedback-title { font-weight: 800; font-size: var(--text-base); }
+.feedback-sub { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
 .feedback-line {
-  margin-top: 8px;
-  padding: 7px 9px;
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
   background: var(--bg-elevated);
-  border-radius: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
+  border-radius: var(--r-md);
+  font-size: var(--text-base);
+  line-height: 1.5;
   word-break: break-word;
 }
 .explain-box {
-  margin-top: 8px;
-  padding: 10px;
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
   background: var(--ai-bg);
   border: 1px solid var(--ai-border);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--r-md);
+  font-size: var(--text-base);
+  line-height: 1.5;
   white-space: pre-wrap;
 }
 .explain-meta {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-top: 6px;
   display: flex;
@@ -484,22 +597,22 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   display: grid;
   grid-template-columns: 32px 1fr 1fr;
   gap: 4px 5px;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
 }
 .move-num { color: var(--text-muted); text-align: right; padding: 4px 3px; font-variant-numeric: tabular-nums; }
 .move-cell {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 7px;
-  border-radius: 6px;
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
   background: var(--bg-elevated);
   cursor: pointer;
   border: 1px solid transparent;
-  min-height: 30px;
+  min-height: 34px;
 }
 .move-cell:hover { border-color: var(--border); }
-.move-cell.active-ply { border-color: var(--accent); background: var(--ok-bg); }
+.move-cell.active-ply { border-color: var(--accent-bright); background: var(--ok-bg); }
 .move-cell svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 /* ==================== REVIEW TAB ==================== */
@@ -507,34 +620,34 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   width: 100%;
   height: 10px;
   background: var(--bg-elevated);
-  border-radius: 99px;
+  border-radius: var(--r-full);
   overflow: hidden;
-  margin: 8px 0;
+  margin: var(--sp-2) 0;
 }
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--accent);
-  transition: width 0.2s;
+  background: var(--accent-bright);
+  transition: width 0.2s ease;
 }
 .acc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
 }
 .acc-box {
-  padding: 10px;
-  border-radius: 8px;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
   background: var(--bg-elevated);
   text-align: center;
 }
-.acc-val { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+.acc-val { font-size: 1.4rem; font-weight: 800; color: var(--accent-bright); }
 .eval-graph-wrap {
   width: 100%;
   height: 92px;
   background: var(--bg-elevated);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   overflow: hidden;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -543,16 +656,16 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   margin-bottom: 6px;
   cursor: pointer;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
 }
-.mistake-item:hover, .saved-item:hover, .lesson-item:hover { border-color: var(--accent); }
+.mistake-item:hover, .saved-item:hover, .lesson-item:hover { border-color: var(--accent-bright); }
 
 /* ==================== PUZZLES & LESSONS ==================== */
 .stat-strip {
@@ -561,52 +674,53 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   gap: 6px;
 }
 .stat-tile {
-  background: var(--bg-elevated);
-  border-radius: 8px;
-  padding: 8px 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-2) 4px;
   text-align: center;
 }
-.stat-num { font-weight: 800; font-size: 1.05rem; }
-.stat-lbl { font-size: 0.7rem; color: var(--text-muted); }
+.stat-num { font-weight: 800; font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.stat-lbl { font-size: var(--text-xs); color: var(--text-muted); font-weight: 600; }
 
 .ai-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--r-full);
   background: var(--ai-bg);
   border: 1px solid var(--ai-border);
   color: var(--text);
 }
 .done-badge {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 99px;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
   background: var(--ok-bg);
   border: 1px solid var(--ok-border);
-  color: var(--accent);
+  color: var(--ok-text);
 }
 .theme-pill {
   display: inline-block;
-  font-size: 0.72rem;
-  padding: 2px 7px;
-  border-radius: 99px;
+  font-size: var(--text-xs);
+  padding: 3px 8px;
+  border-radius: var(--r-full);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   margin-right: 4px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 /* ==================== SETTINGS & CREDITS ==================== */
-.settings-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.settings-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); }
 @media (min-width: 780px) { .settings-grid { grid-template-columns: 1fr 1fr; } }
-.credits-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+.credits-table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); margin-top: var(--sp-2); }
 .credits-table th, .credits-table td { text-align: left; padding: 7px 5px; border-bottom: 1px solid var(--border); }
-.credits-table th { color: var(--text-muted); font-weight: 600; }
+.credits-table th { color: var(--text-muted); font-weight: 700; }
 
 /* ==================== MODALS & TOAST ==================== */
 .modal {
@@ -617,23 +731,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   align-items: center;
   justify-content: center;
   z-index: 120;
-  padding: 12px;
+  padding: var(--sp-3);
 }
 .modal-box {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
   width: 100%;
   max-width: 440px;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  box-shadow: var(--shadow-md);
 }
-.modal-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; }
+.modal-title { font-weight: 800; font-size: var(--text-lg); margin-bottom: var(--sp-3); }
 .promo-choices { display: flex; gap: 10px; justify-content: center; }
 .promo-btn {
-  width: 62px; height: 62px;
-  border-radius: 8px;
+  width: 64px; height: 64px;
+  border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   cursor: pointer;
@@ -645,24 +760,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
   background: var(--bg-elevated);
   margin-bottom: 6px;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
 }
-.st-ok { color: #7ac74f; font-weight: 700; }
+.st-ok { color: var(--ok-text); font-weight: 700; }
 .st-warn { color: #f0c15c; font-weight: 700; }
-.st-err { color: #ef5350; font-weight: 700; }
+.st-err { color: var(--bad-text); font-weight: 700; }
 .diag-box {
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
   background: var(--bg-page);
   border: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
@@ -673,20 +788,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
 
 .toast {
   position: fixed;
-  bottom: 16px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: var(--bg-elevated);
   color: var(--text);
-  border: 1px solid var(--accent);
-  padding: 10px 16px;
-  border-radius: 99px;
-  font-size: 0.84rem;
-  font-weight: 600;
+  border: 1px solid var(--accent-bright);
+  padding: 10px 18px;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: 700;
   z-index: 200;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  box-shadow: var(--shadow-md);
   max-width: 92vw;
   text-align: center;
+}
+@media (min-width: 680px) { .toast { bottom: 20px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
   </style>
 </head>
@@ -695,7 +814,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
     <div class="topbar-inner">
       <div class="brand-row">
         <div class="brand" aria-label="RookWise">
-          <svg class="brand-logo" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <svg class="brand-logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
             <rect x="4" y="25" width="24" height="4" rx="1.5" fill="currentColor" />
             <path d="M8 24 L10 13 L22 13 L24 24 Z" fill="currentColor" />
             <path d="M7 6 H11 V9 H14 V6 H18 V9 H21 V6 H25 V12 H7 Z" fill="currentColor" />
@@ -703,17 +822,38 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
           </svg>
           <span>RookWise</span>
         </div>
-        <button id="btn-open-selftest" class="btn btn-sm" title="System Self-Test">🩺 Status</button>
+        <button id="btn-open-selftest" class="btn btn-sm" aria-label="Open engine and system status" title="System Self-Test">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Status</span>
+        </button>
       </div>
       <nav class="tabs" role="tablist" aria-label="Main navigation">
-        <button class="tab active" role="tab" data-tab="coach" aria-selected="true">Coach</button>
-        <button class="tab" role="tab" data-tab="review" aria-selected="false">Review</button>
-        <button class="tab" role="tab" data-tab="puzzles" aria-selected="false">Puzzles</button>
-        <button class="tab" role="tab" data-tab="lessons" aria-selected="false">Lessons</button>
-        <button class="tab" role="tab" data-tab="settings" aria-selected="false">Settings</button>
+        <button class="tab active" role="tab" data-tab="coach" aria-selected="true" aria-label="Coach">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14"/><path d="M7 20l1.5-8h7L17 20"/><path d="M7 5h3v3h4V5h3v5H7z"/></svg>
+          <span>Coach</span>
+        </button>
+        <button class="tab" role="tab" data-tab="lessons" aria-selected="false" aria-label="Lessons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Lessons</span>
+        </button>
+        <button class="tab" role="tab" data-tab="puzzles" aria-selected="false" aria-label="Puzzles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+          <span>Puzzles</span>
+        </button>
+        <button class="tab" role="tab" data-tab="review" aria-selected="false" aria-label="Review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Review</span>
+        </button>
+        <button class="tab" role="tab" data-tab="settings" aria-selected="false" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
       </nav>
     </div>
   </header>
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    Offline mode active — course lessons and offline puzzles continue working normally.
+  </div>
 
   <main class="app-main">
     <!-- ==================== 1. COACH TAB ==================== -->
@@ -762,11 +902,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
           </div>
 
           <div class="action-bar">
-            <button id="btn-undo" class="btn">↶ Undo</button>
-            <button id="btn-hint" class="btn">💡 Hint</button>
-            <button id="btn-why" class="btn" disabled>❓ Why?</button>
-            <button id="btn-resign" class="btn">🏳 Resign</button>
-            <button id="btn-new-game" class="btn btn-primary">＋ New</button>
+            <button id="btn-undo" class="btn" aria-label="Undo last move">↶ Undo</button>
+            <button id="btn-coach-flip" class="btn" aria-label="Flip board">⇅ Flip</button>
+            <button id="btn-hint" class="btn" aria-label="Show hint">Hint</button>
+            <button id="btn-why" class="btn" disabled aria-label="Explain move">Why?</button>
+            <button id="btn-new-game" class="btn btn-primary" aria-label="Start new game">New</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="btn-resign" class="btn btn-sm" aria-label="Resign current game">Resign Game</button>
           </div>
         </div>
 
@@ -986,16 +1129,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
             </div>
           </div>
 
-          <div class="action-bar-4">
-            <button id="btn-puz-hint" class="btn">💡 Hint</button>
-            <button id="btn-puz-sol" class="btn">👁 Solution</button>
-            <button id="btn-puz-retry" class="btn">↺ Retry</button>
-            <button id="btn-puz-next" class="btn btn-primary">Next ▶</button>
+          <div class="action-bar">
+            <button id="btn-puz-retry" class="btn" aria-label="Retry puzzle">↺ Retry</button>
+            <button id="btn-puz-flip" class="btn" aria-label="Flip puzzle board">⇅ Flip</button>
+            <button id="btn-puz-hint" class="btn" aria-label="Show puzzle hint">Hint</button>
+            <button id="btn-puz-sol" class="btn" aria-label="Show puzzle solution">Solve</button>
+            <button id="btn-puz-next" class="btn btn-primary" aria-label="Next puzzle">Next ▶</button>
           </div>
         </div>
 
         <div class="col-stack">
-          <div class="card">
+          <div id="puz-fb-card" class="card" role="status" aria-live="polite">
             <div class="feedback-header">
               <span id="puz-fb-icon" class="feedback-icon">🧩</span>
               <div>
@@ -1050,7 +1194,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
 
     <!-- ==================== 4. LESSONS TAB ==================== -->
     <section id="tab-lessons" class="tab-panel">
-      <div class="two-col">
+      <div id="course-root"></div>
+      <div id="les-legacy-wrap" class="two-col">
         <div class="col-stack">
           <div class="card">
             <div class="card-title">
@@ -1126,17 +1271,18 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
           <div class="grid-2">
             <label class="field">
               <span>Page Theme</span>
-              <select id="setting-theme">
-                <option value="dark">Dark (Lichess style)</option>
-                <option value="light">Light (Lichess style)</option>
+              <select id="setting-theme" aria-label="Page theme">
+                <option value="dark">Dark (Default)</option>
+                <option value="light">Light</option>
+                <option value="system">System (Auto)</option>
               </select>
             </label>
             <label class="field">
               <span>Board Theme</span>
-              <select id="setting-board">
-                <option value="brown">Brown (Default)</option>
-                <option value="green">Green</option>
-                <option value="blue">Blue</option>
+              <select id="setting-board" aria-label="Board color theme">
+                <option value="green">Classic Green</option>
+                <option value="brown">Warm Brown</option>
+                <option value="blue">Ice Blue</option>
                 <option value="slate">Slate</option>
               </select>
             </label>
@@ -1176,6 +1322,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 8p
               ⬆ Import JSON
               <input type="file" id="import-data-input" accept=".json" class="hidden" />
             </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>App Version &amp; Cache</span>
+            <span class="status-pill" id="app-version-badge">v10</span>
+          </div>
+          <p class="muted" style="margin-top:0;">RookWise PWA v10 (cache <code>rookwise-v21</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
         </div>
 
@@ -1240,7 +1397,7 @@ function escapeHtml(s) {
 const PREFS_KEY = 'rookwise_prefs_v2';
 const DEFAULT_PREFS = {
   theme: 'dark',
-  boardTheme: 'brown',
+  boardTheme: 'green',
   pieceSet: 'cburnett',
   perfMode: 'light',
   sound: true,
@@ -3280,6 +3437,7 @@ class PuzzleController {
     this.el.fbSub.textContent = `${color === 'white' ? 'White' : 'Black'} to play and win.`;
     this.el.themes.innerHTML = (puz.themes || []).map((t) => `<span class="theme-pill">#${escapeHtml(t)}</span>`).join('');
     this.el.explain.classList.add('hidden');
+    document.getElementById('puz-fb-card')?.classList.remove('puz-card-ok', 'puz-card-bad');
 
     this.cg.set({
       fen: this.chess.fen(), orientation: color, turnColor: color,
@@ -3335,6 +3493,8 @@ class PuzzleController {
       playSound('error');
       this.failedOnce = true;
       this.el.fbIcon.textContent = '❌';
+      document.getElementById('puz-fb-card')?.classList.remove('puz-card-ok');
+      document.getElementById('puz-fb-card')?.classList.add('puz-card-bad');
       this.el.fbTitle.textContent = 'Not the best move';
       this.el.fbSub.textContent = 'Try again, or tap Hint.';
       const col = this.chess.turn() === 'w' ? 'white' : 'black';
@@ -3351,6 +3511,8 @@ class PuzzleController {
 
     this.stats.rating = Math.max(400, this.stats.rating + delta);
     this.stats.attempted++;
+    document.getElementById('puz-fb-card')?.classList.remove('puz-card-bad');
+    document.getElementById('puz-fb-card')?.classList.add(success ? 'puz-card-ok' : 'puz-card-bad');
     if (actual === 1) {
       this.stats.solved++;
       this.stats.streak++;
@@ -3593,14 +3755,23 @@ function renderSelfTestModal(engine, boardOk, chessOk) {
 let prefs = loadPrefs();
 soundEnabled = prefs.sound;
 
+const sysThemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+function resolveTheme(mode) {
+  if (mode === 'system') return sysThemeMq?.matches ? 'light' : 'dark';
+  return mode === 'light' ? 'light' : 'dark';
+}
 function applyAppearance(p) {
-  document.documentElement.setAttribute('data-theme', p.theme);
-  for (const id of ['coach-board-wrap', 'rev-board-wrap', 'puz-board-wrap', 'les-board-wrap']) {
+  const effective = resolveTheme(p.theme);
+  document.documentElement.setAttribute('data-theme', effective);
+  const metaTheme = document.getElementById('meta-theme-color');
+  if (metaTheme) metaTheme.setAttribute('content', effective === 'light' ? '#f2f0ec' : '#161512');
+  for (const id of ['coach-board-wrap', 'rev-board-wrap', 'puz-board-wrap', 'les-board-wrap', 'course-board-wrap']) {
     const el = document.getElementById(id);
     if (el) el.className = `board-wrap board-${p.boardTheme} piece-${p.pieceSet}`;
   }
 }
 applyAppearance(prefs);
+sysThemeMq?.addEventListener?.('change', () => { if (prefs.theme === 'system') applyAppearance(prefs); });
 
 function switchTab(target) {
   document.querySelectorAll('.tab').forEach((t) => {
@@ -3670,6 +3841,29 @@ sBoard.addEventListener('change', (e) => { prefs = savePrefs({ boardTheme: e.tar
 sPieces.addEventListener('change', (e) => { prefs = savePrefs({ pieceSet: e.target.value }); applyAppearance(prefs); });
 sPerf.addEventListener('change', (e) => { prefs = savePrefs({ perfMode: e.target.value }); engine.setHash(prefs.perfMode === 'normal' ? 32 : 16); });
 sSound.addEventListener('change', (e) => { prefs = savePrefs({ sound: e.target.checked }); soundEnabled = e.target.checked; });
+
+document.getElementById('btn-coach-flip')?.addEventListener('click', () => coach.cg?.toggleOrientation());
+document.getElementById('btn-puz-flip')?.addEventListener('click', () => puzzles.cg?.toggleOrientation());
+document.getElementById('btn-clear-cache')?.addEventListener('click', async () => {
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    showToast('Cache cleared — reloading…');
+    setTimeout(() => location.reload(), 300);
+  } catch { location.reload(); }
+});
+const syncOfflineBanner = () => {
+  document.getElementById('offline-banner')?.classList.toggle('hidden', navigator.onLine !== false);
+};
+window.addEventListener('online', syncOfflineBanner);
+window.addEventListener('offline', syncOfflineBanner);
+syncOfflineBanner();
 
 document.getElementById('btn-restart-engine').addEventListener('click', async () => {
   coach.setStatus('Restarting…');
@@ -3750,6 +3944,15 @@ engine.init(prefs.perfMode === 'normal' ? 32 : 16)
     renderSelfTestModal(engine, boardOk, chessOk);
     coach.restoreOrStart();
   });
+// Course module hook (Batch 0A — modular course.js)
+window.RookWiseApp = {
+  Chess, Chessground, getPrefs: () => prefs, applyAppearance, switchTab,
+  coach, engine, showToast, playSound, getDestsMap, askPromotion,
+  dbGet, dbPut, dbGetAll, escapeHtml
+};
+import('./course.js')
+  .then((mod) => mod.initCourse?.(window.RookWiseApp))
+  .catch((err) => console.warn('Course module not loaded (using classic lessons):', err));
   </script>
 </body>
 </html>

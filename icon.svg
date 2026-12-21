@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="RookWise">
+  <rect width="192" height="192" rx="40" fill="#161512" />
+  <rect x="12" y="12" width="168" height="168" rx="30" fill="#22201d" stroke="#3d3935" stroke-width="4" />
+  <path d="M52 46 h22 v16 h14 v-16 h16 v16 h14 v-16 h22 v30 l-14 12 v52 h-60 v-52 l-14 -12 z" fill="#629924" />
+  <rect x="44" y="142" width="104" height="16" rx="6" fill="#629924" />
+  <circle cx="96" cy="112" r="11" fill="#161512" />
+</svg>

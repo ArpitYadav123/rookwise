@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<!--
+  RookWise Course Stockfish Auditor (audit.html)
+  Copyright (C) 2026 RookWise Contributors
+  License: GNU General Public License v3.0 (GPL-3.0)
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+  Zero external CDN dependencies — runs 100% same-origin on Android Chrome.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RookWise — Stockfish Course Auditor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --fail: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+    .pill-ok { color: var(--ok); border-color: var(--ok); }
+    .pill-warn { color: var(--warn); border-color: var(--warn); }
+    .pill-fail { color: var(--fail); border-color: var(--fail); }
+    .pill-info { color: var(--accent); border-color: var(--accent); }
+    button, label.btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.secondary { background: #334155; }
+    button.danger { background: #b91c1c; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="file"] { display: none; }
+    select, input[type="number"] {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #22c55e);
+      transition: width 0.2s ease;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.2rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .log-box {
+      max-height: 360px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .log-row {
+      padding: 5px 4px;
+      border-bottom: 1px solid #1e293b;
+      word-break: break-word;
+    }
+    .tag-OK { color: var(--ok); font-weight: 700; }
+    .tag-WARN { color: var(--warn); font-weight: 700; }
+    .tag-FAIL { color: var(--fail); font-weight: 700; }
+    .notice {
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    .notice.err { background: #450a0a; border-color: #dc2626; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 16px;
+      padding-bottom: 24px;
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>RookWise — Stockfish Course Auditor</h1>
+  <div class="sub">100% Same-Origin Offline Auditor · Depth 14 · MultiPV 2 · IndexedDB Resume · Wake Lock · GPL-3.0</div>
+
+  <!-- Engine Status -->
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <div>
+        <strong>Engine:</strong>
+        <span id="sf-status" class="pill pill-info">Initializing…</span>
+      </div>
+      <div>
+        <strong>Wake Lock:</strong>
+        <span id="wl-status" class="pill">Idle</span>
+      </div>
+    </div>
+    <div id="sf-diag" class="notice" style="display:none;"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="card">
+    <div class="row" style="margin-bottom: 10px;">
+      <label class="btn" for="file-picker">📂 Pick level-N.json</label>
+      <input id="file-picker" type="file" accept=".json,application/json" multiple />
+      <select id="same-origin-select" title="Load from same-origin ./course/">
+        <option value="">Or load ./course/level-N.json…</option>
+        <option value="./course/level-1.json">level-1.json</option>
+        <option value="./course/level-2.json">level-2.json</option>
+        <option value="./course/level-3.json">level-3.json</option>
+        <option value="./course/level-4.json">level-4.json</option>
+        <option value="./course/level-5.json">level-5.json</option>
+        <option value="./course/level-6.json">level-6.json</option>
+        <option value="./course/level-7.json">level-7.json</option>
+      </select>
+      <button id="btn-load-origin" class="secondary">Load</button>
+    </div>
+
+    <div class="row" style="margin-bottom: 10px;">
+      <label>Depth: <input id="opt-depth" type="number" value="14" min="6" max="22" style="width:58px;" /></label>
+      <label>MultiPV: <input id="opt-multipv" type="number" value="2" min="1" max="4" style="width:48px;" /></label>
+      <label>Filter:
+        <select id="opt-filter">
+          <option value="ALL">Show All</option>
+          <option value="ISSUES">FAIL + WARN only</option>
+          <option value="FAIL">FAIL only</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <button id="btn-start" disabled>▶ Start / Resume Audit</button>
+      <button id="btn-pause" class="secondary" disabled>⏸ Pause</button>
+      <button id="btn-clear-db" class="danger">🗑 Clear Saved Progress</button>
+    </div>
+  </div>
+
+  <!-- Progress & Summary -->
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <span id="file-label">No file loaded</span>
+      <span id="prog-text" class="muted">0 / 0 (0%)</span>
+    </div>
+    <div class="progress-bar"><div id="prog-fill" class="progress-fill"></div></div>
+    <div id="cur-item" class="sub" style="margin: 4px 0 0;">Idle</div>
+    <div class="stats">
+      <div class="stat-box"><div id="cnt-ok" class="stat-num" style="color:var(--ok);">0</div><div class="stat-lbl">OK (≤50cp)</div></div>
+      <div class="stat-box"><div id="cnt-warn" class="stat-num" style="color:var(--warn);">0</div><div class="stat-lbl">WARN (51–149cp)</div></div>
+      <div class="stat-box"><div id="cnt-fail" class="stat-num" style="color:var(--fail);">0</div><div class="stat-lbl">FAIL (≥150cp / Illegal)</div></div>
+      <div class="stat-box"><div id="cnt-rem" class="stat-num">0</div><div class="stat-lbl">Remaining</div></div>
+    </div>
+    <div class="row" style="margin-top: 10px;">
+      <button id="btn-dl-json" class="secondary" disabled>⬇ Download Report (.json)</button>
+      <button id="btn-dl-md" class="secondary" disabled>⬇ Download Report (.md)</button>
+    </div>
+  </div>
+
+  <!-- Live Results Log -->
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px;">Audit Log</div>
+    <div id="log-box" class="log-box"></div>
+  </div>
+
+  <footer>
+    <strong>RookWise Course Auditor</strong> · Licensed under <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.<br />
+    Uses same-origin Stockfish WASM (<code>./stockfish-19-lite-single.js</code> + <code>./stockfish-19-lite-single.wasm</code>, fallback <code>./stockfish.js</code>). Zero CDN calls.
+  </footer>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================================
+ * 1. PURE-JS CHESS LEGALITY VALIDATOR (ZERO CDN DEPENDENCIES)
+ *    Validates FEN structure, piece movement, pins/checks, castling, en passant,
+ *    and promotion so illegal FENs or moves are immediately flagged FAIL.
+ * ========================================================================== */
+const ChessValidator = (() => {
+  const FILES = 'abcdefgh';
+  const PIECE_RE = /^[prnbqkPRNBQK]$/;
+
+  function sqToIdx(sq) {
+    if (!sq || sq.length !== 2) return -1;
+    const f = FILES.indexOf(sq[0]);
+    const r = parseInt(sq[1], 10) - 1;
+    if (f < 0 || r < 0 || r > 7) return -1;
+    return r * 8 + f;
+  }
+
+  function parseFen(fen) {
+    if (typeof fen !== 'string') return { ok: false, error: 'FEN is not a string' };
+    const parts = fen.trim().split(/\s+/);
+    if (parts.length < 4) return { ok: false, error: 'FEN has fewer than 4 fields' };
+    const rows = parts[0].split('/');
+    if (rows.length !== 8) return { ok: false, error: 'FEN does not have 8 ranks' };
+
+    const board = new Array(64).fill(null);
+    let wk = -1, bk = -1, wkCount = 0, bkCount = 0;
+
+    for (let rank = 7; rank >= 0; rank--) {
+      const row = rows[7 - rank];
+      let file = 0;
+      for (const ch of row) {
+        if (ch >= '1' && ch <= '8') {
+          file += parseInt(ch, 10);
+        } else if (PIECE_RE.test(ch)) {
+          if (file > 7) return { ok: false, error: 'Rank overflow in FEN' };
+          const idx = rank * 8 + file;
+          board[idx] = ch;
+          if (ch === 'K') { wk = idx; wkCount++; }
+          if (ch === 'k') { bk = idx; bkCount++; }
+          if ((ch === 'P' || ch === 'p') && (rank === 0 || rank === 7)) {
+            return { ok: false, error: 'Pawn on 1st or 8th rank' };
+          }
+          file++;
+        } else {
+          return { ok: false, error: `Invalid FEN char: ${ch}` };
+        }
+      }
+      if (file !== 8) return { ok: false, error: `Rank ${rank + 1} has ${file} files` };
+    }
+
+    if (wkCount !== 1 || bkCount !== 1) return { ok: false, error: `Invalid king counts (W:${wkCount}, B:${bkCount})` };
+    if (Math.abs((wk >> 3) - (bk >> 3)) <= 1 && Math.abs((wk & 7) - (bk & 7)) <= 1) {
+      return { ok: false, error: 'Kings are adjacent' };
+    }
+
+    const turn = parts[1];
+    if (turn !== 'w' && turn !== 'b') return { ok: false, error: `Invalid side to move: ${turn}` };
+    const castling = parts[2];
+    if (castling !== '-') {
+      if (!/^[KQkq]+$/.test(castling)) return { ok: false, error: `Invalid castling string: ${castling}` };
+      if (castling.includes('K') && (board[4] !== 'K' || board[7] !== 'R')) return { ok: false, error: 'Bad castling right K (King/Rook not on e1/h1)' };
+      if (castling.includes('Q') && (board[4] !== 'K' || board[0] !== 'R')) return { ok: false, error: 'Bad castling right Q (King/Rook not on e1/a1)' };
+      if (castling.includes('k') && (board[60] !== 'k' || board[63] !== 'r')) return { ok: false, error: 'Bad castling right k (King/Rook not on e8/h8)' };
+      if (castling.includes('q') && (board[60] !== 'k' || board[56] !== 'r')) return { ok: false, error: 'Bad castling right q (King/Rook not on e8/a8)' };
+    }
+    const ep = parts[3] === '-' ? -1 : sqToIdx(parts[3]);
+    if (parts[3] !== '-' && ep < 0) return { ok: false, error: `Invalid en passant square: ${parts[3]}` };
+
+    const state = { board, turn, castling, ep, wk, bk };
+    const opp = turn === 'w' ? 'b' : 'w';
+    const oppKing = opp === 'w' ? wk : bk;
+    if (isSquareAttacked(state.board, oppKing, turn)) {
+      return { ok: false, error: 'Side not to move is already in check' };
+    }
+    return { ok: true, state };
+  }
+
+  function isWhite(p) { return p && p === p.toUpperCase(); }
+  function pieceColor(p) { return p ? (isWhite(p) ? 'w' : 'b') : null; }
+
+  function isSquareAttacked(board, sq, byColor) {
+    const r = sq >> 3, f = sq & 7;
+    // Pawns
+    const pDir = byColor === 'w' ? -1 : 1;
+    const pChar = byColor === 'w' ? 'P' : 'p';
+    for (const df of [-1, 1]) {
+      const pr = r + pDir, pf = f + df;
+      if (pr >= 0 && pr < 8 && pf >= 0 && pf < 8 && board[pr * 8 + pf] === pChar) return true;
+    }
+    // Knights
+    const nChar = byColor === 'w' ? 'N' : 'n';
+    for (const [dr, df] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+      const nr = r + dr, nf = f + df;
+      if (nr >= 0 && nr < 8 && nf >= 0 && nf < 8 && board[nr * 8 + nf] === nChar) return true;
+    }
+    // King
+    const kChar = byColor === 'w' ? 'K' : 'k';
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let df = -1; df <= 1; df++) {
+        if (!dr && !df) continue;
+        const kr = r + dr, kf = f + df;
+        if (kr >= 0 && kr < 8 && kf >= 0 && kf < 8 && board[kr * 8 + kf] === kChar) return true;
+      }
+    }
+    // Rooks / Queens
+    const rq = byColor === 'w' ? ['R', 'Q'] : ['r', 'q'];
+    for (const [dr, df] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      let nr = r + dr, nf = f + df;
+      while (nr >= 0 && nr < 8 && nf >= 0 && nf < 8) {
+        const p = board[nr * 8 + nf];
+        if (p) { if (rq.includes(p)) return true; break; }
+        nr += dr; nf += df;
+      }
+    }
+    // Bishops / Queens
+    const bq = byColor === 'w' ? ['B', 'Q'] : ['b', 'q'];
+    for (const [dr, df] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+      let nr = r + dr, nf = f + df;
+      while (nr >= 0 && nr < 8 && nf >= 0 && nf < 8) {
+        const p = board[nr * 8 + nf];
+        if (p) { if (bq.includes(p)) return true; break; }
+        nr += dr; nf += df;
+      }
+    }
+    return false;
+  }
+
+  function cloneState(s) {
+    return { board: s.board.slice(), turn: s.turn, castling: s.castling, ep: s.ep, wk: s.wk, bk: s.bk };
+  }
+
+  function applyUciMove(state, uci) {
+    if (typeof uci !== 'string' || uci.length < 4 || uci.length > 5) return { ok: false, error: `Bad UCI format: ${uci}` };
+    const from = sqToIdx(uci.slice(0, 2));
+    const to = sqToIdx(uci.slice(2, 4));
+    const promo = uci.length === 5 ? uci[4].toLowerCase() : null;
+    if (from < 0 || to < 0 || from === to) return { ok: false, error: `Invalid squares in ${uci}` };
+
+    const piece = state.board[from];
+    if (!piece) return { ok: false, error: `No piece on ${uci.slice(0, 2)}` };
+    if (pieceColor(piece) !== state.turn) return { ok: false, error: `Wrong color piece on ${uci.slice(0, 2)}` };
+
+    const target = state.board[to];
+    if (target && pieceColor(target) === state.turn) return { ok: false, error: `Cannot capture own piece on ${uci.slice(2, 4)}` };
+
+    const fr = from >> 3, ff = from & 7, tr = to >> 3, tf = to & 7;
+    const dr = tr - fr, df = tf - ff;
+    const pLow = piece.toLowerCase();
+    const opp = state.turn === 'w' ? 'b' : 'w';
+    let isEpCapture = false;
+    let isCastle = false;
+
+    if (pLow === 'p') {
+      const dir = state.turn === 'w' ? 1 : -1;
+      const startRank = state.turn === 'w' ? 1 : 6;
+      const promoRank = state.turn === 'w' ? 7 : 0;
+      if (df === 0) {
+        if (target) return { ok: false, error: 'Pawn push blocked' };
+        if (dr === dir) { /* ok */ }
+        else if (dr === 2 * dir && fr === startRank && !state.board[(fr + dir) * 8 + ff]) { /* ok */ }
+        else return { ok: false, error: `Illegal pawn push ${uci}` };
+      } else if (Math.abs(df) === 1 && dr === dir) {
+        if (target) { /* ok */ }
+        else if (to === state.ep) { isEpCapture = true; }
+        else return { ok: false, error: `Illegal pawn capture ${uci}` };
+      } else {
+        return { ok: false, error: `Illegal pawn move ${uci}` };
+      }
+      if (tr === promoRank) {
+        if (!promo || !'qrbn'.includes(promo)) return { ok: false, error: `Missing/invalid promotion in ${uci}` };
+      } else if (promo) {
+        return { ok: false, error: `Unexpected promotion in ${uci}` };
+      }
+    } else {
+      if (promo) return { ok: false, error: `Non-pawn promotion in ${uci}` };
+      if (pLow === 'n') {
+        if (!((Math.abs(dr) === 2 && Math.abs(df) === 1) || (Math.abs(dr) === 1 && Math.abs(df) === 2))) {
+          return { ok: false, error: `Illegal knight move ${uci}` };
+        }
+      } else if (pLow === 'b' || pLow === 'r' || pLow === 'q') {
+        const diag = Math.abs(dr) === Math.abs(df);
+        const orth = dr === 0 || df === 0;
+        if (pLow === 'b' && !diag) return { ok: false, error: `Illegal bishop move ${uci}` };
+        if (pLow === 'r' && !orth) return { ok: false, error: `Illegal rook move ${uci}` };
+        if (pLow === 'q' && !diag && !orth) return { ok: false, error: `Illegal queen move ${uci}` };
+        const sr = Math.sign(dr), sf = Math.sign(df);
+        let cr = fr + sr, cf = ff + sf;
+        while (cr !== tr || cf !== tf) {
+          if (state.board[cr * 8 + cf]) return { ok: false, error: `Path blocked for ${uci}` };
+          cr += sr; cf += sf;
+        }
+      } else if (pLow === 'k') {
+        if (Math.abs(dr) <= 1 && Math.abs(df) <= 1) { /* normal king move */ }
+        else if (dr === 0 && Math.abs(df) === 2) {
+          // Castling
+          const homeRank = state.turn === 'w' ? 0 : 7;
+          if (fr !== homeRank || ff !== 4) return { ok: false, error: `Illegal castling ${uci}` };
+          const right = state.turn === 'w' ? (df > 0 ? 'K' : 'Q') : (df > 0 ? 'k' : 'q');
+          if (!state.castling.includes(right)) return { ok: false, error: `No castling right for ${uci}` };
+          const rookSq = homeRank * 8 + (df > 0 ? 7 : 0);
+          const expectedRook = state.turn === 'w' ? 'R' : 'r';
+          if (state.board[rookSq] !== expectedRook) return { ok: false, error: `Missing rook on corner square for castling ${uci}` };
+          const step = df > 0 ? 1 : -1;
+          const emptyFiles = df > 0 ? [5, 6] : [1, 2, 3];
+          for (const ef of emptyFiles) {
+            if (state.board[homeRank * 8 + ef]) return { ok: false, error: `Castling blocked for ${uci}` };
+          }
+          if (isSquareAttacked(state.board, homeRank * 8 + 4, opp) ||
+              isSquareAttacked(state.board, homeRank * 8 + 4 + step, opp) ||
+              isSquareAttacked(state.board, homeRank * 8 + 4 + 2 * step, opp)) {
+            return { ok: false, error: `Castling through check in ${uci}` };
+          }
+          isCastle = true;
+        } else {
+          return { ok: false, error: `Illegal king move ${uci}` };
+        }
+      }
+    }
+
+    const next = cloneState(state);
+    next.board[from] = null;
+    next.board[to] = promo ? (state.turn === 'w' ? promo.toUpperCase() : promo) : piece;
+    if (isEpCapture) {
+      next.board[fr * 8 + tf] = null;
+    }
+    if (isCastle) {
+      const homeRank = state.turn === 'w' ? 0 : 7;
+      if (df > 0) {
+        next.board[homeRank * 8 + 5] = next.board[homeRank * 8 + 7];
+        next.board[homeRank * 8 + 7] = null;
+      } else {
+        next.board[homeRank * 8 + 3] = next.board[homeRank * 8 + 0];
+        next.board[homeRank * 8 + 0] = null;
+      }
+    }
+    if (pLow === 'k') {
+      if (state.turn === 'w') { next.wk = to; next.castling = next.castling.replace(/[KQ]/g, ''); }
+      else { next.bk = to; next.castling = next.castling.replace(/[kq]/g, ''); }
+    }
+    if (from === 0 || to === 0) next.castling = next.castling.replace('Q', '');
+    if (from === 7 || to === 7) next.castling = next.castling.replace('K', '');
+    if (from === 56 || to === 56) next.castling = next.castling.replace('q', '');
+    if (from === 63 || to === 63) next.castling = next.castling.replace('k', '');
+    if (!next.castling) next.castling = '-';
+
+    next.ep = (pLow === 'p' && Math.abs(dr) === 2) ? ((fr + tr) / 2) * 8 + ff : -1;
+    next.turn = opp;
+
+    const myKing = state.turn === 'w' ? next.wk : next.bk;
+    if (isSquareAttacked(next.board, myKing, opp)) {
+      return { ok: false, error: `Move ${uci} leaves own King in check` };
+    }
+    return { ok: true, state: next };
+  }
+
+  function validateSequence(fen, moves) {
+    const parsed = parseFen(fen);
+    if (!parsed.ok) return { ok: false, error: `FEN error: ${parsed.error}` };
+    if (!Array.isArray(moves) || moves.length === 0) return { ok: false, error: 'Empty moves array' };
+    let st = parsed.state;
+    for (let i = 0; i < moves.length; i++) {
+      const res = applyUciMove(st, moves[i]);
+      if (!res.ok) return { ok: false, error: `Move[${i}] ${moves[i]}: ${res.error}` };
+      st = res.state;
+    }
+    return { ok: true, finalState: st };
+  }
+
+  function inCheck(st, color) {
+    const kSq = color === 'w' ? st.wk : st.bk;
+    return isSquareAttacked(st.board, kSq, color === 'w' ? 'b' : 'w');
+  }
+
+  return { parseFen, applyUciMove, inCheck, validateSequence, isSquareAttacked };
+})();
+
+/* ============================================================================
+ * 2. INDEXEDDB PERSISTENCE (RESUME ACROSS RELOADS / PHONE SLEEP)
+ * ========================================================================== */
+const AuditDB = (() => {
+  const DB_NAME = 'RookWiseAuditDB';
+  const STORE = 'results';
+  let dbPromise = null;
+
+  function open() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE)) {
+          const st = db.createObjectStore(STORE, { keyPath: 'key' });
+          st.createIndex('byFile', 'fileName', { unique: false });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+
+  async function putResult(rec) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(rec);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function getByFile(fileName) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const idx = tx.objectStore(STORE).index('byFile');
+      const req = idx.getAll(fileName);
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function clearAll() {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  return { putResult, getByFile, clearAll };
+})();
+
+/* ============================================================================
+ * 3. SAME-ORIGIN STOCKFISH WASM WORKER (ZERO CDN)
+ * ========================================================================== */
+const ENGINE_CANDIDATES = [
+  {
+    id: 'sf19-wasm',
+    label: 'Stockfish 19 Lite WASM',
+    shortMode: 'SF19 WASM',
+    js: './stockfish-19-lite-single.js',
+    wasm: './stockfish-19-lite-single.wasm',
+    requiresWasm: true
+  },
+  {
+    id: 'sf10-asmjs',
+    label: 'Stockfish.js 10 (asm.js)',
+    shortMode: 'SF10 JS',
+    js: './stockfish.js',
+    wasm: null,
+    requiresWasm: false
+  }
+];
+
+class SameOriginStockfish {
+  constructor() {
+    this.worker = null;
+    this.ready = false;
+    this.modeLabel = '';
+    this.activeJsUrl = null;
+    this.diagnostics = [];
+    this._lineHandler = null;
+  }
+
+  async _probeFile(url) {
+    try {
+      let resp = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      if (resp.status === 405 || resp.status === 501) {
+        resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+      }
+      const ct = (resp.headers.get('content-type') || 'unknown').split(';')[0].trim();
+      const isHtml = ct.includes('text/html');
+      return {
+        ok: resp.ok && !isHtml,
+        status: resp.status,
+        contentType: ct,
+        text: `HTTP ${resp.status} (${ct})${isHtml ? ' [HTML 404 page]' : ''}`
+      };
+    } catch (err) {
+      return { ok: false, status: 0, contentType: 'error', text: `Fetch error: ${err?.message || err}` };
+    }
+  }
+
+  async init() {
+    this.diagnostics = [];
+    const supportsWasm = typeof WebAssembly === 'object';
+    const errors = [];
+    for (const cand of ENGINE_CANDIDATES) {
+      const entry = { label: cand.label, js: cand.js, wasm: cand.wasm, outcome: '' };
+      this.diagnostics.push(entry);
+      if (cand.requiresWasm && !supportsWasm) {
+        entry.outcome = 'Skipped (WebAssembly not supported)';
+        errors.push(`${cand.label}: ${entry.outcome}`);
+        continue;
+      }
+      const jsCheck = await this._probeFile(cand.js);
+      if (!jsCheck.ok) {
+        entry.outcome = `${cand.js} not available (${jsCheck.text})`;
+        errors.push(`${cand.label}: ${entry.outcome}`);
+        continue;
+      }
+      if (cand.wasm) {
+        const wasmCheck = await this._probeFile(cand.wasm);
+        if (!wasmCheck.ok) {
+          entry.outcome = `${cand.wasm} not available (${wasmCheck.text})`;
+          errors.push(`${cand.label}: ${entry.outcome}`);
+          continue;
+        }
+      }
+      try {
+        await this._boot(cand.js);
+        this.modeLabel = cand.label;
+        this.activeJsUrl = cand.js;
+        this.ready = true;
+        entry.outcome = 'Ready';
+        return { ok: true, label: cand.label };
+      } catch (err) {
+        entry.outcome = err?.message || String(err);
+        errors.push(`${cand.label}: ${entry.outcome}`);
+      }
+    }
+    return { ok: false, errors };
+  }
+
+  _boot(jsUrl) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      let w = null;
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          if (w) { try { w.terminate(); } catch {} }
+          reject(new Error('UCI handshake timeout (12s)'));
+        }
+      }, 12000);
+      try {
+        w = new Worker(jsUrl);
+      } catch (e) {
+        clearTimeout(timer);
+        reject(e);
+        return;
+      }
+      w.onerror = (ev) => {
+        const msg = ev?.message || 'Worker error';
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          try { w.terminate(); } catch {}
+          reject(new Error(msg));
+        } else if (this._errorHandler) {
+          this._errorHandler(new Error(`Worker runtime error: ${msg}`));
+        }
+      };
+      w.onmessage = (ev) => {
+        const line = typeof ev.data === 'string' ? ev.data : String(ev.data || '');
+        if (!settled && line.includes('uciok')) {
+          settled = true;
+          clearTimeout(timer);
+          this.worker = w;
+          w.onmessage = (e2) => {
+            const l2 = typeof e2.data === 'string' ? e2.data : String(e2.data || '');
+            if (this._lineHandler) this._lineHandler(l2);
+          };
+          resolve();
+        }
+      };
+      w.postMessage('uci');
+    });
+  }
+
+  async ensureReady() {
+    if (this.worker && this.ready) return;
+    if (this.activeJsUrl) {
+      await this._boot(this.activeJsUrl);
+      this.ready = true;
+      return;
+    }
+    const r = await this.init();
+    if (!r.ok) throw new Error('Engine restart failed');
+  }
+
+  analyse(fen, depth, multiPv, prefixMoves = [], timeoutMs = 30000) {
+    return new Promise((resolve, reject) => {
+      if (!this.worker) return reject(new Error('Engine not initialized'));
+      let done = false;
+      let awaitingReady = true;
+      const pvs = {};
+      const cleanup = () => {
+        clearTimeout(timer);
+        this._lineHandler = null;
+        this._errorHandler = null;
+      };
+      const finish = (bestmoveLine) => {
+        if (done) return;
+        done = true;
+        cleanup();
+        pvs._bestmove = bestmoveLine || '';
+        resolve(pvs);
+      };
+      const fail = (err) => {
+        if (done) return;
+        done = true;
+        cleanup();
+        if (this.worker) {
+          try { this.worker.terminate(); } catch {}
+          this.worker = null;
+          this.ready = false;
+        }
+        reject(err);
+      };
+      const timer = setTimeout(() => {
+        fail(new Error(`Engine analysis timeout (${Math.round(timeoutMs / 1000)}s)`));
+      }, timeoutMs);
+      this._errorHandler = (err) => fail(err);
+      this._lineHandler = (line) => {
+        const trimmed = line.trim();
+        if (awaitingReady) {
+          if (trimmed === 'readyok') {
+            awaitingReady = false;
+            this.worker.postMessage(`go depth ${depth}`);
+          }
+          return;
+        }
+        if (line.startsWith('info ') && line.includes(' pv ') && line.includes(' score ')) {
+          const mpvM = line.match(/\bmultipv\s+(\d+)/);
+          const idx = mpvM ? parseInt(mpvM[1], 10) : 1;
+          const cpM = line.match(/\bscore\s+cp\s+(-?\d+)/);
+          const mateM = line.match(/\bscore\s+mate\s+(-?\d+)/);
+          const pvM = line.match(/\bpv\s+(.+)$/);
+          if (pvM && (cpM || mateM)) {
+            let cp = 0;
+            let mate = null;
+            if (mateM) {
+              mate = parseInt(mateM[1], 10);
+              cp = mate > 0 ? (100000 - Math.abs(mate) * 100) : (-100000 + Math.abs(mate) * 100);
+            } else {
+              cp = parseInt(cpM[1], 10);
+            }
+            const moves = pvM[1].trim().split(/\s+/);
+            pvs[idx] = { cp, mate, move: moves[0], pv: moves.slice(0, 6) };
+          }
+        } else if (line.startsWith('bestmove ')) {
+          finish(trimmed);
+        }
+      };
+      this.worker.postMessage('ucinewgame');
+      this.worker.postMessage(`setoption name MultiPV value ${multiPv}`);
+      const posCmd = prefixMoves.length
+        ? `position fen ${fen} moves ${prefixMoves.join(' ')}`
+        : `position fen ${fen}`;
+      this.worker.postMessage(posCmd);
+      this.worker.postMessage('isready');
+    });
+  }
+}
+
+/* ============================================================================
+ * 4. WAKE LOCK CONTROLLER
+ * ========================================================================== */
+let wakeLockSentinel = null;
+async function acquireWakeLock() {
+  const el = document.getElementById('wl-status');
+  if (!('wakeLock' in navigator)) {
+    el.textContent = 'Unsupported';
+    el.className = 'pill pill-warn';
+    return;
+  }
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    el.textContent = 'Active';
+    el.className = 'pill pill-ok';
+    wakeLockSentinel.addEventListener('release', () => {
+      el.textContent = 'Released';
+      el.className = 'pill';
+    });
+  } catch {
+    el.textContent = 'Blocked';
+    el.className = 'pill pill-warn';
+  }
+}
+async function releaseWakeLock() {
+  if (wakeLockSentinel) {
+    try { await wakeLockSentinel.release(); } catch {}
+    wakeLockSentinel = null;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && isRunning) acquireWakeLock();
+});
+
+/* ============================================================================
+ * 5. AUDIT RUNNER & UI
+ * ========================================================================== */
+const sf = new SameOriginStockfish();
+let loadedFiles = []; // [{ fileName, items: [...] }]
+let currentResults = new Map(); // key -> resultObj
+let isRunning = false;
+let pauseRequested = false;
+
+function extractItemsFromLevelJson(fileName, data) {
+  const items = [];
+  const lessons = data && data.lessons ? data.lessons : {};
+  for (const [lid, les] of Object.entries(lessons)) {
+    const isOpening = !!les.isOpening;
+    (les.workedExamples || []).forEach((we, idx) => {
+      items.push({
+        key: `${fileName}::${we.id || `${lid}-WE${idx + 1}`}`,
+        fileName, lesson: lid, id: we.id || `${lid}-WE${idx + 1}`, type: 'WE',
+        isOpening, fen: we.fen, moves: we.moves || [], san: we.san || [],
+        text: `${we.title || ''} ${we.caption || ''}`,
+      });
+    });
+    ((les.gradedPractice && les.gradedPractice.puzzles) || []).forEach((pz, idx) => {
+      items.push({
+        key: `${fileName}::${pz.id || `${lid}-P${idx + 1}`}`,
+        fileName, lesson: lid, id: pz.id || `${lid}-P${idx + 1}`, type: 'PRAC',
+        isOpening, fen: pz.fen, moves: pz.moves || [], san: pz.san || [],
+        text: `${pz.hint || ''} ${pz.explain || ''}`,
+      });
+    });
+    ((les.test && les.test.questions) || []).forEach((q, idx) => {
+      items.push({
+        key: `${fileName}::${q.id || `${lid}-T${idx + 1}`}`,
+        fileName, lesson: lid, id: q.id || `${lid}-T${idx + 1}`, type: 'TEST',
+        isOpening, fen: q.fen, moves: q.moves || [], san: q.san || [],
+        text: `${q.hint || ''} ${q.explain || ''}`,
+      });
+    });
+  }
+  return items;
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function getCurrentSettings() {
+  const depth = Math.max(6, Math.min(22, parseInt(document.getElementById('opt-depth').value, 10) || 14));
+  const multiPv = Math.max(1, Math.min(4, parseInt(document.getElementById('opt-multipv').value, 10) || 2));
+  return { depth, multiPv };
+}
+
+function makeItemKey(it, depth, multiPv) {
+  const sig = hashStr(`${it.fen}|${(it.moves || []).join(',')}`);
+  return `${it.fileName}::${it.id}::d${depth}:m${multiPv}:${sig}`;
+}
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function getAllQueuedItems() {
+  return loadedFiles.flatMap((f) => f.items);
+}
+
+function updateStatsUI() {
+  const all = getAllQueuedItems();
+  const { depth, multiPv } = getCurrentSettings();
+  let ok = 0, warn = 0, fail = 0;
+  for (const it of all) {
+    const r = currentResults.get(makeItemKey(it, depth, multiPv));
+    if (!r) continue;
+    if (r.status === 'OK') ok++;
+    else if (r.status === 'WARN') warn++;
+    else fail++;
+  }
+  const done = ok + warn + fail;
+  const pct = all.length ? Math.round((done * 100) / all.length) : 0;
+  document.getElementById('cnt-ok').textContent = ok;
+  document.getElementById('cnt-warn').textContent = warn;
+  document.getElementById('cnt-fail').textContent = fail;
+  document.getElementById('cnt-rem').textContent = Math.max(0, all.length - done);
+  document.getElementById('prog-text').textContent = `${done} / ${all.length} (${pct}%)`;
+  document.getElementById('prog-fill').style.width = `${pct}%`;
+  document.getElementById('btn-dl-json').disabled = done === 0;
+  document.getElementById('btn-dl-md').disabled = done === 0;
+}
+
+function renderLog() {
+  const filter = document.getElementById('opt-filter').value;
+  const box = document.getElementById('log-box');
+  const all = getAllQueuedItems();
+  const { depth, multiPv } = getCurrentSettings();
+  const matched = [];
+  for (const it of all) {
+    const r = currentResults.get(makeItemKey(it, depth, multiPv));
+    if (!r) continue;
+    if (filter === 'FAIL' && r.status !== 'FAIL') continue;
+    if (filter === 'ISSUES' && r.status === 'OK') continue;
+    matched.push(r);
+  }
+  const recent = matched.slice(-50).reverse();
+  const rows = recent.map((r) =>
+    `<div class="log-row"><span class="tag-${escHtml(r.status)}">[${escHtml(r.status)}]</span> ` +
+    `<strong>${escHtml(r.id)}</strong> (${escHtml(r.type)}) · given=<code>${escHtml(r.givenMove)}</code> (${r.givenCp}cp) ` +
+    `vs best=<code>${escHtml(r.bestMove || '-')}</code> (${r.bestCp}cp, diff=${r.diff}cp) — ${escHtml(r.reason)}</div>`
+  );
+  box.innerHTML = rows.join('') || '<div class="muted">No items match current filter yet.</div>';
+}
+
+async function evalPlayerPly(it, ply, depth, multiPv) {
+  await sf.ensureReady();
+  const prefix = it.moves.slice(0, ply);
+  const given = it.moves[ply];
+  const pvs = await sf.analyse(it.fen, depth, multiPv, prefix);
+  const pv1 = pvs[1] || { cp: 0, mate: null, move: null, pv: [] };
+  const pv2 = pvs[2] || null;
+
+  let givenCp;
+  let givenMate = null;
+  if (pv1.move === given) {
+    givenCp = pv1.cp;
+    givenMate = pv1.mate;
+  } else if (pv2 && pv2.move === given) {
+    givenCp = pv2.cp;
+    givenMate = pv2.mate;
+  } else {
+    await sf.ensureReady();
+    const sub = await sf.analyse(it.fen, Math.max(8, depth - 1), 1, prefix.concat([given]));
+    if (!sub[1] && typeof sub._bestmove === 'string' && sub._bestmove.includes('(none)')) {
+      const sanPly = Array.isArray(it.san) ? String(it.san[ply] || '') : '';
+      let isMate1 = sanPly.includes('#');
+      if (!isMate1) {
+        try {
+          const parsed = ChessValidator.parseFen(it.fen);
+          if (parsed.ok) {
+            let st = parsed.state;
+            for (const mv of prefix.concat([given])) {
+              const step = ChessValidator.applyUciMove(st, mv);
+              if (!step.ok) { st = null; break; }
+              st = step.state;
+            }
+            if (st) isMate1 = ChessValidator.inCheck(st, st.turn);
+          }
+        } catch {}
+      }
+      if (isMate1) {
+        givenCp = 99900;
+        givenMate = 1;
+      } else {
+        givenCp = 0;
+        givenMate = null;
+      }
+    } else {
+      const spv = sub[1] || { cp: 0, mate: null };
+      if (spv.mate !== null) {
+        // Opponent's mate score after our move: if opponent is mated in M (-M), we mate in M+1; if opponent mates in M (+M), we are mated in -M.
+        givenMate = spv.mate < 0 ? (-spv.mate + 1) : -spv.mate;
+        givenCp = givenMate > 0 ? (100000 - Math.abs(givenMate) * 100) : (-100000 + Math.abs(givenMate) * 100);
+      } else {
+        givenCp = -spv.cp;
+        givenMate = null;
+      }
+    }
+  }
+  return { ply, given, pv1, givenCp, givenMate, diff: pv1.cp - givenCp };
+}
+
+async function auditSingleItem(it, depth, multiPv) {
+  const itemKey = makeItemKey(it, depth, multiPv);
+  const val = ChessValidator.validateSequence(it.fen, it.moves);
+  if (!val.ok) {
+    return {
+      key: itemKey, fileName: it.fileName, lesson: it.lesson, id: it.id, type: it.type,
+      status: 'FAIL', givenMove: it.moves[0] || '', bestMove: null,
+      givenCp: 0, bestCp: 0, diff: 0, bestPv: [],
+      reason: `Illegal position/move: ${val.error}`, fen: it.fen,
+    };
+  }
+
+  let worstStatus = 'OK';
+  let worstRes = null;
+  let worstReason = '';
+  const sanStr = Array.isArray(it.san) ? it.san.join(' ') : String(it.san || '');
+  const claimsForcedMate = sanStr.includes('#') || /\b(forces (unavoidable )?checkmate|forced mate|mate in [123])\b/i.test(it.text);
+
+  // Full-line audit: verify EVERY ply (player moves: 0,2,4... AND opponent replies: 1,3,5...)
+  const sev = { OK: 0, WARN: 1, FAIL: 2 };
+  for (let ply = 0; ply < it.moves.length; ply++) {
+    const r = await evalPlayerPly(it, ply, depth, multiPv);
+    const isPlayerPly = (ply % 2 === 0);
+    let st = 'OK';
+    let rsn = r.pv1.move === r.given
+      ? `Ply ${ply + 1} matches Stockfish #1`
+      : `Ply ${ply + 1} within tolerance of #1 (diff=${r.diff}cp)`;
+
+    if (isPlayerPly) {
+      if (ply === 0 && claimsForcedMate && (r.givenMate === null || r.givenMate <= 0)) {
+        st = 'FAIL';
+        rsn = `Claims forced mate, but Stockfish sees no forced mate after ${r.given} (${r.givenCp}cp)`;
+      } else if (r.givenCp <= -90000 && r.pv1.cp > -90000) {
+        st = 'FAIL';
+        rsn = `Ply ${ply + 1} (${r.given}) blunders into forced mate (best: ${r.pv1.move} at ${r.pv1.cp}cp)`;
+      } else if (r.pv1.cp >= 90000 && r.givenCp < 600) {
+        st = 'FAIL';
+        rsn = `Ply ${ply + 1} (${r.given}) misses forced mate ${r.pv1.move} (given eval: ${r.givenCp}cp)`;
+      } else if (r.diff >= 150) {
+        st = 'FAIL';
+        rsn = `Ply ${ply + 1} (${r.given}) clearly worse than #1 ${r.pv1.move} by ${r.diff}cp`;
+      } else if (r.diff > 50 || (r.pv1.cp >= 90000 && r.givenCp < 90000)) {
+        st = 'WARN';
+        rsn = r.pv1.cp >= 90000
+          ? `Ply ${ply + 1} slower win / misses faster mate ${r.pv1.move}`
+          : `Ply ${ply + 1} suboptimal by ${r.diff}cp vs ${r.pv1.move}`;
+      }
+    } else {
+      // Opponent reply must be Top-1, Top-2, or within 30cp (unless both sides in forced mate)
+      const bothMate = (r.pv1.mate !== null && r.givenMate !== null && Math.sign(r.pv1.mate) === Math.sign(r.givenMate));
+      if (!bothMate && r.diff > 100) {
+        st = 'FAIL';
+        rsn = `Opponent reply ply ${ply + 1} (${r.given}) is weak by ${r.diff}cp vs ${r.pv1.move}`;
+      } else if (!bothMate && r.diff > 30) {
+        st = 'WARN';
+        rsn = `Opponent reply ply ${ply + 1} (${r.given}) slightly inaccurate by ${r.diff}cp vs ${r.pv1.move}`;
+      }
+    }
+
+    if (!worstRes || sev[st] > sev[worstStatus] || (sev[st] === sev[worstStatus] && r.diff > worstRes.diff)) {
+      worstStatus = st;
+      worstRes = r;
+      worstReason = rsn;
+    }
+    if (worstStatus === 'FAIL') break;
+  }
+
+  // Final-position check: ensure opponent does not have hanging mate-in-1 after the line
+  if (worstStatus !== 'FAIL' && it.moves.length % 2 === 1) {
+    await sf.ensureReady();
+    const endCheck = await sf.analyse(it.fen, Math.max(8, depth - 2), 1, it.moves);
+    const endPv = endCheck[1];
+    if (endPv && endPv.mate === 1) {
+      worstStatus = 'FAIL';
+      worstReason = `Final position allows opponent Mate-in-1 (${endPv.move})`;
+    }
+  }
+
+  return {
+    key: itemKey, fileName: it.fileName, lesson: it.lesson, id: it.id, type: it.type,
+    status: worstStatus, givenMove: worstRes.given, bestMove: worstRes.pv1.move,
+    givenCp: worstRes.givenCp, bestCp: worstRes.pv1.cp, diff: worstRes.diff, bestPv: worstRes.pv1.pv,
+    reason: worstReason, fen: it.fen,
+  };
+}
+
+async function runAuditLoop() {
+  if (!sf.ready && !sf.activeJsUrl) return;
+  if (isRunning) return;
+  isRunning = true;
+  pauseRequested = false;
+  document.getElementById('btn-start').disabled = true;
+  document.getElementById('btn-pause').disabled = false;
+  await acquireWakeLock();
+
+  const { depth, multiPv } = getCurrentSettings();
+  const all = getAllQueuedItems();
+
+  for (const it of all) {
+    if (pauseRequested) break;
+    const itemKey = makeItemKey(it, depth, multiPv);
+    if (currentResults.has(itemKey)) continue;
+    document.getElementById('cur-item').textContent = `Auditing ${it.id} (${it.fileName}) @ depth ${depth}, MultiPV ${multiPv}…`;
+    let audited = false;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await sf.ensureReady();
+        const res = await auditSingleItem(it, depth, multiPv);
+        currentResults.set(itemKey, res);
+        await AuditDB.putResult(res);
+        audited = true;
+        break;
+      } catch (err) {
+        lastErr = err;
+        try { await sf.ensureReady(); } catch {}
+      }
+    }
+    if (!audited) {
+      // Do NOT save transient Engine error to IndexedDB as FAIL; pause and show retry banner
+      pauseRequested = true;
+      const diagEl = document.getElementById('sf-diag');
+      if (diagEl) {
+        diagEl.className = 'notice err';
+        diagEl.style.display = 'block';
+        diagEl.innerHTML = `<strong>Engine paused on ${escapeHtml(it.id)}:</strong> ${escapeHtml(lastErr?.message || String(lastErr))}. Item was NOT saved as FAIL — tap <strong>Start / Resume Audit</strong> to retry.`;
+      }
+      break;
+    }
+    updateStatsUI();
+    renderLog();
+  }
+
+  isRunning = false;
+  await releaseWakeLock();
+  document.getElementById('btn-start').disabled = false;
+  document.getElementById('btn-pause').disabled = true;
+  document.getElementById('cur-item').textContent = pauseRequested ? 'Paused (progress saved in IndexedDB)' : 'Audit Complete!';
+}
+
+async function hydrateSavedResults() {
+  currentResults.clear();
+  for (const f of loadedFiles) {
+    const saved = await AuditDB.getByFile(f.fileName);
+    for (const rec of saved) currentResults.set(rec.key, rec);
+  }
+  const all = getAllQueuedItems();
+  const { depth, multiPv } = getCurrentSettings();
+  const resumed = all.filter((it) => currentResults.has(makeItemKey(it, depth, multiPv))).length;
+  document.getElementById('file-label').textContent =
+    `${loadedFiles.map((f) => f.fileName).join(', ')} (${all.length} items${resumed ? ` · Resumed ${resumed} from IndexedDB` : ''})`;
+  document.getElementById('btn-start').disabled = !sf.ready || all.length === 0;
+  updateStatsUI();
+  renderLog();
+}
+
+function downloadBlob(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 10000);
+}
+
+function buildReportData() {
+  const { depth, multiPv } = getCurrentSettings();
+  const all = getAllQueuedItems().map((it) => currentResults.get(makeItemKey(it, depth, multiPv))).filter(Boolean);
+  const fails = all.filter((r) => r.status === 'FAIL');
+  const warns = all.filter((r) => r.status === 'WARN');
+  const oks = all.filter((r) => r.status === 'OK');
+  return {
+    generatedAt: new Date().toISOString(),
+    engine: sf.modeLabel,
+    depth: parseInt(document.getElementById('opt-depth').value, 10) || 14,
+    multiPv: parseInt(document.getElementById('opt-multipv').value, 10) || 2,
+    files: loadedFiles.map((f) => f.fileName),
+    summary: { total: all.length, ok: oks.length, warn: warns.length, fail: fails.length },
+    failIds: fails.map((r) => r.id),
+    warnIds: warns.map((r) => r.id),
+    fails,
+    warns,
+    all,
+  };
+}
+
+document.getElementById('btn-dl-json').addEventListener('click', () => {
+  const rep = buildReportData();
+  downloadBlob('rookwise-audit-report.json', JSON.stringify(rep, null, 2), 'application/json');
+});
+
+document.getElementById('btn-dl-md').addEventListener('click', () => {
+  const rep = buildReportData();
+  const lines = [
+    '# RookWise Stockfish Audit Report',
+    '',
+    `- **Generated:** ${rep.generatedAt}`,
+    `- **Engine:** ${rep.engine} (Depth ${rep.depth}, MultiPV ${rep.multiPv})`,
+    `- **Files:** ${rep.files.join(', ')}`,
+    `- **Summary:** Total ${rep.summary.total} · OK ${rep.summary.ok} · WARN ${rep.summary.warn} · FAIL ${rep.summary.fail}`,
+    '',
+    `## FAIL Items (${rep.fails.length})`,
+    '',
+    '| ID | Type | Given | Best | Diff (cp) | Reason | FEN |',
+    '|---|---|---|---|---:|---|---|',
+    ...rep.fails.map((r) => `| \`${r.id}\` | ${r.type} | \`${r.givenMove}\` (${r.givenCp}) | \`${r.bestMove || '-'}\` (${r.bestCp}) | ${r.diff} | ${r.reason} | \`${r.fen}\` |`),
+    '',
+    `## WARN Items (${rep.warns.length})`,
+    '',
+    '| ID | Type | Given | Best | Diff (cp) | Reason |',
+    '|---|---|---|---|---:|---|',
+    ...rep.warns.map((r) => `| \`${r.id}\` | ${r.type} | \`${r.givenMove}\` (${r.givenCp}) | \`${r.bestMove || '-'}\` (${r.bestCp}) | ${r.diff} | ${r.reason} |`),
+    '',
+  ];
+  downloadBlob('rookwise-audit-report.md', lines.join('\n'), 'text/markdown');
+});
+
+document.getElementById('file-picker').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  loadedFiles = [];
+  for (const f of files) {
+    try {
+      const data = JSON.parse(await f.text());
+      loadedFiles.push({ fileName: f.name, items: extractItemsFromLevelJson(f.name, data) });
+    } catch (err) {
+      alert(`Failed to parse ${f.name}: ${err.message}`);
+    }
+  }
+  await hydrateSavedResults();
+});
+
+document.getElementById('btn-load-origin').addEventListener('click', async () => {
+  const url = document.getElementById('same-origin-select').value;
+  if (!url) return;
+  try {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    const fname = url.split('/').pop();
+    loadedFiles = [{ fileName: fname, items: extractItemsFromLevelJson(fname, data) }];
+    await hydrateSavedResults();
+  } catch (err) {
+    alert(`Could not fetch ${url}: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-start').addEventListener('click', runAuditLoop);
+document.getElementById('btn-pause').addEventListener('click', () => { pauseRequested = true; });
+document.getElementById('opt-filter').addEventListener('change', renderLog);
+document.getElementById('opt-depth').addEventListener('change', hydrateSavedResults);
+document.getElementById('opt-multipv').addEventListener('change', hydrateSavedResults);
+document.getElementById('btn-clear-db').addEventListener('click', async () => {
+  if (!confirm('Clear all saved audit progress from IndexedDB?')) return;
+  await AuditDB.clearAll();
+  currentResults.clear();
+  updateStatsUI();
+  renderLog();
+});
+
+// Boot same-origin Stockfish on load
+(async () => {
+  const stEl = document.getElementById('sf-status');
+  const diagEl = document.getElementById('sf-diag');
+  const res = await sf.init();
+  if (res.ok) {
+    stEl.textContent = `Ready · ${res.label}`;
+    stEl.className = 'pill pill-ok';
+    if (getAllQueuedItems().length > 0) document.getElementById('btn-start').disabled = false;
+  } else {
+    stEl.textContent = 'Missing local Stockfish files';
+    stEl.className = 'pill pill-fail';
+    diagEl.className = 'notice err';
+    diagEl.style.display = 'block';
+    diagEl.innerHTML =
+      '<strong>Same-origin Stockfish files not found.</strong> Place <code>stockfish-19-lite-single.js</code> + ' +
+      '<code>stockfish-19-lite-single.wasm</code> (or fallback <code>stockfish.js</code>) in the same folder as <code>audit.html</code>, ' +
+      'and serve over HTTP/HTTPS (e.g., GitHub Pages or localhost).<br/>Probe details: ' + res.errors.join(' | ');
+  }
+})();
+</script>
+</body>
+</html>
