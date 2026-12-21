@@ -17,7 +17,6 @@
         "fork"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Batch 0A uses 18 hand-written fork puzzles verified with python-chess. In Batch 0B, upload course/puzzles-level-2.json (built from the Lichess CC0 database) to unlock the full 42-puzzle graded set.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -797,7 +796,6 @@
         "pin"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written Pin puzzles (6E + 6M + 6H). Upload course/puzzles-level-2.json (built via scripts/build_course_puzzles.py) to swap in the full Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -1405,7 +1403,6 @@
         "skewer"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written Skewer & X-Ray puzzles (6E + 6M + 6H). Upload course/puzzles-level-2.json (built via scripts/build_course_puzzles.py) to swap in the full Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -2105,7 +2102,6 @@
         "discoveredAttack"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written Discovered Attack & Double Check puzzles (6E + 6M + 6H). Upload course/puzzles-level-2.json (built via scripts/build_course_puzzles.py) to swap in the full Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -2756,7 +2752,6 @@
         "mateIn2"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written forced Mate-in-2 puzzles (6E + 6M + 6H). Upload course/puzzles-level-2.json (built via scripts/build_course_puzzles.py) to swap in the full Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -3484,7 +3479,6 @@
         "pawnEndgame"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-2.json",
-      "puzzlePackNotice": "Hybrid Endgame Lesson: keeps all 15 hand-made theory exercises (Opposition, Key Squares, Rule of the Square, Breakthroughs) AND automatically appends extra graded Lichess pawnEndgame puzzles when course/puzzles-level-2.json is uploaded.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -4063,7 +4057,6 @@
       "prerequisite": "L1.8",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made opening repertoire lesson (15 graded exercises verified with python-chess). Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -4582,7 +4575,6 @@
       "prerequisite": "L2.7",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made opening repertoire lesson (15 graded exercises verified with python-chess). Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -5101,7 +5093,6 @@
       "prerequisite": "L2.8",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made opening repertoire lesson (15 graded exercises verified with python-chess). Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,

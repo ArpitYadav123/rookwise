@@ -14,7 +14,6 @@
       "prerequisite": null,
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made conceptual lesson (15 graded exercises verified with python-chess).",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -588,7 +587,6 @@
         "mateIn1"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-1.json",
-      "puzzlePackNotice": "Uses 18 hand-written Mate-in-1 puzzles (each verified to have a single unique mate-in-1). Upload course/puzzles-level-1.json (built via scripts/build_course_puzzles.py) to swap in the full 42-puzzle Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -1206,7 +1204,6 @@
       "prerequisite": "L1.2",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made conceptual lesson (15 graded exercises verified with python-chess Static Exchange Evaluation).",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -1847,7 +1844,6 @@
         "backRankMate"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-1.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written Back-Rank Mate puzzles (6E + 6M + 6H). Upload course/puzzles-level-1.json (built via scripts/build_course_puzzles.py) to swap in the full 42-puzzle Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -2561,7 +2557,6 @@
         "mateIn2"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-1.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written Ladder & Queen+King mating puzzles (6E + 6M + 6H). Upload course/puzzles-level-1.json to swap in the full 42-puzzle Lichess CC0 pack.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -3261,7 +3256,6 @@
       "prerequisite": "L1.5",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made conceptual lesson (15 graded exercises verified with python-chess).",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -3853,7 +3847,6 @@
       "prerequisite": "L1.1",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made opening principles lesson (15 graded exercises verified with python-chess). Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -4384,7 +4377,6 @@
       "prerequisite": "L1.7",
       "category": "handmade",
       "lichessThemes": [],
-      "puzzlePackNotice": "Hand-made opening concepts lesson (15 graded exercises verified with python-chess). Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
@@ -4911,7 +4903,6 @@
         "mateIn1"
       ],
       "puzzlePackReplaceFile": "./course/puzzles-level-1.json",
-      "puzzlePackNotice": "Uses 18 verified hand-written early-trap puzzles (6E + 6M + 6H). Upload course/puzzles-level-1.json (built via scripts/build_course_puzzles.py) to swap in the full Lichess CC0 pack. Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
       "explanation": {
         "aiWritten": true,
         "engineVerified": false,
