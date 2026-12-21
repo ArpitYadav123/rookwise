@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "courseVersion": "21-M7C",
+  "title": "RookWise 600 → 2000 Chess Course",
+  "description": "Structured 7-level coaching curriculum: brief concept explanation, guided worked examples, high-volume graded practice, mixed review, 80%-pass tests, and Coach drills.",
+  "openingNotice": "Opening lines are AI-written and should be checked against the Lichess Opening Explorer.",
+  "levels": [
+    {
+      "id": 1,
+      "band": "600–800",
+      "title": "Level 1: Board Vision, Safety & First Openings",
+      "dataFile": "./course/level-1.json",
+      "puzzleFile": "./course/puzzles-level-1.json",
+      "modules": [
+        {
+          "id": "M1A",
+          "type": "tactics",
+          "title": "Module 1A — Blunder Check & Mate in 1",
+          "lessons": [
+            {
+              "id": "L1.1",
+              "title": "Board Vision & Hanging Pieces",
+              "concept": "Spot undefended pieces and loose squares before moving.",
+              "whyItMatters": "Eliminates 1-move blunders, the #1 cause of losses under 800.",
+              "prerequisite": null,
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L1.2",
+              "title": "Checkmate in 1",
+              "concept": "Recognize instant checkmates with queens, rooks, and minor pieces.",
+              "whyItMatters": "Trains your eye to finish winning attacks immediately.",
+              "prerequisite": "L1.1",
+              "category": "lichess",
+              "lichessThemes": [
+                "mateIn1"
+              ],
+              "available": true
+            },
+            {
+              "id": "L1.3",
+              "title": "Basic Piece Trades & Counting",
+              "concept": "Compare attackers vs. defenders and piece values (1-3-3-5-9).",
+              "whyItMatters": "Stops you from giving up more material than you win.",
+              "prerequisite": "L1.2",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M1B",
+          "type": "strategy",
+          "title": "Module 1B — Basic Checkmates & Safety",
+          "lessons": [
+            {
+              "id": "L1.4",
+              "title": "Back-Rank Mate",
+              "concept": "Exploit a king trapped behind its own pawns on the 1st/8th rank.",
+              "whyItMatters": "Wins many games instantly and teaches why creating luft matters.",
+              "prerequisite": "L1.2",
+              "category": "lichess",
+              "lichessThemes": [
+                "backRankMate"
+              ],
+              "available": true
+            },
+            {
+              "id": "L1.5",
+              "title": "Ladder Mate & Queen+King Mate",
+              "concept": "Force a lone king to the edge with two rooks or a queen.",
+              "whyItMatters": "Converts winning endgames without accidentally stalemating.",
+              "prerequisite": "L1.4",
+              "category": "lichess",
+              "lichessThemes": [
+                "mateIn2"
+              ],
+              "available": true
+            },
+            {
+              "id": "L1.6",
+              "title": "King Safety & Avoiding Stalemate",
+              "concept": "Castle early and always leave the enemy king a legal move when ahead.",
+              "whyItMatters": "Protects your king in the middlegame and avoids throwing away wins.",
+              "prerequisite": "L1.5",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M1C",
+          "type": "openings",
+          "title": "Module 1C — Opening Principles & Early Traps",
+          "lessons": [
+            {
+              "id": "L1.7",
+              "title": "Golden Opening Principles",
+              "concept": "Control the center, develop knights and bishops, castle early.",
+              "whyItMatters": "Gives you safe, active positions in any opening without memorizing.",
+              "prerequisite": "L1.1",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L1.8",
+              "title": "Basic 1.e4 & 1.d4 Ideas",
+              "concept": "Understand what 1.e4 and 1.d4 fight for and how to reply solidly.",
+              "whyItMatters": "Builds comfort against the two most common first moves in chess.",
+              "prerequisite": "L1.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L1.9",
+              "title": "Stopping Early Traps (Scholar's & Fried Liver)",
+              "concept": "Defend f7/f2 and punish premature queen attacks.",
+              "whyItMatters": "Prevents quick losses in the first 6 moves.",
+              "prerequisite": "L1.8",
+              "category": "lichess",
+              "lichessThemes": [
+                "opening",
+                "mateIn1"
+              ],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "band": "800–1000",
+      "title": "Level 2: Core Tactical Motifs & First Repertoire",
+      "dataFile": "./course/level-2.json",
+      "puzzleFile": "./course/puzzles-level-2.json",
+      "modules": [
+        {
+          "id": "M2A",
+          "type": "tactics",
+          "title": "Module 2A — Fundamental Tactics",
+          "lessons": [
+            {
+              "id": "L2.1",
+              "title": "Forks (Double Attacks)",
+              "concept": "Attack two or more enemy targets at once so only one can be saved.",
+              "whyItMatters": "The most common tactical motif at every rating level.",
+              "prerequisite": "L1.9",
+              "category": "lichess",
+              "lichessThemes": [
+                "fork"
+              ],
+              "available": true
+            },
+            {
+              "id": "L2.2",
+              "title": "Pins (Absolute & Relative)",
+              "concept": "Immobilize a piece shielding the king or a higher-value target.",
+              "whyItMatters": "Freezes defenders and lets you pile up attackers on the pinned piece.",
+              "prerequisite": "L2.1",
+              "category": "lichess",
+              "lichessThemes": [
+                "pin"
+              ],
+              "available": true
+            },
+            {
+              "id": "L2.3",
+              "title": "Skewers & X-Ray Attacks",
+              "concept": "Attack a high-value piece to win a piece lined up behind it.",
+              "whyItMatters": "Decides rook and bishop endgames and punishes exposed kings.",
+              "prerequisite": "L2.2",
+              "category": "lichess",
+              "lichessThemes": [
+                "skewer"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M2B",
+          "type": "strategy",
+          "title": "Module 2B — Discovered Attacks & Pawn Endgames",
+          "lessons": [
+            {
+              "id": "L2.4",
+              "title": "Discovered Attacks & Discovered Checks",
+              "concept": "Move one piece to unleash a hidden attack from a piece behind it.",
+              "whyItMatters": "Creates unstoppable double threats, especially with discovered check.",
+              "prerequisite": "L2.3",
+              "category": "lichess",
+              "lichessThemes": [
+                "discoveredAttack"
+              ],
+              "available": true
+            },
+            {
+              "id": "L2.5",
+              "title": "Mate in 2 Patterns",
+              "concept": "Calculate forcing 2-move checkmate sequences.",
+              "whyItMatters": "Builds short calculation discipline (checks, captures, threats).",
+              "prerequisite": "L2.4",
+              "category": "lichess",
+              "lichessThemes": [
+                "mateIn2"
+              ],
+              "available": true
+            },
+            {
+              "id": "L2.6",
+              "title": "King + Pawn Endgames: Opposition & Key Squares",
+              "concept": "Use direct opposition and key squares to promote or hold a draw.",
+              "whyItMatters": "Every endgame eventually reduces to king and pawn races.",
+              "prerequisite": "L2.5",
+              "category": "hybrid",
+              "lichessThemes": [
+                "pawnEndgame"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M2C",
+          "type": "openings",
+          "title": "Module 2C — Starter White & Black Repertoire",
+          "lessons": [
+            {
+              "id": "L2.7",
+              "title": "White Starter: Italian Game Basics",
+              "concept": "1.e4 e5 2.Nf3 Nc6 3.Bc4 — rapid development targeting f7.",
+              "whyItMatters": "Teaches classical piece play and open-center tactics.",
+              "prerequisite": "L1.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L2.8",
+              "title": "Black vs 1.e4: Classical 1...e5 Setup",
+              "concept": "Fight for the center directly and develop smoothly against 1.e4.",
+              "whyItMatters": "Gives Black active pieces and clear tactical counterplay.",
+              "prerequisite": "L2.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L2.9",
+              "title": "Black vs 1.d4: Queen's Gambit Declined Basics",
+              "concept": "1.d4 d5 2.c4 e6 — solid central stronghold and safe development.",
+              "whyItMatters": "A rock-solid defense usable from 800 all the way to grandmaster level.",
+              "prerequisite": "L2.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "band": "1000–1200",
+      "title": "Level 3: Tactical Combinations & Practical Endgames",
+      "dataFile": "./course/level-3.json",
+      "puzzleFile": "./course/puzzles-level-3.json",
+      "modules": [
+        {
+          "id": "M3A",
+          "type": "tactics",
+          "title": "Module 3A — Removing Defenders & Combinations",
+          "lessons": [
+            {
+              "id": "L3.1",
+              "title": "Removing the Defender & Overloading",
+              "concept": "Eliminate or distract a piece doing two defensive jobs at once.",
+              "whyItMatters": "Unlocks tactics that look defended at first glance.",
+              "prerequisite": "L2.6",
+              "category": "lichess",
+              "lichessThemes": [
+                "deflection",
+                "attraction"
+              ],
+              "available": true
+            },
+            {
+              "id": "L3.2",
+              "title": "Trapped Pieces",
+              "concept": "Cut off a piece's escape squares before attacking it.",
+              "whyItMatters": "Wins knights, bishops, and even queens in the middlegame.",
+              "prerequisite": "L3.1",
+              "category": "lichess",
+              "lichessThemes": [
+                "trappedPiece"
+              ],
+              "available": true
+            },
+            {
+              "id": "L3.3",
+              "title": "Zwischenzug (In-Between Moves)",
+              "concept": "Insert a forcing check or threat before recapturing.",
+              "whyItMatters": "Turns equal trades into winning material gains.",
+              "prerequisite": "L3.2",
+              "category": "lichess",
+              "lichessThemes": [
+                "intermezzo"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M3B",
+          "type": "strategy",
+          "title": "Module 3B — Open Files, Outposts & Rook Endgames I",
+          "lessons": [
+            {
+              "id": "L3.4",
+              "title": "Open Files & The 7th Rank",
+              "concept": "Place rooks on open files and invade the 7th rank.",
+              "whyItMatters": "Gives you a clear plan when no immediate tactic exists.",
+              "prerequisite": "L3.3",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L3.5",
+              "title": "Good vs. Bad Bishops & Knight Outposts",
+              "concept": "Trade bad bishops and plant knights on protected central squares.",
+              "whyItMatters": "Creates lasting positional advantages that generate tactics.",
+              "prerequisite": "L3.4",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L3.6",
+              "title": "Rook Endgames I: Active Rook & Cutting Off the King",
+              "concept": "Keep your rook active behind passed pawns and cut off the enemy king.",
+              "whyItMatters": "Rook endgames occur in ~50% of all practical games.",
+              "prerequisite": "L3.5",
+              "category": "hybrid",
+              "lichessThemes": [
+                "rookEndgame"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M3C",
+          "type": "openings",
+          "title": "Module 3C — Expanding Your Repertoire",
+          "lessons": [
+            {
+              "id": "L3.7",
+              "title": "White vs Sicilian & French Basics",
+              "concept": "Clear, principled plans against 1...c5 and 1...e6.",
+              "whyItMatters": "Prepares you for the two most popular Black alternatives to 1...e5.",
+              "prerequisite": "L2.9",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L3.8",
+              "title": "Black vs Italian & Ruy Lopez",
+              "concept": "Solid development and timely ...d5 break ideas.",
+              "whyItMatters": "Keeps Black comfortable in the main 1.e4 e5 battlegrounds.",
+              "prerequisite": "L3.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L3.9",
+              "title": "Black vs London System",
+              "concept": "Counter 1.d4 d5 2.Bf4 with ...c5 and active queen/bishop play.",
+              "whyItMatters": "The London System is extremely common from 1000 to 1600.",
+              "prerequisite": "L3.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "band": "1200–1400",
+      "title": "Level 4: Calculation, Pawn Structure & Essential Endgames",
+      "dataFile": "./course/level-4.json",
+      "puzzleFile": "./course/puzzles-level-4.json",
+      "modules": [
+        {
+          "id": "M4A",
+          "type": "tactics",
+          "title": "Module 4A — Deepening Calculation",
+          "lessons": [
+            {
+              "id": "L4.1",
+              "title": "Mate in 3 & Mating Nets",
+              "concept": "Calculate 3-move forcing mates and quiet mating-net moves.",
+              "whyItMatters": "Extends your calculation horizon beyond 1–2 moves.",
+              "prerequisite": "L3.6",
+              "category": "lichess",
+              "lichessThemes": [
+                "mateIn3"
+              ],
+              "available": true
+            },
+            {
+              "id": "L4.2",
+              "title": "Clearance, Interference & Decoy",
+              "concept": "Vacate a square/line or block a defender's path.",
+              "whyItMatters": "Unlocks creative tactical solutions in complex middlegames.",
+              "prerequisite": "L4.1",
+              "category": "lichess",
+              "lichessThemes": [
+                "clearance",
+                "interference"
+              ],
+              "available": true
+            },
+            {
+              "id": "L4.3",
+              "title": "Kingside Attack Patterns (Greek Gift & f7/h7)",
+              "concept": "Spot classic sacrifices on h7/g7/f7 when defenders are absent.",
+              "whyItMatters": "Turns piece activity into decisive attacks on the enemy king.",
+              "prerequisite": "L4.2",
+              "category": "lichess",
+              "lichessThemes": [
+                "kingsideAttack",
+                "sacrifice"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M4B",
+          "type": "strategy",
+          "title": "Module 4B — Pawn Structure & Lucena/Philidor",
+          "lessons": [
+            {
+              "id": "L4.4",
+              "title": "Pawn Weaknesses: Isolated, Doubled & Backward",
+              "concept": "Identify fixed pawn targets and blockade them.",
+              "whyItMatters": "Gives you long-term strategic targets to attack or defend.",
+              "prerequisite": "L4.3",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L4.5",
+              "title": "Lucena & Philidor Positions",
+              "concept": "Master the two foundational winning and drawing rook endgame techniques.",
+              "whyItMatters": "Saves dozens of half-points and converts won rook endgames cleanly.",
+              "prerequisite": "L4.4",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L4.6",
+              "title": "Defensive Tactics: Perpetual & Stalemate",
+              "concept": "Find saving counterplay when down material.",
+              "whyItMatters": "Teaches resilience and turns lost positions into draws.",
+              "prerequisite": "L4.5",
+              "category": "lichess",
+              "lichessThemes": [
+                "defensiveMove"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M4C",
+          "type": "openings",
+          "title": "Module 4C — Middlegame Plans from Your Openings",
+          "lessons": [
+            {
+              "id": "L4.7",
+              "title": "Italian / Giuoco Piano Plans (c3–d4 & Nf1–g3)",
+              "concept": "Connect opening moves to middlegame pawn breaks and knight maneuvers.",
+              "whyItMatters": "Stops you from feeling lost right after move 10.",
+              "prerequisite": "L3.9",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L4.8",
+              "title": "Carlsbad & QGD Pawn Breaks (...c5 vs e4)",
+              "concept": "Understand the key central breaks for Black in 1.d4 d5 structures.",
+              "whyItMatters": "Turns passive QGD positions into active counterplay.",
+              "prerequisite": "L4.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L4.9",
+              "title": "Handling Gambits Safely (Smith-Morra, King's Gambit, Stafford)",
+              "concept": "Know when to accept, return the pawn, and complete development.",
+              "whyItMatters": "Neutralizes tricky online gambits without memorizing 20 moves.",
+              "prerequisite": "L4.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "band": "1400–1600",
+      "title": "Level 5: Positional Planning & Complex Endgames",
+      "dataFile": "./course/level-5.json",
+      "puzzleFile": "./course/puzzles-level-5.json",
+      "modules": [
+        {
+          "id": "M5A",
+          "type": "tactics",
+          "title": "Module 5A — Quiet Moves & Multi-Move Combinations",
+          "lessons": [
+            {
+              "id": "L5.1",
+              "title": "Quiet Moves in Calculation",
+              "concept": "Spot non-checking, non-capturing moves that seal a winning threat.",
+              "whyItMatters": "Separates 1400 calculators from 1600+ tacticians.",
+              "prerequisite": "L4.6",
+              "category": "lichess",
+              "lichessThemes": [
+                "quietMove"
+              ],
+              "available": true
+            },
+            {
+              "id": "L5.2",
+              "title": "Zugzwang & Waiting Moves",
+              "concept": "Force the opponent to weaken their own position because any move hurts.",
+              "whyItMatters": "Critical weapon in endgames and cramped middlegames.",
+              "prerequisite": "L5.1",
+              "category": "lichess",
+              "lichessThemes": [
+                "zugzwang"
+              ],
+              "available": true
+            },
+            {
+              "id": "L5.3",
+              "title": "Tactical Sacrifices for Initiative",
+              "concept": "Give up material for open lines, king exposure, or unstoppable passed pawns.",
+              "whyItMatters": "Expands your attacking toolbox beyond simple material grabs.",
+              "prerequisite": "L5.2",
+              "category": "lichess",
+              "lichessThemes": [
+                "sacrifice",
+                "crushing"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M5B",
+          "type": "strategy",
+          "title": "Module 5B — Pawn Chains & Minor/Queen Endgames",
+          "lessons": [
+            {
+              "id": "L5.4",
+              "title": "Isolated Queen's Pawn (IQP) Plans",
+              "concept": "Play with an IQP (piece activity & d5 break) and against it (blockade & trades).",
+              "whyItMatters": "One of the most common strategic structures across all openings.",
+              "prerequisite": "L5.3",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L5.5",
+              "title": "Opposite-Colored & Same-Colored Bishop Endgames",
+              "concept": "Exploit attacking potential in middlegames and fortress draws in endgames.",
+              "whyItMatters": "Prevents misjudging bishop-pair and opposite-bishop transitions.",
+              "prerequisite": "L5.4",
+              "category": "hybrid",
+              "lichessThemes": [
+                "bishopEndgame"
+              ],
+              "available": true
+            },
+            {
+              "id": "L5.6",
+              "title": "Queen Endgames & Perpetual Check",
+              "concept": "Centralize the queen, push passed pawns, and avoid perpetual check.",
+              "whyItMatters": "Queen endgames are notoriously sharp and easy to blunder.",
+              "prerequisite": "L5.5",
+              "category": "hybrid",
+              "lichessThemes": [
+                "queenEndgame"
+              ],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M5C",
+          "type": "openings",
+          "title": "Module 5C — Club-Level Repertoire Upgrade",
+          "lessons": [
+            {
+              "id": "L5.7",
+              "title": "White Repertoire: Anti-Sicilian or Open Sicilian Framework",
+              "concept": "Choose a coherent structure against 1...c5 with clear piece plans.",
+              "whyItMatters": "Handles the #1 most frequent defense at 1500+.",
+              "prerequisite": "L4.9",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L5.8",
+              "title": "Black vs 1.e4: Deepening Your Main Defense",
+              "concept": "Key sidelines, pawn structures, and typical tactical motifs.",
+              "whyItMatters": "Eliminates opening surprises and reaches playable middlegames.",
+              "prerequisite": "L5.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L5.9",
+              "title": "Black vs 1.c4 & 1.Nf3 (Flank Openings)",
+              "concept": "Principled central setups against English and Réti systems.",
+              "whyItMatters": "Completes your Black repertoire against every reasonable White first move.",
+              "prerequisite": "L5.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "band": "1600–1800",
+      "title": "Level 6: Prophylaxis, Imbalances & Endgame Technique",
+      "dataFile": "./course/level-6.json",
+      "puzzleFile": "./course/puzzles-level-6.json",
+      "modules": [
+        {
+          "id": "M6A",
+          "type": "tactics",
+          "title": "Module 6A — Deep Calculation & Candidate Moves",
+          "lessons": [
+            {
+              "id": "L6.1",
+              "title": "Long Calculation (4+ Move Lines)",
+              "concept": "Compare candidate moves systematically without skipping opponent replies.",
+              "whyItMatters": "Essential for surviving sharp 1600–1800 tactical battles.",
+              "prerequisite": "L5.6",
+              "category": "lichess",
+              "lichessThemes": [
+                "veryLong"
+              ],
+              "available": true
+            },
+            {
+              "id": "L6.2",
+              "title": "Prophylactic Thinking",
+              "concept": "Ask 'What is my opponent's idea?' before launching your own plan.",
+              "whyItMatters": "Prevents counterplay before it starts — hallmark of 1700+ play.",
+              "prerequisite": "L6.1",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L6.3",
+              "title": "Positional Exchange Sacrifices",
+              "concept": "Give up rook for minor piece + dark-square control or passed pawns.",
+              "whyItMatters": "Breaks deadlocks and punishes passive rooks.",
+              "prerequisite": "L6.2",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M6B",
+          "type": "strategy",
+          "title": "Module 6B — Minority Attack & Triangulation",
+          "lessons": [
+            {
+              "id": "L6.4",
+              "title": "Minority Attack & Carlsbad Structure",
+              "concept": "Advance b4–b5 to create a backward c6 pawn or weak squares.",
+              "whyItMatters": "Classic strategic blueprint in Queen's Gambit structures.",
+              "prerequisite": "L6.3",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L6.5",
+              "title": "Triangulation & Distant Opposition",
+              "concept": "Lose a tempo with your king to hand the opponent the move in zugzwang.",
+              "whyItMatters": "Wins drawn-looking pawn endgames cleanly.",
+              "prerequisite": "L6.4",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L6.6",
+              "title": "Converting Advantages & Principle of Two Weaknesses",
+              "concept": "Stretch the defender by opening a second front.",
+              "whyItMatters": "Turns small advantages into full points against stubborn defense.",
+              "prerequisite": "L6.5",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M6C",
+          "type": "openings",
+          "title": "Module 6C — Structural Repertoire & Move Orders",
+          "lessons": [
+            {
+              "id": "L6.7",
+              "title": "Move-Order Tricks & Transpositions",
+              "concept": "Avoid unwanted sidelines by choosing accurate move orders.",
+              "whyItMatters": "Steers games into structures you know well.",
+              "prerequisite": "L5.9",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L6.8",
+              "title": "Pawn-Structure Families (Carlsbad, Hanging Pawns, Hedgehog)",
+              "concept": "Recognize recurring middlegame structures across different openings.",
+              "whyItMatters": "Lets you play accurately even when out of book on move 6.",
+              "prerequisite": "L6.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L6.9",
+              "title": "Building & Testing Your Personal Repertoire",
+              "concept": "Spot recurring opening leaks in your own games and patch them.",
+              "whyItMatters": "Makes your opening study targeted instead of random memorization.",
+              "prerequisite": "L6.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "band": "1800–2000",
+      "title": "Level 7: Master-Style Calculation, Dynamics & 2000 Repertoire",
+      "dataFile": "./course/level-7.json",
+      "puzzleFile": "./course/puzzles-level-7.json",
+      "modules": [
+        {
+          "id": "M7A",
+          "type": "tactics",
+          "title": "Module 7A — Precision Calculation & Dynamic Evaluation",
+          "lessons": [
+            {
+              "id": "L7.1",
+              "title": "Master-Level Tactical Synthesis",
+              "concept": "Combine multiple motifs (deflection + quiet move + endgame transition).",
+              "whyItMatters": "Sharpens calculation accuracy under complex, double-edged conditions.",
+              "prerequisite": "L6.6",
+              "category": "lichess",
+              "lichessThemes": [
+                "master",
+                "crushing"
+              ],
+              "available": true
+            },
+            {
+              "id": "L7.2",
+              "title": "Dynamic vs. Static Imbalances",
+              "concept": "Weigh initiative and piece activity against long-term structural defects.",
+              "whyItMatters": "Guides critical decisions when material is imbalanced.",
+              "prerequisite": "L7.1",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L7.3",
+              "title": "Active Defense & Counterattack",
+              "concept": "Defend worse positions by creating concrete counter-threats.",
+              "whyItMatters": "Saves tough games against strong 1800–2000 opponents.",
+              "prerequisite": "L7.2",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M7B",
+          "type": "strategy",
+          "title": "Module 7B — Practical Mastery & Endgame Precision",
+          "lessons": [
+            {
+              "id": "L7.4",
+              "title": "Color-Complex Domination & Blockade",
+              "concept": "Seize weak light or dark squares permanently across the board.",
+              "whyItMatters": "Generates crushing positional bind without risking a wild attack.",
+              "prerequisite": "L7.3",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            },
+            {
+              "id": "L7.5",
+              "title": "Advanced Rook & Pawn Endgames",
+              "concept": "Vancura defense, short-side vs. long-side defense, and Rook+2 vs Rook+1.",
+              "whyItMatters": "Decides close games at 1800–2000 where small margins matter.",
+              "prerequisite": "L7.4",
+              "category": "hybrid",
+              "lichessThemes": [
+                "rookEndgame",
+                "pawnEndgame"
+              ],
+              "available": true
+            },
+            {
+              "id": "L7.6",
+              "title": "Practical Decision-Making & Time Management",
+              "concept": "Identify critical moments vs. routine moves and manage clock pressure.",
+              "whyItMatters": "Converts chess understanding into consistent tournament/online results.",
+              "prerequisite": "L7.5",
+              "category": "handmade",
+              "lichessThemes": [],
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "M7C",
+          "type": "openings",
+          "title": "Module 7C — Complete 1800–2000 Repertoire",
+          "lessons": [
+            {
+              "id": "L7.7",
+              "title": "1800–2000 White Repertoire: Mainline Plans & Sidelines",
+              "concept": "Sharp, cohesive White repertoire with concrete endgame transitions.",
+              "whyItMatters": "Poses real problems from move 1 against well-prepared opponents.",
+              "prerequisite": "L6.9",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L7.8",
+              "title": "1800–2000 Black Repertoire vs 1.e4 & 1.d4",
+              "concept": "Dynamic, fighting Black lines with clear counterplay plans.",
+              "whyItMatters": "Avoids passive suffering while keeping theory manageable.",
+              "prerequisite": "L7.7",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            },
+            {
+              "id": "L7.9",
+              "title": "Preparing & Analyzing Your Own Opening Tree",
+              "concept": "Use Stockfish and Lichess Opening Explorer to audit your repertoire.",
+              "whyItMatters": "Turns you into an independent, self-improving 2000-level student.",
+              "prerequisite": "L7.8",
+              "category": "handmade",
+              "lichessThemes": [],
+              "isOpening": true,
+              "available": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
