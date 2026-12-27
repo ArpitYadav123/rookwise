@@ -579,9 +579,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
   border: 1px solid var(--ai-border);
   border-radius: var(--r-md);
   font-size: var(--text-base);
-  line-height: 1.5;
-  white-space: pre-wrap;
+  line-height: 1.55;
+  white-space: normal;
+  word-break: break-word;
 }
+.explain-box p { margin: 0 0 8px 0; }
+.explain-box p:last-of-type { margin-bottom: 0; }
+.explain-box ul { margin: 6px 0 8px 18px; padding: 0; }
+.explain-box li { margin-bottom: 4px; }
+.explain-box strong { color: #fff; font-weight: 700; }
 .explain-meta {
   font-size: var(--text-xs);
   color: var(--text-muted);
@@ -666,6 +672,120 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
   font-size: var(--text-sm);
 }
 .mistake-item:hover, .saved-item:hover, .lesson-item:hover { border-color: var(--accent-bright); }
+.mistake-item { min-height: 48px; }
+#tab-review .btn, #tab-review select { min-height: 48px; }
+#tab-review .action-bar-4 .btn { min-height: 48px; font-size: 1.05rem; }
+.rev-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rev-action-grid .btn { min-height: 48px; width: 100%; }
+.btn-toggle-on {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+.phase-acc-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px 8px;
+  align-items: center;
+  margin-bottom: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+}
+.phase-acc-val { font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.phase-acc-lbl { color: var(--text-muted); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+.cls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  table-layout: fixed;
+}
+.cls-table th, .cls-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+.cls-table th {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cls-table td.cls-label-cell {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.cls-table td.cls-count {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  width: 56px;
+}
+.cls-table td.cls-count.zero { color: var(--text-muted); font-weight: 500; opacity: 0.55; }
+.cls-table tr:last-child td { border-bottom: none; }
+.story-body {
+  margin-top: var(--sp-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  word-break: break-word;
+}
+.story-body p { margin: 0 0 8px 0; }
+.story-body ul { margin: 6px 0 8px 18px; padding: 0; }
+.story-body li { margin-bottom: 5px; }
+.story-body strong { color: #fff; }
+.drill-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.drill-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.drill-board-wrap {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+.drill-board-wrap .board-mount { width: 100%; height: 100%; }
+.drill-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.drill-srs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: #f8d486;
+}
+.eval-graph-wrap {
+  touch-action: manipulation;
+  position: relative;
+}
 
 /* ==================== PUZZLES & LESSONS ==================== */
 .stat-strip {
@@ -1044,23 +1164,27 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
             </div>
           </div>
 
-          <div class="action-bar-4">
-            <button id="btn-rev-start" class="btn">⏮</button>
-            <button id="btn-rev-prev" class="btn">◀</button>
-            <button id="btn-rev-next" class="btn">▶</button>
-            <button id="btn-rev-end" class="btn">⏭</button>
+          <div class="action-bar-4" role="group" aria-label="Move navigation">
+            <button id="btn-rev-start" class="btn" aria-label="Start position">⏮</button>
+            <button id="btn-rev-prev" class="btn" aria-label="Previous move">◀</button>
+            <button id="btn-rev-next" class="btn" aria-label="Next move">▶</button>
+            <button id="btn-rev-end" class="btn" aria-label="Final position">⏭</button>
           </div>
-          <div class="grid-2">
-            <button id="btn-rev-why" class="btn" disabled>❓ Why this move?</button>
-            <button id="btn-rev-practice" class="btn btn-primary" disabled>🎯 Practice Position</button>
+          <div class="rev-action-grid">
+            <button id="btn-rev-why" class="btn" disabled aria-label="Explain this move">❓ Why this move?</button>
+            <button id="btn-rev-arrows" class="btn btn-toggle-on" aria-pressed="true" aria-label="Toggle best and played move arrows">↗ Arrows: ON</button>
+            <button id="btn-rev-practice" class="btn btn-primary" disabled aria-label="Practice this position">🎯 Practice</button>
+            <button id="btn-rev-flip" class="btn" aria-label="Flip board orientation">⇅ Flip Board</button>
           </div>
+          <div id="rev-move-detail" class="feedback-line hidden" aria-live="polite"></div>
+          <div id="rev-explain-box" class="explain-box hidden" aria-live="polite"></div>
         </div>
 
         <div class="col-stack">
-          <div class="card">
+          <div class="card" id="rev-summary-card">
             <div class="card-title">
               <span>Game Summary</span>
-              <button id="btn-rev-flip" class="btn btn-sm">⇅ Flip</button>
+              <span class="status-pill" id="rev-ply-counter">Ready</span>
             </div>
             <div class="acc-grid">
               <div class="acc-box">
@@ -1072,17 +1196,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
                 <div class="acc-val" id="rev-black-acc">--%</div>
               </div>
             </div>
-            <div class="eval-graph-wrap" id="rev-eval-graph" title="Click to jump to any move">
+            <div id="rev-phase-acc" class="phase-acc-grid hidden" aria-label="Phase accuracy"></div>
+            <div class="eval-graph-wrap" id="rev-eval-graph" role="button" tabindex="0" aria-label="Evaluation graph, tap to jump to a move" title="Tap to jump to any move">
               <div class="muted" style="padding:32px;text-align:center;">Analyze a game to see the evaluation graph.</div>
             </div>
-            <div id="rev-move-detail" class="feedback-line hidden"></div>
-            <div id="rev-explain-box" class="explain-box hidden"></div>
           </div>
 
-          <div class="card">
+          <div class="card" id="rev-story-card">
             <div class="card-title">
-              <span>Top 3 Mistakes &amp; Critical Moments</span>
-              <select id="rev-mistake-side" style="padding:3px 7px;border-radius:6px;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);font-size:0.78rem;">
+              <span>Game Story</span>
+              <button id="btn-rev-story" class="btn btn-sm btn-primary" disabled aria-label="Generate Game Story">✨ Story</button>
+            </div>
+            <div id="rev-story-body" class="story-body muted" aria-live="polite">Analyze a game to unlock a verified Game Story.</div>
+          </div>
+
+          <div class="card" id="rev-key-moments-card">
+            <div class="card-title">
+              <span>Key Moments</span>
+              <select id="rev-mistake-side" aria-label="Filter key moments by side" style="padding:4px 8px;border-radius:6px;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);font-size:0.82rem;">
                 <option value="both">Both sides</option>
                 <option value="w">White</option>
                 <option value="b">Black</option>
@@ -1091,9 +1222,46 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
             <div id="rev-mistakes-list" class="muted">No game analyzed yet.</div>
           </div>
 
+          <div class="card" id="rev-drill-card">
+            <div class="card-title">
+              <span>Learn from Your Mistakes</span>
+              <select id="rev-drill-side" aria-label="Choose side for mistake drill" style="padding:4px 8px;border-radius:6px;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);font-size:0.82rem;">
+                <option value="both">Both sides</option>
+                <option value="w">White</option>
+                <option value="b">Black</option>
+              </select>
+            </div>
+            <div id="rev-drill-intro">
+              <p class="muted" id="rev-drill-summary" style="margin:0 0 8px 0;">Analyze a game to replay your Mistakes, Misses, and Blunders as interactive puzzles.</p>
+              <button id="btn-rev-start-drill" class="btn btn-primary" style="width:100%;" disabled aria-label="Start Learn from Your Mistakes drill">🎓 Start Mistake Drill</button>
+            </div>
+            <div id="rev-drill-active" class="drill-wrap hidden">
+              <div class="drill-header-row">
+                <strong id="rev-drill-title">Mistake 1 / 1</strong>
+                <span class="status-pill" id="rev-drill-progress">0 solved</span>
+              </div>
+              <div id="rev-drill-prompt" class="feedback-line" style="margin-top:0;" aria-live="polite"></div>
+              <div class="drill-board-wrap board-brown piece-cburnett" id="rev-drill-board-wrap">
+                <div id="rev-drill-board" class="board-mount"></div>
+              </div>
+              <div id="rev-drill-feedback" class="feedback-line hidden" style="margin-top:0;" aria-live="polite"></div>
+              <div class="drill-actions">
+                <button id="btn-drill-hint" class="btn" aria-label="Show hint">💡 Hint</button>
+                <button id="btn-drill-show" class="btn" aria-label="Show best move">👁 Show Best</button>
+                <button id="btn-drill-next" class="btn btn-primary" aria-label="Next mistake">Next →</button>
+                <button id="btn-drill-exit" class="btn" aria-label="Exit mistake drill">✕ Exit</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="rev-class-card">
+            <div class="card-title">Move Classifications</div>
+            <div id="rev-class-table" class="muted">Analyze a game to see classification counts.</div>
+          </div>
+
           <div class="card">
             <div class="card-title">Moves</div>
-            <div id="rev-move-list" class="move-list"></div>
+            <div id="rev-move-list" class="move-list" role="list" aria-label="Game moves"></div>
           </div>
 
           <div class="card">
@@ -1327,9 +1495,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
         <div class="card">
           <div class="card-title">
             <span>App Version &amp; Cache</span>
-            <span class="status-pill" id="app-version-badge">v11</span>
+            <span class="status-pill" id="app-version-badge">v12</span>
           </div>
-          <p class="muted" style="margin-top:0;">RookWise PWA v11 (cache <code>rookwise-v22</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <p class="muted" style="margin-top:0;">RookWise PWA v12 (cache <code>rookwise-v23</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
@@ -2056,18 +2224,258 @@ function materialBalance(chessObj, color) {
   return score;
 }
 
-function extractVerifiedFacts(rec) {
-  const before = new Chess(rec.fenBefore);
-  const mover = before.turn();
+function renderSafeMarkdown(rawText) {
+  const safe = escapeHtml(String(rawText || '').trim());
+  if (!safe) return '';
+  const blocks = safe.split(/\n\n+/);
+  const out = [];
+  for (const blk of blocks) {
+    const lines = blk.split(/\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    const isList = lines.every((l) => /^([-*•]|\d+\.)\s+/.test(l));
+    const fmtInline = (s) => s
+      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>')
+      .replace(/\*\*/g, '');
+    if (isList) {
+      out.push('<ul>' + lines.map((l) => `<li>${fmtInline(l.replace(/^([-*•]|\d+\.)\s+/, ''))}</li>`).join('') + '</ul>');
+    } else {
+      const mixed = [];
+      let inUl = false;
+      for (const l of lines) {
+        if (/^([-*•])\s+/.test(l)) {
+          if (!inUl) { mixed.push('<ul>'); inUl = true; }
+          mixed.push(`<li>${fmtInline(l.replace(/^([-*•])\s+/, ''))}</li>`);
+        } else {
+          if (inUl) { mixed.push('</ul>'); inUl = false; }
+          mixed.push(`<p>${fmtInline(l)}</p>`);
+        }
+      }
+      if (inUl) mixed.push('</ul>');
+      out.push(mixed.join(''));
+    }
+  }
+  return out.join('');
+}
+
+const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+const CENTER_SQ = new Set(['d4', 'e4', 'd5', 'e5']);
+const EXT_CENTER_SQ = new Set(['c3', 'd3', 'e3', 'f3', 'c4', 'f4', 'c5', 'f5', 'c6', 'd6', 'e6', 'f6']);
+
+function detectGamePhase(chessObj) {
+  let nonPawnMat = 0;
+  let queens = 0;
+  for (const row of chessObj.board()) {
+    for (const sq of row) {
+      if (!sq || sq.type === 'p' || sq.type === 'k') continue;
+      nonPawnMat += PIECE_VALUES[sq.type] || 0;
+      if (sq.type === 'q') queens++;
+    }
+  }
+  const fullMove = Number(chessObj.fen().split(' ')[5]) || 1;
+  if (nonPawnMat <= 20 || (queens === 0 && nonPawnMat <= 26)) return 'endgame';
+  if (fullMove <= 12 && nonPawnMat >= 44) return 'opening';
+  return 'middlegame';
+}
+
+function materialDetails(chessObj, color) {
+  let mover = 0, opponent = 0;
+  for (const row of chessObj.board()) {
+    for (const sq of row) {
+      if (!sq || sq.type === 'k') continue;
+      const v = PIECE_VALUES[sq.type] || 0;
+      if (sq.color === color) mover += v;
+      else opponent += v;
+    }
+  }
+  return { mover, opponent, diff: mover - opponent };
+}
+
+function getFilePawnCounts(chessObj) {
+  const counts = {};
+  for (const f of FILES) counts[f] = { w: 0, b: 0 };
+  for (const row of chessObj.board()) {
+    for (const sq of row) {
+      if (sq && sq.type === 'p') counts[sq.square[0]][sq.color]++;
+    }
+  }
+  return counts;
+}
+
+function analyzeKingSafety(chessObj, color) {
+  let kingSq = null;
+  for (const row of chessObj.board()) {
+    for (const sq of row) {
+      if (sq && sq.color === color && sq.type === 'k') { kingSq = sq.square; break; }
+    }
+    if (kingSq) break;
+  }
+  if (!kingSq) return null;
+  const kf = FILES.indexOf(kingSq[0]);
+  const kr = Number(kingSq[1]);
+  const dir = color === 'w' ? 1 : -1;
+  const pawnCounts = getFilePawnCounts(chessObj);
+  let pawnShieldCount = 0;
+  const openFilesNearKing = [];
+  for (let df = -1; df <= 1; df++) {
+    const fi = kf + df;
+    if (fi < 0 || fi > 7) continue;
+    const fChar = FILES[fi];
+    if (pawnCounts[fChar][color] === 0) openFilesNearKing.push(fChar + '-file');
+    for (const step of [1, 2]) {
+      const rr = kr + dir * step;
+      if (rr < 1 || rr > 8) continue;
+      const p = chessObj.get(fChar + rr);
+      if (p && p.color === color && p.type === 'p') pawnShieldCount++;
+    }
+  }
+  const fullMove = Number(chessObj.fen().split(' ')[5]) || 1;
+  const uncastledCenter = fullMove >= 10 && (kingSq === 'e1' || kingSq === 'd1' || kingSq === 'e8' || kingSq === 'd8');
+  const exposed = (pawnShieldCount <= 1 && openFilesNearKing.length >= 2) || uncastledCenter;
+  return {
+    square: kingSq,
+    pawnShieldCount,
+    openFilesNearKing,
+    exposed
+  };
+}
+
+function analyzePawnStructure(chessObj, color) {
+  const opp = color === 'w' ? 'b' : 'w';
+  const myPawns = [];
+  const oppPawns = [];
+  const byFile = {};
+  for (const f of FILES) byFile[f] = [];
+  for (const row of chessObj.board()) {
+    for (const sq of row) {
+      if (!sq || sq.type !== 'p') continue;
+      if (sq.color === color) {
+        myPawns.push(sq.square);
+        byFile[sq.square[0]].push(sq.square);
+      } else {
+        oppPawns.push(sq.square);
+      }
+    }
+  }
+  const doubledFiles = FILES.filter((f) => byFile[f].length >= 2);
+  const isolatedSquares = [];
+  const passedSquares = [];
+  for (const sq of myPawns) {
+    const fi = FILES.indexOf(sq[0]);
+    const rank = Number(sq[1]);
+    const leftCount = fi > 0 ? byFile[FILES[fi - 1]].length : 0;
+    const rightCount = fi < 7 ? byFile[FILES[fi + 1]].length : 0;
+    if (leftCount === 0 && rightCount === 0) isolatedSquares.push(sq);
+    const hasBlocker = oppPawns.some((osq) => {
+      const ofi = FILES.indexOf(osq[0]);
+      const orank = Number(osq[1]);
+      if (Math.abs(ofi - fi) > 1) return false;
+      return color === 'w' ? orank > rank : orank < rank;
+    });
+    if (!hasBlocker) passedSquares.push(sq);
+  }
+  return { doubledFiles, isolatedSquares, passedSquares };
+}
+
+function slidingReachCount(chessObj, square, pieceType, color) {
+  const f0 = FILES.indexOf(square[0]);
+  const r0 = Number(square[1]);
+  const dirs = [];
+  if (pieceType === 'b' || pieceType === 'q') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+  if (pieceType === 'r' || pieceType === 'q') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+  let count = 0;
+  for (const [df, dr] of dirs) {
+    let f = f0 + df, r = r0 + dr;
+    while (f >= 0 && f <= 7 && r >= 1 && r <= 8) {
+      const target = chessObj.get(FILES[f] + r);
+      if (!target) { count++; }
+      else {
+        if (target.color !== color) count++;
+        break;
+      }
+      f += df; r += dr;
+    }
+  }
+  return count;
+}
+
+function analyzeLinesAndFiles(before, after, m, mover) {
   const opp = mover === 'w' ? 'b' : 'w';
-  const matBefore = materialBalance(before, mover);
+  const pcBefore = getFilePawnCounts(before);
+  const pcAfter = getFilePawnCounts(after);
+  const openedFiles = [];
+  const closedFiles = [];
+  for (const f of FILES) {
+    const wasOpen = pcBefore[f].w === 0 && pcBefore[f].b === 0;
+    const isOpen = pcAfter[f].w === 0 && pcAfter[f].b === 0;
+    const wasHalf = pcBefore[f][mover] === 0 && pcBefore[f][opp] > 0;
+    const isHalf = pcAfter[f][mover] === 0 && pcAfter[f][opp] > 0;
+    if (!wasOpen && isOpen) openedFiles.push(`${f}-file (open)`);
+    else if (!wasOpen && !wasHalf && isHalf) openedFiles.push(`${f}-file (half-open)`);
+    else if ((wasOpen || wasHalf) && !isOpen && !isHalf) closedFiles.push(`${f}-file`);
+  }
 
-  const after = new Chess(rec.fenBefore);
-  const m = after.move({ from: rec.uci.slice(0, 2), to: rec.uci.slice(2, 4), promotion: rec.uci[4] || undefined });
-  const matAfter = materialBalance(after, mover);
+  const openedLines = [];
+  const blockedLines = [];
+  for (const row of before.board()) {
+    for (const sq of row) {
+      if (!sq || sq.color !== mover) continue;
+      if (sq.type !== 'b' && sq.type !== 'r' && sq.type !== 'q') continue;
+      if (sq.square === m.from) continue;
+      const afterSq = after.get(sq.square);
+      if (!afterSq || afterSq.color !== mover || afterSq.type !== sq.type) continue;
+      const rBefore = slidingReachCount(before, sq.square, sq.type, mover);
+      const rAfter = slidingReachCount(after, sq.square, sq.type, mover);
+      const lineKind = sq.type === 'b' ? 'diagonal' : (sq.type === 'r' ? 'file/rank' : 'line');
+      if (rAfter >= rBefore + 2) {
+        openedLines.push(`opened ${lineKind} for ${PIECE_NAMES[sq.type]} on ${sq.square}`);
+      } else if (rAfter <= rBefore - 2) {
+        blockedLines.push(`blocked ${lineKind} of ${PIECE_NAMES[sq.type]} on ${sq.square}`);
+      }
+    }
+  }
+  return {
+    openedFiles: openedFiles.slice(0, 3),
+    closedFiles: closedFiles.slice(0, 2),
+    openedLines: openedLines.slice(0, 2),
+    blockedLines: blockedLines.slice(0, 2)
+  };
+}
 
-  // Check hanging friendly pieces after move
-  const hanging = [];
+function analyzePieceActivity(before, after, m, mover) {
+  const tags = [];
+  const homeRank = mover === 'w' ? 1 : 8;
+  const fromRank = Number(m.from[1]);
+  const toRank = Number(m.to[1]);
+  const fullMove = Number(before.fen().split(' ')[5]) || 1;
+  const pawnCounts = getFilePawnCounts(after);
+
+  if ((m.piece === 'n' || m.piece === 'b') && fromRank === homeRank && toRank !== homeRank) {
+    tags.push(`developed ${PIECE_NAMES[m.piece]} from ${m.from} to ${m.to}`);
+  }
+  if (CENTER_SQ.has(m.to) && !CENTER_SQ.has(m.from)) {
+    tags.push(`centralized ${PIECE_NAMES[m.piece]} on ${m.to}`);
+  } else if (m.piece !== 'p' && m.piece !== 'k' && EXT_CENTER_SQ.has(m.to) && !CENTER_SQ.has(m.from) && !EXT_CENTER_SQ.has(m.from)) {
+    tags.push(`moved ${PIECE_NAMES[m.piece]} toward center (${m.to})`);
+  }
+  if (m.piece !== 'p' && m.piece !== 'k' && !m.captured) {
+    const movedBack = mover === 'w' ? toRank < fromRank : toRank > fromRank;
+    if (movedBack) tags.push(`retreated ${PIECE_NAMES[m.piece]} from ${m.from} to ${m.to}`);
+  }
+  if (m.piece === 'r') {
+    const tf = m.to[0];
+    if (pawnCounts[tf].w === 0 && pawnCounts[tf].b === 0) tags.push(`placed rook on open ${tf}-file`);
+    else if (pawnCounts[tf][mover] === 0) tags.push(`placed rook on half-open ${tf}-file`);
+    if ((mover === 'w' && toRank === 7) || (mover === 'b' && toRank === 2)) tags.push(`invaded the 7th rank on ${m.to}`);
+  }
+  if (m.piece === 'q' && fromRank === homeRank && fullMove <= 8 && !m.captured) {
+    tags.push(`early queen sortie to ${m.to}`);
+  }
+  return tags;
+}
+
+function analyzeThreats(after, mover, opp, m) {
+  const hangingFriendly = [];
   for (const row of after.board()) {
     for (const sq of row) {
       if (!sq || sq.color !== mover || sq.type === 'k') continue;
@@ -2076,108 +2484,346 @@ function extractVerifiedFacts(rec) {
       const atks = after.attackers(sq.square, opp);
       if (atks.length > 0) {
         const defs = after.attackers(sq.square, mover);
-        const minAtk = Math.min(...atks.map((a) => PIECE_VALUES[after.get(a)?.type] || 9));
-        if (defs.length === 0 || minAtk < val) {
-          hanging.push(`${PIECE_NAMES[sq.type]} on ${sq.square}`);
+        const minAtkSq = atks.reduce((best, cur) => (PIECE_VALUES[after.get(cur)?.type] || 9) < (PIECE_VALUES[after.get(best)?.type] || 9) ? cur : best, atks[0]);
+        const minAtkPiece = after.get(minAtkSq);
+        const minAtkVal = PIECE_VALUES[minAtkPiece?.type] || 9;
+        if (defs.length === 0) {
+          hangingFriendly.push(`${PIECE_NAMES[sq.type]} on ${sq.square} (undefended)`);
+        } else if (minAtkVal < val) {
+          hangingFriendly.push(`${PIECE_NAMES[sq.type]} on ${sq.square} (attacked by ${PIECE_NAMES[minAtkPiece.type]})`);
         }
       }
     }
   }
 
-  // What our moved piece now attacks
-  const oppTargets = [];
+  const attacksCreated = [];
+  const highValTargets = [];
   if (m) {
     for (const row of after.board()) {
       for (const sq of row) {
         if (!sq || sq.color !== opp) continue;
         if (after.attackers(sq.square, mover).includes(m.to)) {
-          oppTargets.push(`${PIECE_NAMES[sq.type]} on ${sq.square}`);
+          const desc = `${PIECE_NAMES[sq.type]} on ${sq.square}`;
+          attacksCreated.push(desc);
+          if ((PIECE_VALUES[sq.type] || 0) >= 3 || sq.type === 'k') highValTargets.push(desc);
         }
       }
     }
   }
 
-  const bestSan = rec.bestUci ? (uciPvToSan(rec.fenBefore, [rec.bestUci])[0] || rec.bestUci) : null;
-  const bestPvSan = uciPvToSan(rec.fenBefore, rec.bestPv || []);
-  const refutationSan = uciPvToSan(after.fen(), rec.refutationPv || []);
+  const threats = [];
+  if (highValTargets.length >= 2) {
+    threats.push(`double attack/fork on ${highValTargets.slice(0, 2).join(' and ')}`);
+  }
+  for (const row of after.board()) {
+    for (const sq of row) {
+      if (!sq || sq.color !== opp || sq.type === 'k') continue;
+      const val = PIECE_VALUES[sq.type] || 0;
+      if (val < 3) continue;
+      const atks = after.attackers(sq.square, mover);
+      if (atks.length > 0) {
+        const defs = after.attackers(sq.square, opp);
+        const minAtkVal = Math.min(...atks.map((a) => PIECE_VALUES[after.get(a)?.type] || 9));
+        if (defs.length === 0 || minAtkVal < val) {
+          threats.push(`threatens ${PIECE_NAMES[sq.type]} on ${sq.square}`);
+        }
+      }
+    }
+  }
 
   return {
-    fenBefore: rec.fenBefore,
-    side: mover === 'w' ? 'White' : 'Black',
-    playedSan: rec.san,
-    playedUci: rec.uci,
-    label: LABELS[rec.label]?.name || rec.label,
-    evalBefore: rec.evalBeforeText,
-    evalAfter: rec.evalAfterText,
-    winBefore: rec.winBefore,
-    winAfter: rec.winAfter,
-    winLoss: rec.winLoss,
-    bestSan,
-    bestPvSan,
-    refutationSan,
-    captured: m?.captured ? PIECE_NAMES[m.captured] : null,
-    givesCheck: after.inCheck(),
-    givesMate: after.isCheckmate(),
-    materialDelta: matAfter - matBefore,
-    hangingAfter: hanging.slice(0, 3),
-    attacksAfter: oppTargets.slice(0, 3)
+    hangingFriendly: hangingFriendly.slice(0, 3),
+    attacksCreated: attacksCreated.slice(0, 4),
+    threats: [...new Set(threats)].slice(0, 3)
   };
 }
 
-function buildFallbackExplanation(f, lang) {
-  const isWeak = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(f.label);
-  if (lang === 'hinglish') {
-    let lines = [`${f.playedSan} ek ${f.label} move tha (eval ${f.evalBefore} se ${f.evalAfter}, win chance ${f.winBefore}% → ${f.winAfter}%).`];
-    if (f.givesMate) lines.push('Is move se seedha checkmate ho gaya!');
-    else if (isWeak) {
-      if (f.hangingAfter.length) lines.push(`Is move ke baad aapka ${f.hangingAfter.join(', ')} khatre mein aa gaya.`);
-      if (f.refutationSan.length) lines.push(`Opponent best reply: ${f.refutationSan.slice(0, 3).join(' ')}.`);
-      if (f.bestSan) lines.push(`Behtar move ${f.bestSan} tha${f.bestPvSan.length > 1 ? ` (line: ${f.bestPvSan.slice(0, 4).join(' ')})` : ''}.`);
-    } else {
-      if (f.attacksAfter.length) lines.push(`Yeh move opponent ke ${f.attacksAfter.join(', ')} par pressure daalta hai.`);
-      lines.push('Position bilkul solid rahi.');
+function analyzeMoveImpact(fenBefore, uci) {
+  if (!fenBefore || !uci || uci.length < 4) return null;
+  let before, after, m;
+  try {
+    before = new Chess(fenBefore);
+    after = new Chess(fenBefore);
+    m = after.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || undefined });
+  } catch { return null; }
+  if (!m) return null;
+
+  const mover = before.turn();
+  const opp = mover === 'w' ? 'b' : 'w';
+  const matBefore = materialDetails(before, mover);
+  const matAfter = materialDetails(after, mover);
+  const ksBefore = analyzeKingSafety(before, mover);
+  const ksAfter = analyzeKingSafety(after, mover);
+  const psBefore = analyzePawnStructure(before, mover);
+  const psAfter = analyzePawnStructure(after, mover);
+  const opsBefore = analyzePawnStructure(before, opp);
+  const opsAfter = analyzePawnStructure(after, opp);
+  const lines = analyzeLinesAndFiles(before, after, m, mover);
+  const activity = analyzePieceActivity(before, after, m, mover);
+  const threats = analyzeThreats(after, mover, opp, m);
+
+  const isCastling = m.flags.includes('k') ? 'kingside' : (m.flags.includes('q') ? 'queenside' : 'none');
+
+  const kingSafetyChanges = [];
+  if (isCastling !== 'none') kingSafetyChanges.push(`castled ${isCastling} for king safety`);
+  if (ksBefore && ksAfter) {
+    if (ksAfter.pawnShieldCount < ksBefore.pawnShieldCount && isCastling === 'none') {
+      kingSafetyChanges.push(`weakened king pawn shield (${ksBefore.pawnShieldCount} -> ${ksAfter.pawnShieldCount})`);
+    } else if (ksAfter.pawnShieldCount > ksBefore.pawnShieldCount && isCastling === 'none') {
+      kingSafetyChanges.push(`strengthened king pawn shield (${ksBefore.pawnShieldCount} -> ${ksAfter.pawnShieldCount})`);
     }
-    return lines.join(' ');
+    if (!ksBefore.exposed && ksAfter.exposed) {
+      kingSafetyChanges.push(`left king on ${ksAfter.square} exposed`);
+    }
   }
 
-  let lines = [`${f.playedSan} is rated ${f.label} (eval ${f.evalBefore} → ${f.evalAfter}, win chance ${f.winBefore}% → ${f.winAfter}%).`];
-  if (f.givesMate) lines.push('This move delivers checkmate!');
-  else if (isWeak) {
-    if (f.hangingAfter.length) lines.push(`After this move, your ${f.hangingAfter.join(', ')} becomes vulnerable.`);
-    if (f.refutationSan.length) lines.push(`Stockfish expects the opponent to punish it with: ${f.refutationSan.slice(0, 3).join(' ')}.`);
-    if (f.bestSan) lines.push(`The stronger move was ${f.bestSan}${f.bestPvSan.length > 1 ? ` (engine line: ${f.bestPvSan.slice(0, 4).join(' ')})` : ''}.`);
-  } else {
-    if (f.attacksAfter.length) lines.push(`It puts pressure on ${f.side === 'White' ? 'Black' : 'White'}'s ${f.attacksAfter.join(', ')}.`);
-    lines.push('It maintains your position cleanly without giving away chances.');
+  const pawnStructureChanges = [];
+  for (const sq of psAfter.passedSquares) {
+    if (!psBefore.passedSquares.includes(sq)) pawnStructureChanges.push(`created passed pawn on ${sq}`);
   }
-  return lines.join(' ');
+  for (const f of psAfter.doubledFiles) {
+    if (!psBefore.doubledFiles.includes(f)) pawnStructureChanges.push(`created doubled pawns on ${f}-file`);
+  }
+  for (const sq of psAfter.isolatedSquares) {
+    if (!psBefore.isolatedSquares.includes(sq)) pawnStructureChanges.push(`created isolated pawn on ${sq}`);
+  }
+  for (const f of opsAfter.doubledFiles) {
+    if (!opsBefore.doubledFiles.includes(f)) pawnStructureChanges.push(`gave opponent doubled pawns on ${f}-file`);
+  }
+  for (const sq of opsAfter.isolatedSquares) {
+    if (!opsBefore.isolatedSquares.includes(sq)) pawnStructureChanges.push(`isolated opponent pawn on ${sq}`);
+  }
+
+  const impact = {
+    san: m.san,
+    uci,
+    piece: PIECE_NAMES[m.piece],
+    from: m.from,
+    to: m.to,
+    isCapture: Boolean(m.captured),
+    castling: isCastling,
+    givesCheck: after.inCheck(),
+    givesMate: after.isCheckmate(),
+    materialDelta: matAfter.diff - matBefore.diff
+  };
+  if (m.captured) impact.capturedPiece = PIECE_NAMES[m.captured];
+  if (m.flags.includes('e')) impact.isEnPassant = true;
+  if (m.promotion) impact.promotion = PIECE_NAMES[m.promotion];
+  if (lines.openedFiles.length) impact.openedFiles = lines.openedFiles;
+  if (lines.closedFiles.length) impact.closedFiles = lines.closedFiles;
+  if (lines.openedLines.length) impact.openedLines = lines.openedLines;
+  if (lines.blockedLines.length) impact.blockedLines = lines.blockedLines;
+  if (ksAfter) {
+    impact.kingSafety = {
+      kingSquare: ksAfter.square,
+      pawnShieldCount: ksAfter.pawnShieldCount,
+      exposed: ksAfter.exposed
+    };
+    if (ksAfter.openFilesNearKing.length) impact.kingSafety.openFilesNearKing = ksAfter.openFilesNearKing;
+  }
+  if (kingSafetyChanges.length) impact.kingSafetyChanges = kingSafetyChanges;
+  if (pawnStructureChanges.length) impact.pawnStructureChanges = pawnStructureChanges;
+  if (activity.length) impact.pieceActivity = activity;
+  if (threats.hangingFriendly.length) impact.hangingFriendly = threats.hangingFriendly;
+  if (threats.attacksCreated.length) impact.attacksCreated = threats.attacksCreated;
+  if (threats.threats.length) impact.threats = threats.threats;
+
+  return { impact, afterFen: after.fen(), matBefore, matAfter };
+}
+
+function extractVerifiedFacts(rec) {
+  const before = new Chess(rec.fenBefore);
+  const mover = before.turn();
+  const phase = detectGamePhase(before);
+  const playedAnalysis = analyzeMoveImpact(rec.fenBefore, rec.uci);
+  if (!playedAnalysis) return null;
+
+  const { impact: playedMove, afterFen, matBefore, matAfter } = playedAnalysis;
+  const bestUci = rec.bestUci || null;
+  const bestSan = bestUci ? (uciPvToSan(rec.fenBefore, [bestUci])[0] || null) : null;
+  const bestPvSan = uciPvToSan(rec.fenBefore, rec.bestPv || []).slice(0, 4);
+  const refutationSan = uciPvToSan(afterFen, rec.refutationPv || []).slice(0, 4);
+
+  const facts = {
+    side: mover === 'w' ? 'White' : 'Black',
+    phase,
+    label: LABELS[rec.label]?.name || rec.label || 'Evaluated',
+    evalBefore: rec.evalBeforeText || '0.0',
+    evalAfter: rec.evalAfterText || '0.0',
+    winBefore: typeof rec.winBefore === 'number' ? rec.winBefore : 50,
+    winAfter: typeof rec.winAfter === 'number' ? rec.winAfter : 50,
+    winLoss: typeof rec.winLoss === 'number' ? rec.winLoss : 0,
+    materialBefore: matBefore,
+    materialAfter: matAfter,
+    playedMove
+  };
+
+  if (bestUci && bestSan && bestUci !== rec.uci) {
+    const bestAnalysis = analyzeMoveImpact(rec.fenBefore, bestUci);
+    if (bestAnalysis) {
+      facts.bestMove = bestAnalysis.impact;
+      const why = [];
+      if (facts.winLoss >= 1) {
+        why.push(`saves ${facts.winLoss}% win chance (eval ${facts.evalBefore} vs ${facts.evalAfter})`);
+      }
+      if (playedMove.hangingFriendly?.length && !(bestAnalysis.impact.hangingFriendly?.length)) {
+        why.push(`avoids leaving ${playedMove.hangingFriendly[0]}`);
+      }
+      if (bestAnalysis.impact.givesMate && !playedMove.givesMate) why.push('delivers immediate checkmate');
+      else if (bestAnalysis.impact.givesCheck && !playedMove.givesCheck) why.push('gives check with tempo');
+      if (bestAnalysis.impact.isCapture && (!playedMove.isCapture || bestAnalysis.impact.materialDelta > playedMove.materialDelta)) {
+        why.push(`captures ${bestAnalysis.impact.capturedPiece} on ${bestAnalysis.impact.to}`);
+      }
+      if (bestAnalysis.impact.castling !== 'none' && playedMove.castling === 'none') {
+        why.push(`castles ${bestAnalysis.impact.castling} to safeguard the king`);
+      }
+      if (bestAnalysis.impact.pieceActivity?.length) {
+        why.push(bestAnalysis.impact.pieceActivity[0]);
+      }
+      if (bestAnalysis.impact.threats?.length) {
+        why.push(bestAnalysis.impact.threats[0]);
+      }
+      if (bestAnalysis.impact.kingSafety && playedMove.kingSafety && bestAnalysis.impact.kingSafety.pawnShieldCount > playedMove.kingSafety.pawnShieldCount) {
+        why.push('keeps a stronger king pawn shield');
+      }
+      if (why.length) facts.whyBestIsBetter = why.slice(0, 4);
+    }
+  } else if (bestSan) {
+    facts.playedWasBest = true;
+  }
+
+  if (bestPvSan.length) facts.bestLineSan = bestPvSan;
+  if (refutationSan.length) {
+    facts.opponentBestReply = refutationSan[0];
+    facts.refutationLineSan = refutationSan;
+  }
+
+  return facts;
+}
+
+function buildFallbackExplanation(f, lang) {
+  if (!f || !f.playedMove) return lang === 'hinglish' ? 'Is move ke verified facts available nahi hain.' : 'Verified facts are unavailable for this move.';
+  const pm = f.playedMove;
+  const bm = f.bestMove || null;
+  const isWeak = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(f.label);
+  const oppSide = f.side === 'White' ? 'Black' : 'White';
+
+  if (lang === 'hinglish') {
+    const sents = [];
+    if (pm.givesMate) {
+      sents.push(`**${pm.san}** seedha checkmate kar deta hai (${f.side} ki jeet pakki).`);
+      return sents.join(' ');
+    }
+    if (!isWeak) {
+      const gains = [];
+      if (pm.isCapture) gains.push(`${pm.to} par ${pm.capturedPiece} capture kiya`);
+      if (pm.castling !== 'none') gains.push(`${pm.castling} castling karke king safe kiya`);
+      if (pm.givesCheck) gains.push(`${oppSide} king ko check diya`);
+      if (pm.promotion) gains.push(`pawn ko ${pm.promotion} promote kiya`);
+      if (pm.pieceActivity?.length) gains.push(pm.pieceActivity[0]);
+      if (pm.openedFiles?.length) gains.push(`${pm.openedFiles[0]} kholi`);
+      if (pm.threats?.length) gains.push(pm.threats[0]);
+      const gainStr = gains.length ? gains.slice(0, 2).join(' aur ') : `${pm.piece} ko ${pm.from} se ${pm.to} par rakha`;
+      sents.push(`**${pm.san}** (${f.label}, ${f.phase}) ne ${gainStr}.`);
+      sents.push(`Evaluation ${f.evalBefore} se ${f.evalAfter} par rahi (Win% ${f.winBefore}% → ${f.winAfter}%).`);
+      if (pm.attacksCreated?.length) sents.push(`Ab ${pm.to} wala ${pm.piece} opponent ke ${pm.attacksCreated.slice(0, 2).join(' aur ')} par attack kar raha hai.`);
+      if (f.opponentBestReply) sents.push(`${oppSide} ka sabse acha jawab **${f.opponentBestReply}** hai${f.refutationLineSan?.length > 1 ? ` (${f.refutationLineSan.join(' ')})` : ''}.`);
+      return sents.join(' ');
+    }
+
+    // Weak move in Hinglish: (a) what happened & dropped, (b) best move & why, (c) punish line, (d) takeaway
+    const issues = [];
+    if (pm.hangingFriendly?.length) issues.push(`${pm.hangingFriendly[0]} undefended/khatre mein chhod diya`);
+    if (pm.kingSafetyChanges?.length) issues.push(pm.kingSafetyChanges[0]);
+    if (pm.pawnStructureChanges?.length) issues.push(pm.pawnStructureChanges[0]);
+    if (pm.blockedLines?.length) issues.push(pm.blockedLines[0]);
+    const issueStr = issues.length ? ` aur ${issues.slice(0, 2).join(', ')}` : '';
+    sents.push(`**${pm.san}** ek **${f.label}** tha (${f.phase} mein Win% ${f.winBefore}% se ${f.winAfter}% gir gaya, eval ${f.evalBefore} → ${f.evalAfter})${issueStr}.`);
+    if (bm) {
+      const reasons = (f.whyBestIsBetter || []).slice(0, 2).join('; ');
+      sents.push(`Behtar chaal **${bm.san}** thi${reasons ? ` kyunki yeh ${reasons}` : ''}${f.bestLineSan?.length > 1 ? ` (engine line: ${f.bestLineSan.join(' ')})` : ''}.`);
+    }
+    if (f.refutationLineSan?.length) {
+      sents.push(`${oppSide} is galti ko **${f.refutationLineSan[0]}** se punish kar sakta hai (line: ${f.refutationLineSan.join(' ')}).`);
+    }
+    const lesson = pm.hangingFriendly?.length
+      ? 'Seekh: Chaal chalne se pehle check karo ki tumhara koi piece undefended ya kam value wale piece ke attack mein to nahi aa raha.'
+      : (pm.kingSafety?.exposed ? 'Seekh: King ke aage ka pawn shield aur open files hamesha surakshit rakho.' : 'Seekh: Har tactical position mein pehle Checks, Captures aur opponent ka best reply scan karo.');
+    sents.push(lesson);
+    return sents.join(' ');
+  }
+
+  // English fallback
+  const sents = [];
+  if (pm.givesMate) {
+    sents.push(`**${pm.san}** delivers immediate checkmate, ending the game for ${f.side}.`);
+    return sents.join(' ');
+  }
+  if (!isWeak) {
+    const gains = [];
+    if (pm.isCapture) gains.push(`captures the ${pm.capturedPiece} on ${pm.to}`);
+    if (pm.castling !== 'none') gains.push(`castles ${pm.castling} to shelter the king`);
+    if (pm.givesCheck) gains.push(`gives check to ${oppSide}'s king`);
+    if (pm.promotion) gains.push(`promotes to a ${pm.promotion}`);
+    if (pm.pieceActivity?.length) gains.push(pm.pieceActivity[0]);
+    if (pm.openedFiles?.length) gains.push(`opens the ${pm.openedFiles[0]}`);
+    if (pm.threats?.length) gains.push(pm.threats[0]);
+    const gainStr = gains.length ? gains.slice(0, 2).join(' and ') : `moves the ${pm.piece} from ${pm.from} to ${pm.to}`;
+    sents.push(`**${pm.san}** (**${f.label}** in the ${f.phase}) ${gainStr}.`);
+    sents.push(`The evaluation stays at ${f.evalAfter} (Win% ${f.winBefore}% → ${f.winAfter}%).`);
+    if (pm.attacksCreated?.length) sents.push(`From ${pm.to}, the ${pm.piece} puts direct pressure on ${oppSide}'s ${pm.attacksCreated.slice(0, 2).join(' and ')}.`);
+    if (f.opponentBestReply) sents.push(`${oppSide}'s strongest reply is **${f.opponentBestReply}**${f.refutationLineSan?.length > 1 ? ` (${f.refutationLineSan.join(' ')})` : ''}.`);
+    return sents.join(' ');
+  }
+
+  const issues = [];
+  if (pm.hangingFriendly?.length) issues.push(`leaving the ${pm.hangingFriendly[0]}`);
+  if (pm.kingSafetyChanges?.length) issues.push(pm.kingSafetyChanges[0]);
+  if (pm.pawnStructureChanges?.length) issues.push(pm.pawnStructureChanges[0]);
+  if (pm.blockedLines?.length) issues.push(pm.blockedLines[0]);
+  const issueStr = issues.length ? `, ${issues.slice(0, 2).join(' and ')}` : '';
+  sents.push(`**${pm.san}** is a **${f.label}** in the ${f.phase}, dropping ${f.side}'s win chance from ${f.winBefore}% to ${f.winAfter}% (eval ${f.evalBefore} → ${f.evalAfter})${issueStr}.`);
+  if (bm) {
+    const reasons = (f.whyBestIsBetter || []).slice(0, 2).join('; ');
+    sents.push(`The stronger choice was **${bm.san}**${reasons ? ` because it ${reasons}` : ''}${f.bestLineSan?.length > 1 ? ` (engine line: ${f.bestLineSan.join(' ')})` : ''}.`);
+  }
+  if (f.refutationLineSan?.length) {
+    sents.push(`${oppSide} punishes this with **${f.refutationLineSan[0]}** (${f.refutationLineSan.join(' ')}).`);
+  }
+  const lesson = pm.hangingFriendly?.length
+    ? 'Takeaway: Before releasing a piece, verify every friendly piece stays defended against lower-value attackers.'
+    : (pm.kingSafety?.exposed ? 'Takeaway: Protect your king pawn shield and watch open files near your king.' : 'Takeaway: Scan forcing checks, captures, and your opponent\'s strongest reply before committing.');
+  sents.push(lesson);
+  return sents.join(' ');
 }
 
 async function getMoveExplanation(rec, prefs) {
   const facts = extractVerifiedFacts(rec);
   const lang = prefs.explainLang || 'english';
-  const cacheKey = `${rec.fenBefore}|${rec.uci}|${lang}`;
+  const cacheKey = `v12|${rec.fenBefore}|${rec.uci}|${lang}`;
   const cached = await dbGet('explanations', cacheKey);
-  if (cached) return { text: cached.text, source: cached.source + ' (cached)' };
+  if (cached) return { text: cached.text, source: cached.source + ' (cached)', facts };
 
   const fallback = buildFallbackExplanation(facts, lang);
   if (!prefs.apiKey || !navigator.onLine) {
-    return { text: fallback, source: 'Engine Fact Fallback (no API key or offline)' };
+    return { text: fallback, source: 'Engine Fact Fallback (no API key or offline)', facts };
   }
 
   const model = (prefs.modelName || 'gemini-2.5-flash').trim();
   const langRule = lang === 'hinglish'
-    ? 'Write in simple, friendly Hinglish (Hindi written in English letters, e.g., "Yeh move thoda weak tha kyunki...").'
-    : 'Write in simple, clear beginner-friendly English.';
+    ? 'Write in crisp, practical Hinglish (Hindi in Latin script). Never use vague phrases like "thoda weak", "fayda kam", or "theek tha".'
+    : 'Write in crisp, practical English. Never use vague phrases like "slightly weak", "less effective", or "maintains the position".';
 
-  const prompt = `You are a concise chess coach. Convert ONLY the verified facts below into a 2-4 sentence explanation.
-STRICT RULES:
-- Do NOT calculate chess yourself.
-- Do NOT invent any moves, tactics, or variations not listed in the JSON facts below.
-- Explain clearly why the played move was good or weak, and why the best move was better (if different).
-- ${langRule}
+  const prompt = `You are a concrete chess coach. Explain the move using ONLY the verified JSON facts below.
+HARD RULES:
+1. Do NOT calculate chess yourself.
+2. NEVER mention any chess move (SAN) that is NOT explicitly present in the JSON facts below. Do NOT invent alternative moves or variations.
+3. NEVER use vague filler phrases ("thoda weak", "fayda kam", "slightly weak", "could be better", "solid position"). Give concrete reasons directly from the facts.
+4. If the move is Best/Great/Brilliant/Excellent/Book/Good: state concretely what the played move achieved (piece activity, capture, king safety, lines/files, threats, eval/Win%).
+5. If the move is Inaccuracy/Mistake/Miss/Blunder: cover (a) what was played and what it gave up or left exposed, (b) what the better move was and why it beats the played move, (c) the opponent's punishment line from refutationLineSan, and (d) one short concrete takeaway.
+6. Write 3-5 sentences total. ${langRule}
 
-VERIFIED FACTS:
+VERIFIED FACTS JSON:
 ${JSON.stringify(facts)}`;
 
   try {
@@ -2188,24 +2834,185 @@ ${JSON.stringify(facts)}`;
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 220, temperature: 0.3 }
+          generationConfig: { maxOutputTokens: 320, temperature: 0.25 }
         })
       }
     );
     if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit reached — showing engine fallback.)', source: 'Fallback (429)' };
+      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified engine fallback.)', source: 'Fallback (429)', facts };
     }
     if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — check model name or API key in Settings.)`, source: `Fallback (HTTP ${resp.status})` };
+      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified engine fallback.)`, source: `Fallback (HTTP ${resp.status})`, facts };
     }
     const data = await resp.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)' };
+    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', facts };
 
     await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})` };
+    return { text, source: `Gemini (${model})`, facts };
   } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing engine fallback.)', source: 'Fallback (network)' };
+    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified engine fallback.)', source: 'Fallback (network)', facts };
+  }
+}
+
+function computeReviewStats(reviewData) {
+  const keys = Object.keys(LABELS);
+  const counts = { w: {}, b: {} };
+  for (const k of keys) { counts.w[k] = 0; counts.b[k] = 0; }
+  const phaseAcc = {
+    w: { opening: [], middlegame: [], endgame: [] },
+    b: { opening: [], middlegame: [], endgame: [] }
+  };
+  for (const p of (reviewData.plies || [])) {
+    const c = p.color === 'b' ? 'b' : 'w';
+    if (counts[c][p.label] !== undefined) counts[c][p.label]++;
+    let ph = p.phase;
+    if (!ph && p.fenBefore) {
+      try { ph = detectGamePhase(new Chess(p.fenBefore)); } catch { ph = 'middlegame'; }
+    }
+    ph = ph || 'middlegame';
+    if (phaseAcc[c][ph]) phaseAcc[c][ph].push(Number(p.accuracy) || 0);
+  }
+  const avg = (arr) => arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1)) : null;
+  return {
+    counts,
+    phaseAcc: {
+      w: { opening: avg(phaseAcc.w.opening), middlegame: avg(phaseAcc.w.middlegame), endgame: avg(phaseAcc.w.endgame) },
+      b: { opening: avg(phaseAcc.b.opening), middlegame: avg(phaseAcc.b.middlegame), endgame: avg(phaseAcc.b.endgame) }
+    }
+  };
+}
+
+function buildGameStoryFacts(reviewData) {
+  const stats = computeReviewStats(reviewData);
+  const keyPlies = [...(reviewData.plies || [])]
+    .filter((p) => (p.winLoss || 0) >= 5)
+    .sort((a, b) => b.winLoss - a.winLoss)
+    .slice(0, 5);
+  const keyMoments = keyPlies.map((p) => {
+    const f = extractVerifiedFacts(p);
+    return {
+      moveNumber: `${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'}`,
+      side: f?.side || (p.color === 'w' ? 'White' : 'Black'),
+      phase: f?.phase || p.phase || 'middlegame',
+      label: f?.label || p.label,
+      playedSan: p.san,
+      bestSan: f?.bestMove?.san || null,
+      winBefore: p.winBefore,
+      winAfter: p.winAfter,
+      winLoss: p.winLoss,
+      hangingFriendly: f?.playedMove?.hangingFriendly || undefined,
+      kingSafetyChanges: f?.playedMove?.kingSafetyChanges || undefined,
+      whyBestIsBetter: f?.whyBestIsBetter || undefined,
+      refutationLineSan: f?.refutationLineSan || undefined
+    };
+  });
+  return {
+    white: reviewData.headers?.White || 'White',
+    black: reviewData.headers?.Black || 'Black',
+    result: reviewData.headers?.Result || '*',
+    totalPlies: reviewData.plies.length,
+    whiteAccuracy: reviewData.whiteAcc,
+    blackAccuracy: reviewData.blackAcc,
+    phaseAccuracy: stats.phaseAcc,
+    classificationCounts: stats.counts,
+    keyMoments
+  };
+}
+
+function buildFallbackGameStory(storyFacts, lang) {
+  const wOp = storyFacts.phaseAccuracy.w.opening;
+  const bOp = storyFacts.phaseAccuracy.b.opening;
+  const top = storyFacts.keyMoments[0] || null;
+  const wErr = (storyFacts.classificationCounts.w.blunder || 0) + (storyFacts.classificationCounts.w.mistake || 0) + (storyFacts.classificationCounts.w.miss || 0);
+  const bErr = (storyFacts.classificationCounts.b.blunder || 0) + (storyFacts.classificationCounts.b.mistake || 0) + (storyFacts.classificationCounts.b.miss || 0);
+  const hangCount = storyFacts.keyMoments.filter((k) => k.hangingFriendly?.length).length;
+
+  if (lang === 'hinglish') {
+    const p1 = `**Opening ka haal:** ${storyFacts.white} (${wOp !== null ? wOp + '%' : '--'}) aur ${storyFacts.black} (${bOp !== null ? bOp + '%' : '--'}) ki opening accuracy rahi; poori game mein White ${storyFacts.whiteAccuracy}% aur Black ${storyFacts.blackAccuracy}% accurate khele.`;
+    const p2 = top
+      ? `**Sabse badi galti ka pattern:** Turning point **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label}, -${top.winLoss}% win chance) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}. Kul major galtiyan (Mistake/Miss/Blunder): White ${wErr}, Black ${bErr}${hangCount ? `, jinmein ${hangCount} baar piece hanging chhuta` : ''}.`
+      : `**Sabse badi galti ka pattern:** Dono sides ne clean game khela aur koi bada tactical blunder nahi hua (White errors: ${wErr}, Black errors: ${bErr}).`;
+    const b1 = top && top.bestSan
+      ? `- Turning point **${top.moveNumber} ${top.playedSan}** ki jagah **${top.bestSan}** khelne ki practice karo.`
+      : `- Opening phase mein development aur king safety maintain rakho.`;
+    const b2 = hangCount > 0
+      ? `- Har move se pehle blunder-check karo taaki koi piece undefended na chhute (${hangCount} key moments mein piece khatre mein aaya).`
+      : `- Critical middlegame positions mein opponent ke forcing replies aur checks pehle scan karo.`;
+    const b3 = `- "Learn from Your Mistakes" drill chala kar is game ke Mistake/Miss/Blunder positions ko repeat karo.`;
+    return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+  }
+
+  const p1 = `**Opening summary:** ${storyFacts.white} scored ${wOp !== null ? wOp + '%' : '--'} and ${storyFacts.black} scored ${bOp !== null ? bOp + '%' : '--'} in the opening, finishing at ${storyFacts.whiteAccuracy}% vs ${storyFacts.blackAccuracy}% overall accuracy.`;
+  const p2 = top
+    ? `**Biggest mistake pattern:** The decisive swing came on **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label}, -${top.winLoss}% win chance)${top.bestSan ? `, where **${top.bestSan}** kept the position on track` : ''}. Total Mistake/Miss/Blunder counts were White ${wErr} and Black ${bErr}${hangCount ? `, with ${hangCount} key moments leaving pieces hanging` : ''}.`
+    : `**Biggest mistake pattern:** Both sides kept errors low with no major win-chance collapse (White errors: ${wErr}, Black errors: ${bErr}).`;
+  const b1 = top && top.bestSan
+    ? `- Revisit **${top.moveNumber} ${top.playedSan}** and drill the stronger **${top.bestSan}** continuation.`
+    : `- Keep prioritizing quick minor-piece development and early king safety in the opening.`;
+  const b2 = hangCount > 0
+    ? `- Run a quick hanging-piece check before every move (${hangCount} key moments left a piece vulnerable).`
+    : `- Calculate your opponent's most forcing check or capture before committing in sharp phases.`;
+  const b3 = `- Use "Learn from Your Mistakes" below to drill every Mistake, Miss, and Blunder into your Leitner SRS queue.`;
+  return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+}
+
+async function getGameStory(reviewData, prefs, forceRegen = false) {
+  const lang = prefs.explainLang || 'english';
+  const cacheKey = `story:${reviewData.id}:${lang}`;
+  if (!forceRegen) {
+    const cached = await dbGet('explanations', cacheKey);
+    if (cached) return { text: cached.text, source: cached.source + ' (cached)', cached: true };
+  }
+  const storyFacts = buildGameStoryFacts(reviewData);
+  const fallback = buildFallbackGameStory(storyFacts, lang);
+  if (!prefs.apiKey || !navigator.onLine) {
+    return { text: fallback, source: 'Facts-Based Story (offline / no API key)', cached: false };
+  }
+
+  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
+  const langRule = lang === 'hinglish'
+    ? 'Write in clear, natural Hinglish (Hindi in Latin script).'
+    : 'Write in clear, concise English.';
+
+  const prompt = `You are a chess coach writing a short post-game Game Story using ONLY the verified JSON facts below.
+HARD RULES:
+1. Do NOT calculate chess or invent ANY move not present in the JSON below.
+2. Output exactly 3 parts:
+   - **Opening**: 1-2 sentences on how the opening went using phaseAccuracy and facts.
+   - **Biggest Mistake Pattern**: 1-2 sentences naming the biggest swing from keyMoments and the recurring error pattern.
+   - 3 concise bullet points (- ...) with concrete lessons from these key moments.
+3. ${langRule}
+
+VERIFIED GAME FACTS JSON:
+${JSON.stringify(storyFacts)}`;
+
+  try {
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens: 380, temperature: 0.3 }
+        })
+      }
+    );
+    if (resp.status === 429) {
+      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified facts story.)', source: 'Fallback (429)', cached: false };
+    }
+    if (!resp.ok) {
+      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified facts story.)`, source: `Fallback (HTTP ${resp.status})`, cached: false };
+    }
+    const data = await resp.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', cached: false };
+
+    await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
+    return { text, source: `Gemini (${model})`, cached: false };
+  } catch {
+    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified facts story.)', source: 'Fallback (network)', cached: false };
   }
 }
 
@@ -2404,11 +3211,17 @@ class CoachController {
       const cell = e.target.closest('.move-cell[data-idx]');
       if (!cell) return;
       const rec = this.moveRecords[Number(cell.dataset.idx)];
-      if (rec && rec.label) {
+      if (rec && rec.fenBefore) {
         this.selectedRec = rec;
         this.el.btnWhy.disabled = false;
         this.el.explainBox.classList.add('hidden');
-        this._setFeedback(rec.label, `${LABELS[rec.label].name}: ${rec.san}`, `Eval ${rec.evalAfterText} (Win% ${rec.winBefore}% → ${rec.winAfter}%)`, rec.bestPv?.length ? `Best line: ${uciPvToSan(rec.fenBefore, rec.bestPv).join(' ')}` : '');
+        const lblName = rec.label && LABELS[rec.label] ? LABELS[rec.label].name : 'Opponent Move';
+        const sideTag = rec.color === this.playerColor ? 'Your move' : 'Opponent move';
+        const subText = rec.evalAfterText
+          ? `${sideTag} • Eval ${rec.evalAfterText} (Win% ${rec.winBefore}% → ${rec.winAfter}%)`
+          : `${sideTag} • Tap "Why?" for verified analysis`;
+        const lineText = rec.bestPv?.length ? `Best line: ${uciPvToSan(rec.fenBefore, rec.bestPv).slice(0, 4).join(' ')}` : '';
+        this._setFeedback(rec.label || null, `${lblName}: ${rec.san}`, subText, lineText);
       }
     });
   }
@@ -2566,6 +3379,27 @@ class CoachController {
       const res = await this.engine.analyze(fen, { depth: this._depth(), multiPV: 2 });
       if (!res.cancelled && epoch === this.gameEpoch && this.chess.fen() === fen && !this.gameOver) {
         this.preAnalysis = { fen, lines: res.lines };
+        // Backfill opponent move classification using pre-analysis of resulting position
+        const lastRec = this.moveRecords[this.moveRecords.length - 1];
+        if (lastRec && lastRec.color !== this.playerColor && lastRec.fenBefore && !lastRec.label) {
+          const oppEv = classifyMove({
+            fenBefore: lastRec.fenBefore,
+            fenAfter: fen,
+            playedUci: lastRec.uci,
+            sanHistory: this.chess.history(),
+            preLines: lastRec.preLines || [],
+            postLine: res.lines[0] || null,
+            isCheckmateAfter: this.chess.isCheckmate(),
+            isDrawAfter: this.chess.isDraw()
+          });
+          Object.assign(lastRec, {
+            label: oppEv.label, bestUci: oppEv.bestUci, bestPv: oppEv.bestPv,
+            refutationPv: oppEv.refutationPv, winBefore: oppEv.winBefore,
+            winAfter: oppEv.winAfter, winLoss: oppEv.winLoss,
+            evalBeforeText: oppEv.evalBeforeText, evalAfterText: oppEv.evalAfterText
+          });
+          this._renderMoveList();
+        }
         if (res.lines[0]) {
           const sign = this.chess.turn() === 'w' ? 1 : -1;
           this._updateEvalBar(res.lines[0].scoreType, res.lines[0].scoreVal * sign);
@@ -2725,7 +3559,11 @@ class CoachController {
     }
 
     this._playMoveSound(moveObj);
-    this.moveRecords.push({ san: moveObj.san, uci: chosenUci, color: coachColor, label: null });
+    this.moveRecords.push({
+      san: moveObj.san, uci: chosenUci, color: coachColor, label: null,
+      fenBefore: fen, fenAfter: this.chess.fen(), preLines: res.lines || [],
+      bestUci: res.lines?.[0]?.move || chosenUci, bestPv: res.lines?.[0]?.pv?.slice(0, 6) || []
+    });
     this._renderMoveList();
     this.cg.set({ fen: this.chess.fen(), lastMove: [moveObj.from, moveObj.to], check: this.chess.inCheck() });
     this._persistGame();
@@ -2801,7 +3639,7 @@ class CoachController {
     this.el.explainBox.classList.remove('hidden');
     this.el.explainBox.textContent = 'Generating explanation from verified Stockfish facts…';
     const res = await getMoveExplanation(this.selectedRec, this.getPrefs());
-    this.el.explainBox.innerHTML = `${escapeHtml(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
   }
 
   resign() {
@@ -2903,17 +3741,106 @@ class CoachController {
 }
 
 /* ==================== 2. GAME REVIEW CONTROLLER ==================== */
+async function saveMistakeToLeitnerSrs(plyRec) {
+  const bestSan = plyRec.bestUci ? (uciPvToSan(plyRec.fenBefore, [plyRec.bestUci])[0] || plyRec.bestUci) : '';
+  const puzzleId = `rev_${plyRec.ply}_${plyRec.uci}_${plyRec.bestUci || 'best'}`;
+  const key = `review_mistakes:${puzzleId}`;
+  const hintSq = plyRec.bestUci ? plyRec.bestUci.slice(0, 2) : '';
+  const payload = {
+    id: puzzleId,
+    band: 'medium',
+    rating: 1100,
+    preFen: null,
+    setupMove: null,
+    fen: plyRec.fenBefore,
+    moves: plyRec.bestUci ? [plyRec.bestUci] : [],
+    san: bestSan ? [bestSan] : [],
+    hint: hintSq ? `Look at the piece on ${hintSq}.` : 'Find the strongest engine move.',
+    explain: `Instead of ${plyRec.san} (${LABELS[plyRec.label]?.name || plyRec.label}, -${plyRec.winLoss}% win chance), ${bestSan} keeps the strongest position.`,
+    source: 'game-review-mistake'
+  };
+
+  try {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open('rookwise_course_db', 2);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('lessons')) d.createObjectStore('lessons', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('srs')) d.createObjectStore('srs', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('daily')) d.createObjectStore('daily', { keyPath: 'date' });
+        if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const existing = await new Promise((resolve) => {
+      const tx = db.transaction('srs', 'readonly');
+      const r = tx.objectStore('srs').get(key);
+      r.onsuccess = () => resolve(r.result || null);
+      r.onerror = () => resolve(null);
+    });
+    const record = {
+      id: key,
+      lessonId: 'review_mistakes',
+      puzzleId,
+      box: 1,
+      dueAt: new Date().toISOString(),
+      lapses: (existing?.lapses || 0) + 1,
+      reviews: (existing?.reviews || 0) + 1,
+      puzzle: payload
+    };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('srs', 'readwrite');
+      tx.objectStore('srs').put(record);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+    return { saved: true, store: 'rookwise_course_db/srs', record };
+  } catch {
+    try {
+      const raw = localStorage.getItem('rookwise_course_v2_fallback');
+      const mem = raw ? JSON.parse(raw) : { lessons: {}, srs: {}, daily: {}, meta: {} };
+      const existing = mem.srs?.[key];
+      const record = {
+        id: key,
+        lessonId: 'review_mistakes',
+        puzzleId,
+        box: 1,
+        dueAt: new Date().toISOString(),
+        lapses: (existing?.lapses || 0) + 1,
+        reviews: (existing?.reviews || 0) + 1,
+        puzzle: payload
+      };
+      mem.srs = mem.srs || {};
+      mem.srs[key] = record;
+      localStorage.setItem('rookwise_course_v2_fallback', JSON.stringify(mem));
+      return { saved: true, store: 'localStorage-fallback', record };
+    } catch {
+      return { saved: false, store: 'none', record: null };
+    }
+  }
+}
+
 class ReviewController {
   constructor(engine, getPrefs, onPracticeFen) {
     this.engine = engine;
     this.getPrefs = getPrefs;
     this.onPracticeFen = onPracticeFen;
     this.cg = null;
+    this.drillCg = null;
     this.orientation = 'white';
+    this.showArrows = true;
     this.reviewData = null; // { id, headers, startFen, plies, whiteAcc, blackAcc }
     this.curPly = -1;
     this.analyzing = false;
     this.cancelFlag = false;
+    this.drillQueue = [];
+    this.drillIdx = 0;
+    this.drillSolved = 0;
+    this.drillFailedCur = false;
+    this.drillDoneCur = false;
+    this.drillChess = null;
     this._bindDom();
   }
 
@@ -2931,19 +3858,40 @@ class ReviewController {
       btnRun: document.getElementById('btn-run-review'),
       btnCancel: document.getElementById('btn-cancel-review'),
       btnWhy: document.getElementById('btn-rev-why'),
+      btnArrows: document.getElementById('btn-rev-arrows'),
       btnPractice: document.getElementById('btn-rev-practice'),
+      btnStory: document.getElementById('btn-rev-story'),
+      plyCounter: document.getElementById('rev-ply-counter'),
       whiteName: document.getElementById('rev-white-name'),
       blackName: document.getElementById('rev-black-name'),
       whiteAcc: document.getElementById('rev-white-acc'),
       blackAcc: document.getElementById('rev-black-acc'),
+      phaseAcc: document.getElementById('rev-phase-acc'),
       graph: document.getElementById('rev-eval-graph'),
       detail: document.getElementById('rev-move-detail'),
       explainBox: document.getElementById('rev-explain-box'),
+      storyBody: document.getElementById('rev-story-body'),
       mistakesList: document.getElementById('rev-mistakes-list'),
       mistakeSide: document.getElementById('rev-mistake-side'),
+      classTable: document.getElementById('rev-class-table'),
       moveList: document.getElementById('rev-move-list'),
       savedList: document.getElementById('rev-saved-list'),
-      fetchedList: document.getElementById('fetched-games-list')
+      fetchedList: document.getElementById('fetched-games-list'),
+      drillSide: document.getElementById('rev-drill-side'),
+      drillIntro: document.getElementById('rev-drill-intro'),
+      drillSummary: document.getElementById('rev-drill-summary'),
+      btnStartDrill: document.getElementById('btn-rev-start-drill'),
+      drillActive: document.getElementById('rev-drill-active'),
+      drillTitle: document.getElementById('rev-drill-title'),
+      drillProgress: document.getElementById('rev-drill-progress'),
+      drillPrompt: document.getElementById('rev-drill-prompt'),
+      drillBoard: document.getElementById('rev-drill-board'),
+      drillBoardWrap: document.getElementById('rev-drill-board-wrap'),
+      drillFeedback: document.getElementById('rev-drill-feedback'),
+      btnDrillHint: document.getElementById('btn-drill-hint'),
+      btnDrillShow: document.getElementById('btn-drill-show'),
+      btnDrillNext: document.getElementById('btn-drill-next'),
+      btnDrillExit: document.getElementById('btn-drill-exit')
     };
 
     document.getElementById('btn-fetch-games').addEventListener('click', () => this.fetchOnlineGames());
@@ -2965,17 +3913,36 @@ class ReviewController {
       this.cg.set({ orientation: this.orientation });
       this.jumpTo(this.curPly);
     });
+    this.el.btnArrows.addEventListener('click', () => {
+      this.showArrows = !this.showArrows;
+      this.el.btnArrows.setAttribute('aria-pressed', String(this.showArrows));
+      this.el.btnArrows.classList.toggle('btn-toggle-on', this.showArrows);
+      this.el.btnArrows.textContent = this.showArrows ? '↗ Arrows: ON' : '↗ Arrows: OFF';
+      this.jumpTo(this.curPly);
+    });
     this.el.mistakeSide.addEventListener('change', () => this._renderMistakes());
+    this.el.drillSide.addEventListener('change', () => this._updateDrillSummary());
     this.el.btnWhy.addEventListener('click', () => this.explainCurrent());
+    this.el.btnStory.addEventListener('click', () => this.generateGameStory(true));
     this.el.btnPractice.addEventListener('click', () => {
       if (!this.reviewData) return;
       const fen = this.curPly < 0 ? this.reviewData.startFen : this.reviewData.plies[this.curPly].fenBefore;
       this.onPracticeFen(fen);
     });
+    this.el.btnStartDrill.addEventListener('click', () => this.startMistakeDrill());
+    this.el.btnDrillHint.addEventListener('click', () => this._showDrillHint());
+    this.el.btnDrillShow.addEventListener('click', () => this._showDrillSolution());
+    this.el.btnDrillNext.addEventListener('click', () => this._nextDrillItem());
+    this.el.btnDrillExit.addEventListener('click', () => this.exitMistakeDrill());
 
     this.el.moveList.addEventListener('click', (e) => {
       const c = e.target.closest('.move-cell[data-ply]');
       if (c) this.jumpTo(Number(c.dataset.ply));
+    });
+    this.el.moveList.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const c = e.target.closest('.move-cell[data-ply]');
+      if (c) { e.preventDefault(); this.jumpTo(Number(c.dataset.ply)); }
     });
   }
 
@@ -3060,7 +4027,6 @@ class ReviewController {
     this.el.progArea.classList.remove('hidden');
 
     const depth = Number(this.el.depthSel.value) || 10;
-    const total = parsed.moves.length;
     const g = new Chess(parsed.startFen);
     const fenList = [g.fen()];
     const sanHistoryList = [];
@@ -3070,7 +4036,6 @@ class ReviewController {
       sanHistoryList.push(g.history());
     }
 
-    // Evaluate each position once with MultiPV 2 (N+1 searches total, very fast!)
     const posEvals = [];
     for (let i = 0; i < fenList.length; i++) {
       if (this.cancelFlag) break;
@@ -3104,6 +4069,7 @@ class ReviewController {
       const uci = m.from + m.to + (m.promotion || '');
       const pre = posEvals[i];
       const post = posEvals[i + 1];
+      const phase = detectGamePhase(new Chess(fenList[i]));
       const ev = classifyMove({
         fenBefore: fenList[i],
         fenAfter: fenList[i + 1],
@@ -3114,7 +4080,6 @@ class ReviewController {
         isCheckmateAfter: post.isMate,
         isDrawAfter: post.isDraw
       });
-      // White win% after this ply for eval graph
       let whiteWinAfter = 50;
       let whiteEvalAfterText = '0.0';
       if (post.isMate) {
@@ -3135,6 +4100,7 @@ class ReviewController {
 
       plies.push({
         ply: i, color: m.color, san: m.san, uci, from: m.from, to: m.to,
+        phase,
         fenBefore: fenList[i], fenAfter: fenList[i + 1],
         whiteWinAfter: Number(whiteWinAfter.toFixed(1)),
         whiteEvalAfterText,
@@ -3160,13 +4126,19 @@ class ReviewController {
 
   loadReview(data) {
     this.reviewData = data;
-    this.el.whiteName.textContent = data.headers.White || 'White';
-    this.el.blackName.textContent = data.headers.Black || 'Black';
+    this.exitMistakeDrill();
+    this.el.whiteName.textContent = data.headers?.White || 'White';
+    this.el.blackName.textContent = data.headers?.Black || 'Black';
     this.el.whiteAcc.textContent = `${data.whiteAcc}%`;
     this.el.blackAcc.textContent = `${data.blackAcc}%`;
+    this.el.btnStory.disabled = false;
+    this._renderPhaseAccuracy();
+    this._renderClassificationTable();
     this._renderMoveList();
     this._renderGraph();
     this._renderMistakes();
+    this._updateDrillSummary();
+    this._loadCachedOrPromptStory();
     this.jumpTo(0);
   }
 
@@ -3175,6 +4147,7 @@ class ReviewController {
     const max = this.reviewData.plies.length - 1;
     this.curPly = Math.max(-1, Math.min(max, plyIdx));
     this.el.explainBox.classList.add('hidden');
+    this.el.plyCounter.textContent = this.curPly < 0 ? 'Start' : `Ply ${this.curPly + 1} / ${this.reviewData.plies.length}`;
 
     if (this.curPly < 0) {
       this.cg.set({ fen: this.reviewData.startFen, lastMove: undefined, check: false, drawable: { autoShapes: [] } });
@@ -3184,31 +4157,71 @@ class ReviewController {
       this.el.btnPractice.disabled = false;
       this.el.evalFill.style.height = '50%';
       this.el.evalText.textContent = '0.0';
+      this._updateGraphCursor();
       return;
     }
 
     const p = this.reviewData.plies[this.curPly];
     const g = new Chess(p.fenAfter);
     const isWeak = ['inaccuracy', 'mistake', 'miss', 'blunder'].includes(p.label);
-    const shapes = isWeak && p.bestUci
-      ? [{ orig: p.bestUci.slice(0, 2), dest: p.bestUci.slice(2, 4), brush: 'green' }]
-      : [];
+    const shapes = [];
+    if (this.showArrows) {
+      if (isWeak && p.from && p.to) {
+        shapes.push({ orig: p.from, dest: p.to, brush: 'red' });
+      }
+      if (p.bestUci && p.bestUci.length >= 4) {
+        shapes.push({ orig: p.bestUci.slice(0, 2), dest: p.bestUci.slice(2, 4), brush: 'green' });
+      }
+    }
 
     this.cg.set({ fen: p.fenAfter, lastMove: [p.from, p.to], check: g.inCheck(), drawable: { autoShapes: shapes } });
+    if (typeof this.cg.redrawAll === 'function') this.cg.redrawAll();
     placeBoardBadge(this.el.badgeOverlay, p.to, p.label, this.orientation);
 
     this.el.evalFill.style.height = `${Math.max(4, Math.min(96, p.whiteWinAfter))}%`;
     this.el.evalText.textContent = p.whiteEvalAfterText || p.evalAfterText;
 
     const bestPvSan = uciPvToSan(p.fenBefore, p.bestPv || []);
+    const sideLabel = p.color === 'w' ? 'White' : 'Black';
     this.el.detail.classList.remove('hidden');
-    this.el.detail.textContent = `${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${p.san} — ${LABELS[p.label].name} (Win% ${p.winBefore}% → ${p.winAfter}%)${isWeak && bestPvSan.length ? ` | Best: ${bestPvSan.slice(0, 4).join(' ')}` : ''}`;
+    this.el.detail.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${getBadgeSvg(p.label, 18)}<strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(p.san)}</strong> <span class="muted">(${sideLabel} • ${LABELS[p.label].name})</span></span><div class="muted" style="margin-top:4px;">Win% ${p.winBefore}% → ${p.winAfter}% (${p.evalAfterText})${isWeak && bestPvSan.length ? ` • Best: <strong>${escapeHtml(bestPvSan.slice(0, 4).join(' '))}</strong>` : ''}</div>`;
 
     this.el.btnWhy.disabled = false;
     this.el.btnPractice.disabled = false;
     this.el.moveList.querySelectorAll('.move-cell').forEach((c) => {
       c.classList.toggle('active-ply', Number(c.dataset.ply) === this.curPly);
     });
+    this._updateGraphCursor();
+  }
+
+  _renderPhaseAccuracy() {
+    if (!this.reviewData) return;
+    const { phaseAcc } = computeReviewStats(this.reviewData);
+    const fmt = (v) => (v === null || v === undefined) ? '--' : `${v}%`;
+    this.el.phaseAcc.classList.remove('hidden');
+    this.el.phaseAcc.innerHTML = `
+      <div class="phase-acc-val">${fmt(phaseAcc.w.opening)}</div><div class="phase-acc-lbl">Opening</div><div class="phase-acc-val">${fmt(phaseAcc.b.opening)}</div>
+      <div class="phase-acc-val">${fmt(phaseAcc.w.middlegame)}</div><div class="phase-acc-lbl">Middlegame</div><div class="phase-acc-val">${fmt(phaseAcc.b.middlegame)}</div>
+      <div class="phase-acc-val">${fmt(phaseAcc.w.endgame)}</div><div class="phase-acc-lbl">Endgame</div><div class="phase-acc-val">${fmt(phaseAcc.b.endgame)}</div>`;
+  }
+
+  _renderClassificationTable() {
+    if (!this.reviewData) return;
+    const { counts } = computeReviewStats(this.reviewData);
+    const order = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inaccuracy', 'mistake', 'miss', 'blunder'];
+    const rows = order.map((k) => {
+      const wc = counts.w[k] || 0;
+      const bc = counts.b[k] || 0;
+      return `<tr>
+        <td class="cls-count ${wc === 0 ? 'zero' : ''}">${wc}</td>
+        <td><div class="cls-label-cell">${getBadgeSvg(k, 18)}<span>${LABELS[k].name}</span></div></td>
+        <td class="cls-count ${bc === 0 ? 'zero' : ''}">${bc}</td>
+      </tr>`;
+    }).join('');
+    this.el.classTable.innerHTML = `<table class="cls-table" aria-label="Move classification counts">
+      <thead><tr><th>White</th><th style="text-align:left;">Classification</th><th>Black</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
   }
 
   _renderMoveList() {
@@ -3216,9 +4229,12 @@ class ReviewController {
     let html = '';
     for (let i = 0; i < plies.length; i += 2) {
       const w = plies[i], b = plies[i + 1];
-      html += `<div class="move-num">${Math.floor(i / 2) + 1}.</div>`;
-      html += `<div class="move-cell" data-ply="${i}">${getBadgeSvg(w.label, 15)}<span>${w.san}</span></div>`;
-      html += b ? `<div class="move-cell" data-ply="${i + 1}">${getBadgeSvg(b.label, 15)}<span>${b.san}</span></div>` : `<div></div>`;
+      const mn = Math.floor(i / 2) + 1;
+      html += `<div class="move-num">${mn}.</div>`;
+      html += `<div class="move-cell" role="button" tabindex="0" data-ply="${i}" aria-label="Move ${mn} White ${escapeHtml(w.san)}, ${LABELS[w.label].name}">${getBadgeSvg(w.label, 15)}<span>${escapeHtml(w.san)}</span></div>`;
+      html += b
+        ? `<div class="move-cell" role="button" tabindex="0" data-ply="${i + 1}" aria-label="Move ${mn} Black ${escapeHtml(b.san)}, ${LABELS[b.label].name}">${getBadgeSvg(b.label, 15)}<span>${escapeHtml(b.san)}</span></div>`
+        : `<div></div>`;
     }
     this.el.moveList.innerHTML = html;
   }
@@ -3238,6 +4254,7 @@ class ReviewController {
       <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#666" stroke-dasharray="3,3" stroke-width="1"/>
       <polygon points="${area}" fill="rgba(240,240,240,0.85)"/>
       <polyline points="${pts.join(' ')}" fill="none" stroke="#629924" stroke-width="2"/>
+      <line id="rev-graph-cursor" x1="0" y1="0" x2="0" y2="${H}" stroke="#e58f2a" stroke-width="2.5" opacity="0"/>
     </svg>`;
     this.el.graph.onclick = (e) => {
       const rect = this.el.graph.getBoundingClientRect();
@@ -3246,27 +4263,41 @@ class ReviewController {
     };
   }
 
+  _updateGraphCursor() {
+    const cursor = document.getElementById('rev-graph-cursor');
+    if (!cursor || !this.reviewData?.plies?.length) return;
+    if (this.curPly < 0) { cursor.setAttribute('opacity', '0'); return; }
+    const x = (this.curPly / Math.max(1, this.reviewData.plies.length - 1)) * 400;
+    cursor.setAttribute('x1', x.toFixed(1));
+    cursor.setAttribute('x2', x.toFixed(1));
+    cursor.setAttribute('opacity', '0.95');
+  }
+
   _renderMistakes() {
     if (!this.reviewData) return;
     const side = this.el.mistakeSide.value;
-    const filtered = this.reviewData.plies
-      .filter((p) => (side === 'both' || p.color === side) && p.winLoss >= 8)
-      .sort((a, b) => b.winLoss - a.winLoss)
-      .slice(0, 3);
+    const allSide = this.reviewData.plies.filter((p) => side === 'both' || p.color === side);
+    let filtered = allSide.filter((p) => p.winLoss >= 6).sort((a, b) => b.winLoss - a.winLoss).slice(0, 5);
+    if (filtered.length < 3) {
+      filtered = allSide.filter((p) => p.winLoss > 0).sort((a, b) => b.winLoss - a.winLoss).slice(0, 5);
+    }
 
     if (!filtered.length) {
-      this.el.mistakesList.innerHTML = '<div class="muted">Great game — no major mistakes found!</div>';
+      this.el.mistakesList.innerHTML = '<div class="muted">Clean game — no significant Win% drops found!</div>';
       return;
     }
-    this.el.mistakesList.innerHTML = filtered.map((p) => `
-      <div class="mistake-item" data-jump="${p.ply}">
-        <span style="display:flex;align-items:center;gap:6px;">
+    this.el.mistakesList.innerHTML = filtered.map((p) => {
+      const bestSan = p.bestUci ? (uciPvToSan(p.fenBefore, [p.bestUci])[0] || '') : '';
+      return `
+      <div class="mistake-item" role="button" tabindex="0" data-jump="${p.ply}" aria-label="Jump to move ${Math.floor(p.ply / 2) + 1} ${escapeHtml(p.san)}">
+        <span style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
           ${getBadgeSvg(p.label, 18)}
-          <strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${p.san}</strong>
-          <span class="muted">(${LABELS[p.label].name})</span>
+          <strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(p.san)}</strong>
+          <span class="muted">(${LABELS[p.label].name}${bestSan && bestSan !== p.san ? ` · Best ${escapeHtml(bestSan)}` : ''})</span>
         </span>
-        <span class="st-err">-${p.winLoss}%</span>
-      </div>`).join('');
+        <span class="st-err" style="font-weight:800;white-space:nowrap;">-${p.winLoss}%</span>
+      </div>`;
+    }).join('');
     this.el.mistakesList.onclick = (e) => {
       const item = e.target.closest('[data-jump]');
       if (item) this.jumpTo(Number(item.dataset.jump));
@@ -3277,9 +4308,211 @@ class ReviewController {
     if (!this.reviewData || this.curPly < 0) return;
     const p = this.reviewData.plies[this.curPly];
     this.el.explainBox.classList.remove('hidden');
-    this.el.explainBox.textContent = 'Generating explanation from verified facts…';
+    this.el.explainBox.innerHTML = '<span class="muted">Generating explanation from verified Stockfish facts…</span>';
     const res = await getMoveExplanation(p, this.getPrefs());
-    this.el.explainBox.innerHTML = `${escapeHtml(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+  }
+
+  async _loadCachedOrPromptStory() {
+    if (!this.reviewData) return;
+    const lang = this.getPrefs().explainLang || 'english';
+    const cached = await dbGet('explanations', `story:${this.reviewData.id}:${lang}`);
+    if (cached) {
+      this.el.storyBody.classList.remove('muted');
+      this.el.storyBody.innerHTML = `${renderSafeMarkdown(cached.text)}<div class="explain-meta"><span>Source: ${escapeHtml(cached.source)} (cached)</span><span>Verified Key Moments</span></div>`;
+    } else {
+      this.el.storyBody.classList.add('muted');
+      this.el.storyBody.textContent = 'Tap "✨ Story" to generate a verified Game Story (1 Gemini call per game, cached offline).';
+    }
+  }
+
+  async generateGameStory(forceRegen = false) {
+    if (!this.reviewData) return;
+    this.el.btnStory.disabled = true;
+    this.el.storyBody.classList.remove('muted');
+    this.el.storyBody.innerHTML = '<span class="muted">Building Game Story from verified key moments…</span>';
+    try {
+      const res = await getGameStory(this.reviewData, this.getPrefs(), forceRegen);
+      this.el.storyBody.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Verified Key Moments</span></div>`;
+    } catch {
+      const fallback = buildFallbackGameStory(buildGameStoryFacts(this.reviewData), this.getPrefs().explainLang || 'english');
+      this.el.storyBody.innerHTML = `${renderSafeMarkdown(fallback)}<div class="explain-meta"><span>Source: Facts-Based Fallback</span><span>Verified Key Moments</span></div>`;
+    } finally {
+      this.el.btnStory.disabled = false;
+    }
+  }
+
+  /* ---- Learn from Your Mistakes (Interactive Queue + Leitner SRS) ---- */
+  _getDrillCandidates() {
+    if (!this.reviewData) return [];
+    const side = this.el.drillSide.value;
+    return this.reviewData.plies.filter(
+      (p) => (side === 'both' || p.color === side) && ['mistake', 'miss', 'blunder'].includes(p.label) && p.bestUci && p.bestUci.length >= 4
+    );
+  }
+
+  _updateDrillSummary() {
+    const items = this._getDrillCandidates();
+    if (!this.reviewData) {
+      this.el.drillSummary.textContent = 'Analyze a game to replay your Mistakes, Misses, and Blunders as interactive puzzles.';
+      this.el.btnStartDrill.disabled = true;
+      return;
+    }
+    if (!items.length) {
+      this.el.drillSummary.textContent = 'No Mistakes, Misses, or Blunders for this side — clean play!';
+      this.el.btnStartDrill.disabled = true;
+      return;
+    }
+    this.el.drillSummary.textContent = `${items.length} Mistake/Miss/Blunder position${items.length > 1 ? 's' : ''} ready to drill. Any missed attempts are saved to your Leitner SRS queue.`;
+    this.el.btnStartDrill.textContent = `🎓 Start Mistake Drill (${items.length})`;
+    this.el.btnStartDrill.disabled = false;
+  }
+
+  startMistakeDrill() {
+    const items = this._getDrillCandidates();
+    if (!items.length) { showToast('No mistakes to drill for this side.'); return; }
+    this.drillQueue = items;
+    this.drillIdx = 0;
+    this.drillSolved = 0;
+    this.el.drillIntro.classList.add('hidden');
+    this.el.drillActive.classList.remove('hidden');
+    this._loadDrillItem();
+  }
+
+  exitMistakeDrill() {
+    this.el.drillActive.classList.add('hidden');
+    this.el.drillIntro.classList.remove('hidden');
+    this._updateDrillSummary();
+  }
+
+  _loadDrillItem() {
+    const p = this.drillQueue[this.drillIdx];
+    if (!p) { this.exitMistakeDrill(); return; }
+    this.drillFailedCur = false;
+    this.drillDoneCur = false;
+    this.drillChess = new Chess(p.fenBefore);
+    const turnColor = this.drillChess.turn() === 'w' ? 'white' : 'black';
+    const moveNum = `${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'}`;
+
+    this.el.drillTitle.textContent = `Mistake ${this.drillIdx + 1} / ${this.drillQueue.length}`;
+    this.el.drillProgress.textContent = `${this.drillSolved} solved`;
+    this.el.drillPrompt.innerHTML = `${getBadgeSvg(p.label, 16)} On <strong>${moveNum}</strong> you played <strong>${escapeHtml(p.san)}</strong> (${LABELS[p.label].name}, -${p.winLoss}%). Find the best move for <strong>${turnColor === 'white' ? 'White' : 'Black'}</strong>!`;
+    this.el.drillFeedback.classList.add('hidden');
+    this.el.drillFeedback.classList.remove('puz-card-ok', 'puz-card-bad');
+    this.el.btnDrillNext.textContent = this.drillIdx + 1 < this.drillQueue.length ? 'Next →' : 'Finish ✓';
+
+    const prefs = this.getPrefs();
+    this.el.drillBoardWrap.className = `drill-board-wrap board-${prefs.boardTheme || 'brown'} piece-${prefs.pieceSet || 'cburnett'}`;
+    if (!this.drillCg) {
+      this.drillCg = Chessground(this.el.drillBoard, {
+        coordinates: true,
+        animation: { enabled: true, duration: 180 },
+        highlight: { lastMove: true, check: true },
+        movable: { free: false, showDests: true, events: { after: (o, d) => this._onDrillMove(o, d) } }
+      });
+    }
+    this.drillCg.set({
+      fen: p.fenBefore,
+      orientation: turnColor,
+      turnColor,
+      lastMove: undefined,
+      check: this.drillChess.inCheck(),
+      drawable: { autoShapes: [] },
+      movable: { color: turnColor, dests: getDestsMap(this.drillChess) }
+    });
+  }
+
+  async _onDrillMove(orig, dest) {
+    if (this.drillDoneCur || !this.drillChess) return;
+    const p = this.drillQueue[this.drillIdx];
+    const piece = this.drillChess.get(orig);
+    const isPromo = piece && piece.type === 'p' && ((piece.color === 'w' && dest[1] === '8') || (piece.color === 'b' && dest[1] === '1'));
+    const promotion = isPromo ? await askPromotion(piece.color, this.getPrefs().pieceSet) : undefined;
+    const playedUci = orig + dest + (promotion || '');
+
+    let mv;
+    try { mv = this.drillChess.move({ from: orig, to: dest, promotion }); } catch { mv = null; }
+    if (!mv) return;
+
+    const bestSan = uciPvToSan(p.fenBefore, [p.bestUci])[0] || p.bestUci;
+    const bestLine = uciPvToSan(p.fenBefore, p.bestPv || []).slice(0, 4).join(' ');
+
+    if (playedUci === p.bestUci) {
+      this.drillDoneCur = true;
+      this.drillSolved++;
+      this.el.drillProgress.textContent = `${this.drillSolved} solved`;
+      playSound('success');
+      this.drillCg.set({
+        fen: this.drillChess.fen(),
+        lastMove: [orig, dest],
+        check: this.drillChess.inCheck(),
+        movable: { color: undefined, dests: new Map() },
+        drawable: { autoShapes: [{ orig, dest, brush: 'green' }] }
+      });
+      this.el.drillFeedback.classList.remove('hidden', 'puz-card-bad');
+      this.el.drillFeedback.classList.add('puz-card-ok');
+      this.el.drillFeedback.innerHTML = `<strong>✅ Correct! ${escapeHtml(bestSan)}</strong>${bestLine ? `<div class="muted" style="margin-top:4px;">Best line: ${escapeHtml(bestLine)}</div>` : ''}`;
+    } else {
+      playSound('error');
+      this.drillChess.undo();
+      const turnColor = this.drillChess.turn() === 'w' ? 'white' : 'black';
+      this.drillCg.set({
+        fen: this.drillChess.fen(),
+        turnColor,
+        movable: { color: turnColor, dests: getDestsMap(this.drillChess) },
+        drawable: { autoShapes: [{ orig, dest, brush: 'red' }] }
+      });
+      let srsNote = '';
+      if (!this.drillFailedCur) {
+        this.drillFailedCur = true;
+        const srsRes = await saveMistakeToLeitnerSrs(p);
+        if (srsRes.saved) srsNote = ' <span class="drill-srs-badge">📌 Added to Leitner SRS (Box 1)</span>';
+      }
+      this.el.drillFeedback.classList.remove('hidden', 'puz-card-ok');
+      this.el.drillFeedback.classList.add('puz-card-bad');
+      this.el.drillFeedback.innerHTML = `<strong>❌ ${escapeHtml(mv.san)} isn't the best move.</strong> Try again or tap "Show Best".${srsNote}`;
+    }
+  }
+
+  _showDrillHint() {
+    const p = this.drillQueue[this.drillIdx];
+    if (!p || !this.drillCg) return;
+    const orig = p.bestUci.slice(0, 2);
+    this.drillCg.set({ drawable: { autoShapes: [{ orig, brush: 'green' }] } });
+    this.el.drillFeedback.classList.remove('hidden', 'puz-card-ok', 'puz-card-bad');
+    this.el.drillFeedback.innerHTML = `💡 Hint: Look at moving the piece on <strong>${orig}</strong>.`;
+  }
+
+  async _showDrillSolution() {
+    const p = this.drillQueue[this.drillIdx];
+    if (!p || !this.drillCg) return;
+    const orig = p.bestUci.slice(0, 2);
+    const dest = p.bestUci.slice(2, 4);
+    const bestSan = uciPvToSan(p.fenBefore, [p.bestUci])[0] || p.bestUci;
+    const bestLine = uciPvToSan(p.fenBefore, p.bestPv || []).slice(0, 4).join(' ');
+    let srsNote = '';
+    if (!this.drillDoneCur && !this.drillFailedCur) {
+      this.drillFailedCur = true;
+      const srsRes = await saveMistakeToLeitnerSrs(p);
+      if (srsRes.saved) srsNote = ' <span class="drill-srs-badge">📌 Added to Leitner SRS (Box 1)</span>';
+    }
+    this.drillDoneCur = true;
+    this.drillCg.set({
+      movable: { color: undefined, dests: new Map() },
+      drawable: { autoShapes: [{ orig, dest, brush: 'green' }] }
+    });
+    this.el.drillFeedback.classList.remove('hidden', 'puz-card-ok', 'puz-card-bad');
+    this.el.drillFeedback.innerHTML = `<strong>👁 Best move: ${escapeHtml(bestSan)}</strong>${bestLine ? ` (${escapeHtml(bestLine)})` : ''}${srsNote}`;
+  }
+
+  _nextDrillItem() {
+    if (this.drillIdx + 1 < this.drillQueue.length) {
+      this.drillIdx++;
+      this._loadDrillItem();
+    } else {
+      showToast(`Mistake drill complete! ${this.drillSolved} / ${this.drillQueue.length} solved.`);
+      this.exitMistakeDrill();
+    }
   }
 
   async renderSavedList() {
@@ -3288,10 +4521,10 @@ class ReviewController {
     this.el.savedList.innerHTML = all.slice(0, 15).map((r) => `
       <div class="saved-item" data-open="${r.id}">
         <div>
-          <strong>${escapeHtml(r.headers.White || 'White')} vs ${escapeHtml(r.headers.Black || 'Black')}</strong>
+          <strong>${escapeHtml(r.headers?.White || 'White')} vs ${escapeHtml(r.headers?.Black || 'Black')}</strong>
           <div class="muted">${r.whiteAcc}% / ${r.blackAcc}% • ${r.plies.length} plies</div>
         </div>
-        <button class="btn btn-sm" data-del="${r.id}" title="Delete">🗑</button>
+        <button class="btn btn-sm" data-del="${r.id}" title="Delete" aria-label="Delete saved review">🗑</button>
       </div>`).join('');
     this.el.savedList.onclick = async (e) => {
       const del = e.target.closest('[data-del]');
@@ -3953,6 +5186,22 @@ window.RookWiseApp = {
   Chess, Chessground, getPrefs: () => prefs, applyAppearance, switchTab,
   coach, engine, showToast, playSound, getDestsMap, askPromotion,
   dbGet, dbPut, dbGetAll, escapeHtml
+};
+window.RookWiseTestHooks = {
+  extractVerifiedFacts,
+  buildFallbackExplanation,
+  getMoveExplanation,
+  getGameStory,
+  buildGameStoryFacts,
+  buildFallbackGameStory,
+  renderSafeMarkdown,
+  detectGamePhase,
+  classifyMove,
+  computeReviewStats,
+  saveMistakeToLeitnerSrs,
+  review,
+  coach,
+  Chess
 };
 import('./course.js')
   .then((mod) => mod.initCourse?.(window.RookWiseApp))

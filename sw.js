@@ -1,5 +1,5 @@
-// RookWise Service Worker (GPL-3.0) — v22: Master v11 (Chess.com-inspired mobile PWA UI polish)
-const CACHE_NAME = 'rookwise-v22';
+// RookWise Service Worker (GPL-3.0) — v23: Master v12 (Premium Game Review, Rich Verified Facts Engine & Coach Explanations)
+const CACHE_NAME = 'rookwise-v23';
 const CORE_ASSETS = [
   './',
   './index.html',
