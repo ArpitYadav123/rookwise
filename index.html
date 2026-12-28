@@ -1365,6 +1365,356 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
   margin-top: 8px;
 }
 .setup-color-row .field { flex: 1; }
+
+/* ==================== V16: REVIEW PLAYER IDENTITY & PERSPECTIVE ==================== */
+.rev-identity-chooser {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--accent-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rev-identity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rev-identity-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+.rev-identity-match-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.rev-identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rev-identity-btn {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  font-size: var(--text-sm);
+}
+.rev-identity-btn:hover {
+  border-color: var(--accent-bright);
+}
+.rev-identity-btn .rev-id-side {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.rev-identity-btn .rev-id-name {
+  font-weight: 700;
+  color: var(--text);
+}
+.rev-identity-btn.is-preselected {
+  border-color: var(--accent-bright);
+  background: var(--ok-bg);
+  box-shadow: 0 0 0 1px var(--accent-bright);
+}
+.rev-identity-btn.is-confirmed {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+.rev-identity-confirm-btn {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.rev-identity-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rev-identity-actions .btn {
+  min-height: 44px;
+  flex: 1 1 130px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.25;
+}
+.rev-identity-chip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.rev-identity-chip {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--accent-bright);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.rev-identity-chip:hover {
+  background: var(--bg-elevated);
+}
+.rev-identity-chip.is-neutral {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+.rev-learn-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.rev-learn-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.rev-learn-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.rev-learn-btn {
+  min-height: 44px;
+  padding: 6px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+.rev-learn-btn.is-active {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: #fff;
+}
+.rev-learn-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.rev-km-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 8px 0;
+}
+.rev-km-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rev-km-chip.is-active {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: #fff;
+}
+.rev-km-chip.has-mates {
+  border-color: #f59e0b;
+}
+.rev-km-chip.has-mates.is-active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+.rev-mate-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  border: 1.5px solid #22c55e;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rev-mate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.rev-mate-status {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.rev-mate-status.is-ok {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.14);
+}
+.rev-mate-status.is-bad {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+}
+.rev-mate-note {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.rev-mate-san-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+}
+.rev-mate-san-pill {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+.rev-mate-san-pill.is-cur {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #052e16;
+}
+.rev-mate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rev-mate-actions .btn {
+  min-height: 44px;
+  flex: 1 1 auto;
+}
+.best-move-actions .btn {
+  min-height: 44px;
+}
+.rev-mate-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid #f59e0b;
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.best-move-card.is-opponent {
+  border-left-color: #64748b;
+  background: var(--bg-elevated);
+}
+.rev-opp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+  background: rgba(100, 116, 139, 0.22);
+  border: 1px solid #64748b;
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.feedback-line.is-opponent {
+  border-left: 3px solid #64748b;
+}
+.mistake-item.is-opponent {
+  border-left: 3px solid #64748b;
+  background: var(--bg-elevated);
+  opacity: 0.94;
+}
+.mistake-group-head {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 10px 0 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.move-cell.move-user {
+  font-weight: 700;
+  background: rgba(98, 153, 36, 0.08);
+}
+.move-cell.move-user-weak {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+}
+.move-cell.move-opp {
+  opacity: 0.72;
+}
+.move-cell.move-opp-weak {
+  opacity: 0.92;
+  border-style: dashed;
+  border-color: #64748b;
+}
   </style>
 </head>
 <body>
@@ -1594,13 +1944,27 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
               <span>Or Paste PGN</span>
               <textarea id="review-pgn-input" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 ..."></textarea>
             </label>
+            <div id="rev-pre-identity-chooser" class="rev-identity-chooser hidden" role="region" aria-label="Choose your side before analysis"></div>
             <div style="display:flex;gap:6px;margin-top:8px;">
-              <button id="btn-run-review" class="btn btn-primary" style="flex:1;">🔍 Analyze Full Game</button>
-              <button id="btn-cancel-review" class="btn btn-danger hidden">Stop</button>
+              <button id="btn-run-review" class="btn btn-primary" style="flex:1;min-height:44px;">🔍 Analyze Full Game</button>
+              <button id="btn-cancel-review" class="btn btn-danger hidden" style="min-height:44px;">Stop</button>
             </div>
             <div id="review-progress-area" class="hidden">
               <div class="progress-wrap"><div class="progress-fill" id="review-progress-fill"></div></div>
               <div class="muted" id="review-progress-text">Analyzing…</div>
+            </div>
+          </div>
+
+          <div id="rev-identity-chip-bar" class="rev-identity-chip-bar hidden">
+            <button id="btn-rev-identity-chip" class="rev-identity-chip" type="button" aria-expanded="false"></button>
+          </div>
+          <div id="rev-active-identity-chooser" class="rev-identity-chooser hidden" role="region" aria-label="Choose or change your side in this review"></div>
+          <div id="rev-learn-from-bar" class="rev-learn-bar hidden" role="group" aria-label="Learn from moves selector">
+            <span class="rev-learn-label">Learn from:</span>
+            <div class="rev-learn-seg">
+              <button type="button" class="rev-learn-btn is-active" data-learn-from="mine" aria-pressed="true">My moves</button>
+              <button type="button" class="rev-learn-btn" data-learn-from="opponent" aria-pressed="false">Opponent's moves</button>
+              <button type="button" class="rev-learn-btn" data-learn-from="both" aria-pressed="false">Both</button>
             </div>
           </div>
 
@@ -1623,25 +1987,43 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
           </div>
           <div class="rev-action-grid">
             <button id="btn-rev-why" class="btn" disabled aria-label="Explain this move">❓ Why this move?</button>
-            <button id="btn-rev-arrows" class="btn btn-toggle-on" aria-pressed="true" aria-label="Toggle best and played move arrows">↗ Arrows: ON</button>
+            <button id="btn-rev-arrows" class="btn btn-toggle-on" aria-pressed="true" aria-label="Toggle green best move arrow">↗ Arrows: ON</button>
             <button id="btn-rev-practice" class="btn btn-primary" disabled aria-label="Practice this position">🎯 Practice</button>
             <button id="btn-rev-flip" class="btn" aria-label="Flip board orientation">⇅ Flip Board</button>
           </div>
+          <div id="rev-mate-panel" class="rev-mate-panel hidden" role="region" aria-label="Mate practice and mating line viewer">
+            <div class="rev-mate-head">
+              <span id="rev-mate-title">Mate Practice</span>
+              <span class="status-pill" id="rev-mate-hints-pill">Hints used: 0</span>
+            </div>
+            <div id="rev-mate-status" class="rev-mate-status" aria-live="polite"></div>
+            <div id="rev-mate-note" class="rev-mate-note"></div>
+            <div id="rev-mate-san-list" class="rev-mate-san-list hidden"></div>
+            <div id="rev-mate-practice-actions" class="rev-mate-actions">
+              <button id="btn-mate-hint" class="btn btn-sm" type="button">💡 Hint</button>
+              <button id="btn-mate-show-answer" class="btn btn-sm" type="button">👁 Show answer</button>
+              <button id="btn-mate-back" class="btn btn-sm btn-primary" type="button">↩ Back to game</button>
+            </div>
+            <div id="rev-mate-viewer-actions" class="rev-mate-actions hidden">
+              <button id="btn-mate-prev" class="btn btn-sm" type="button">◀ Prev</button>
+              <button id="btn-mate-next" class="btn btn-sm" type="button">Next ▶</button>
+              <button id="btn-mate-viewer-back" class="btn btn-sm btn-primary" type="button">↩ Back to game</button>
+            </div>
+          </div>
           <div id="rev-best-card" class="best-move-card hidden" aria-live="polite">
             <div id="rev-best-head" class="best-move-head"></div>
-            <div id="rev-best-nudge" class="best-move-nudge hidden">Think first: what was better?</div>
             <div id="rev-best-reveal" class="best-move-reveal hidden"></div>
             <div id="rev-best-branch" class="best-move-branch hidden">
               <span id="rev-best-branch-text">Previewing best move</span>
               <button id="btn-rev-back-to-game" class="btn btn-sm btn-primary" type="button" aria-label="Return to actual game position">↩ Back to game</button>
             </div>
             <div id="rev-best-actions" class="best-move-actions">
-              <button id="btn-rev-show-best" class="btn btn-sm" type="button" aria-pressed="false">Show best move</button>
               <button id="btn-rev-play-best" class="btn btn-sm" type="button">Play best move</button>
               <button id="btn-rev-why-best" class="btn btn-sm" type="button">Why best?</button>
+              <button id="btn-rev-show-mate-line" class="btn btn-sm hidden" type="button">♟ Show mating line</button>
             </div>
             <div id="rev-best-missing" class="best-move-missing hidden">
-              <span>Best move not stored - Re-analyze</span>
+              <span id="rev-best-missing-text">Best move not stored - Re-analyze</span>
               <button id="btn-rev-reanalyze" class="btn btn-sm btn-primary" type="button">Re-analyze</button>
             </div>
           </div>
@@ -1688,7 +2070,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
                 <option value="both">Both sides</option>
               </select>
             </div>
-            <div id="rev-color-note" class="muted hidden" style="font-size:0.78rem;margin:-4px 0 8px;">Player color not detected — defaulting to White. Switch side above if needed.</div>
+            <div class="rev-km-chips" id="rev-km-chips">
+              <button type="button" id="btn-rev-km-all" class="rev-km-chip is-active" aria-pressed="true">Key moments</button>
+              <button type="button" id="btn-rev-missed-mates-chip" class="rev-km-chip" aria-pressed="false">Missed mates (0)</button>
+            </div>
+            <div id="rev-color-note" class="muted hidden" style="font-size:0.78rem;margin:-4px 0 8px;">Player color not detected — defaulting to Both sides.</div>
             <div id="rev-mistakes-list" class="muted">No game analyzed yet.</div>
           </div>
 
@@ -2169,13 +2555,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
                 <option value="normal">Normal (Deeper analysis)</option>
               </select>
             </label>
-            <label class="field">
-              <span>Best move (Review)</span>
-              <select id="setting-review-best-move" aria-label="Review best move visibility">
-                <option value="hidden">Hidden (tap to show)</option>
-                <option value="always">Always show</option>
-              </select>
-            </label>
+
           </div>
           <label class="toggle-row" style="margin-top:10px;">
             <input type="checkbox" id="setting-sound" checked />
@@ -2202,9 +2582,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
         <div class="card">
           <div class="card-title">
             <span>App Version &amp; Cache</span>
-            <span class="status-pill" id="app-version-badge">v15</span>
+            <span class="status-pill" id="app-version-badge">v17</span>
           </div>
-          <p class="muted" style="margin-top:0;">RookWise PWA v15 (cache <code>rookwise-v26</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <p class="muted" style="margin-top:0;">RookWise PWA v17 (cache <code>rookwise-v28</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
@@ -2323,7 +2703,9 @@ const DEFAULT_PREFS = {
   skipSelfTest: false,
   reviewArrows: true,
   reviewMode: 'single',
-  reviewBestMoveMode: 'hidden'
+  reviewUsername: '',
+  reviewShowOpponentMoves: false,
+  reviewLearnFrom: ''
 };
 
 function loadPrefs() {
@@ -3028,6 +3410,14 @@ function classifyMove({ fenBefore, fenAfter, playedUci, sanHistory, preLines, po
   else if (winBefore >= 65 && winAfter >= 45 && winLoss > 10.0) label = 'miss';
   else if (winLoss <= 20.0) label = 'mistake';
 
+  const mateInfo = detectMissedMate({
+    fenBefore, fenAfter, playedUci, preLines, postLine, isCheckmateAfter, maxMateIn: 8
+  });
+  const isPreMate = Boolean(bestLine && bestLine.scoreType === 'mate' && bestLine.scoreVal > 0 && bestLine.scoreVal <= 8);
+  const storedBestPv = bestLine
+    ? (isPreMate ? (mateInfo.mateLineUci.length ? mateInfo.mateLineUci.slice() : bestLine.pv.slice()) : bestLine.pv.slice(0, 6))
+    : [];
+
   return {
     label,
     winBefore: Number(winBefore.toFixed(1)),
@@ -3037,8 +3427,12 @@ function classifyMove({ fenBefore, fenAfter, playedUci, sanHistory, preLines, po
     evalBeforeText: bestLine ? formatScore(bestLine.scoreType, bestLine.scoreVal) : '0.0',
     evalAfterText: formatScore(postType, postVal),
     bestUci: bestLine ? bestLine.move : null,
-    bestPv: bestLine ? bestLine.pv.slice(0, 6) : [],
-    refutationPv: postLine ? postLine.pv.slice(0, 4) : []
+    bestPv: storedBestPv,
+    refutationPv: postLine ? postLine.pv.slice(0, 4) : [],
+    missedMate: mateInfo.missedMate,
+    mateIn: mateInfo.missedMate ? mateInfo.mateIn : null,
+    mateLineUci: mateInfo.missedMate ? mateInfo.mateLineUci : [],
+    mateLineSan: mateInfo.missedMate ? mateInfo.mateLineSan : []
   };
 }
 
@@ -3914,15 +4308,17 @@ function computeReviewStats(reviewData) {
 
 function buildGameStoryFacts(reviewData) {
   const stats = computeReviewStats(reviewData);
-  const keyPlies = [...(reviewData.plies || [])]
+  const uc = (reviewData.userColor === 'w' || reviewData.userColor === 'b') ? reviewData.userColor : null;
+  const allSwings = [...(reviewData.plies || [])]
     .filter((p) => (p.winLoss || 0) >= 5)
-    .sort((a, b) => b.winLoss - a.winLoss)
-    .slice(0, 5);
+    .sort((a, b) => b.winLoss - a.winLoss);
+  const keyPlies = (uc ? allSwings.filter((p) => p.color === uc) : allSwings).slice(0, 5);
   const keyMoments = keyPlies.map((p) => {
     const f = extractVerifiedFacts(p);
     return {
       moveNumber: `${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'}`,
       side: f?.side || (p.color === 'w' ? 'White' : 'Black'),
+      perspective: getMovePerspective(p.color, uc),
       phase: f?.phase || p.phase || 'middlegame',
       label: f?.label || p.label,
       playedSan: p.san,
@@ -3936,10 +4332,15 @@ function buildGameStoryFacts(reviewData) {
       refutationLineSan: f?.refutationLineSan || undefined
     };
   });
+  const whiteName = reviewData.headers?.White || 'White';
+  const blackName = reviewData.headers?.Black || 'Black';
   return {
-    white: reviewData.headers?.White || 'White',
-    black: reviewData.headers?.Black || 'Black',
-    userColor: reviewData.userColor || null,
+    white: whiteName,
+    black: blackName,
+    userColor: uc,
+    userSideName: uc === 'w' ? 'White' : (uc === 'b' ? 'Black' : null),
+    userName: uc === 'w' ? whiteName : (uc === 'b' ? blackName : null),
+    opponentName: uc === 'w' ? blackName : (uc === 'b' ? whiteName : null),
     result: reviewData.headers?.Result || '*',
     totalPlies: reviewData.plies.length,
     whiteAccuracy: reviewData.whiteAcc,
@@ -3951,12 +4352,50 @@ function buildGameStoryFacts(reviewData) {
 }
 
 function buildFallbackGameStory(storyFacts, lang) {
+  const uc = (storyFacts.userColor === 'w' || storyFacts.userColor === 'b') ? storyFacts.userColor : null;
+  const oc = uc === 'w' ? 'b' : (uc === 'b' ? 'w' : null);
   const wOp = storyFacts.phaseAccuracy.w.opening;
   const bOp = storyFacts.phaseAccuracy.b.opening;
   const top = storyFacts.keyMoments[0] || null;
   const wErr = (storyFacts.classificationCounts.w.blunder || 0) + (storyFacts.classificationCounts.w.mistake || 0) + (storyFacts.classificationCounts.w.miss || 0);
   const bErr = (storyFacts.classificationCounts.b.blunder || 0) + (storyFacts.classificationCounts.b.mistake || 0) + (storyFacts.classificationCounts.b.miss || 0);
   const hangCount = storyFacts.keyMoments.filter((k) => k.hangingFriendly?.length).length;
+
+  if (uc) {
+    const uOp = storyFacts.phaseAccuracy[uc]?.opening;
+    const oOp = storyFacts.phaseAccuracy[oc]?.opening;
+    const uAcc = uc === 'w' ? storyFacts.whiteAccuracy : storyFacts.blackAccuracy;
+    const oAcc = uc === 'w' ? storyFacts.blackAccuracy : storyFacts.whiteAccuracy;
+    const uErr = uc === 'w' ? wErr : bErr;
+    const uSide = uc === 'w' ? 'White' : 'Black';
+    const oppName = storyFacts.opponentName || (uc === 'w' ? 'Black' : 'White');
+    if (lang === 'hinglish') {
+      const p1 = `**Aapki Opening (${uSide}):** Aapne opening mein ${uOp !== null ? uOp + '%' : '--'} accuracy rakhi (opponent ${oppName}: ${oOp !== null ? oOp + '%' : '--'}), aur poori game mein aapki overall accuracy ${uAcc}% rahi (opponent: ${oAcc}%).`;
+      const p2 = top
+        ? `**Aapki sabse badi galti:** Aapka turning point **${top.moveNumber} ${top.playedSan}** (${top.label}, -${top.winLoss}% win chance) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}. Aapki kul major galtiyan (Mistake/Miss/Blunder): ${uErr}${hangCount ? `, jinmein ${hangCount} baar piece hanging chhuta` : ''}.`
+        : `**Aapki sabse badi galti:** Aapne ${uSide} se clean game khela aur koi bada tactical blunder nahi hua (aapki errors: ${uErr}).`;
+      const b1 = top && top.bestSan
+        ? `- Apne turning point **${top.moveNumber} ${top.playedSan}** ki jagah **${top.bestSan}** khelne ki practice karo.`
+        : `- Opening phase mein development aur king safety maintain rakho.`;
+      const b2 = hangCount > 0
+        ? `- Har move se pehle blunder-check karo taaki aapka koi piece undefended na chhute (${hangCount} key moments mein piece khatre mein aaya).`
+        : `- Critical middlegame positions mein opponent ke forcing replies aur checks pehle scan karo.`;
+      const b3 = `- "Learn from Your Mistakes" drill chala kar apni Mistake/Miss/Blunder positions ko repeat karo.`;
+      return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+    }
+    const p1 = `**Your opening (${uSide}):** You scored ${uOp !== null ? uOp + '%' : '--'} in the opening (vs ${oppName}'s ${oOp !== null ? oOp + '%' : '--'}), finishing at ${uAcc}% overall accuracy against ${oAcc}%.`;
+    const p2 = top
+      ? `**Your biggest mistake pattern:** Your decisive swing came when you played **${top.moveNumber} ${top.playedSan}** (${top.label}, -${top.winLoss}% win chance)${top.bestSan ? `, where **${top.bestSan}** kept your position on track` : ''}. You had ${uErr} Mistake/Miss/Blunder move${uErr === 1 ? '' : 's'}${hangCount ? `, with ${hangCount} key moment${hangCount === 1 ? '' : 's'} leaving a piece hanging` : ''}.`
+      : `**Your biggest mistake pattern:** You played cleanly as ${uSide} with no major win-chance collapse (${uErr} Mistake/Miss/Blunder move${uErr === 1 ? '' : 's'}).`;
+    const b1 = top && top.bestSan
+      ? `- Revisit **${top.moveNumber} ${top.playedSan}** and drill the stronger **${top.bestSan}** continuation.`
+      : `- Keep prioritizing quick minor-piece development and early king safety in the opening.`;
+    const b2 = hangCount > 0
+      ? `- Run a quick hanging-piece check before every move (${hangCount} of your key moments left a piece vulnerable).`
+      : `- Calculate your opponent's most forcing check or capture before committing in sharp phases.`;
+    const b3 = `- Use "Learn from Your Mistakes" below to drill your Mistake, Miss, and Blunder positions into Leitner SRS.`;
+    return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+  }
 
   if (lang === 'hinglish') {
     const p1 = `**Opening ka haal:** ${storyFacts.white} (${wOp !== null ? wOp + '%' : '--'}) aur ${storyFacts.black} (${bOp !== null ? bOp + '%' : '--'}) ki opening accuracy rahi; poori game mein White ${storyFacts.whiteAccuracy}% aur Black ${storyFacts.blackAccuracy}% accurate khele.`;
@@ -3982,16 +4421,15 @@ function buildFallbackGameStory(storyFacts, lang) {
     : `- Keep prioritizing quick minor-piece development and early king safety in the opening.`;
   const b2 = hangCount > 0
     ? `- Run a quick hanging-piece check before every move (${hangCount} key moments left a piece vulnerable).`
-    : (storyFacts.userColor
-        ? `- Calculate your opponent's most forcing check or capture before committing in sharp phases.`
-        : `- Calculate the opponent's most forcing check or capture before committing in sharp phases.`);
+    : `- Calculate the opponent's most forcing check or capture before committing in sharp phases.`;
   const b3 = `- Use "Learn from Your Mistakes" below to drill Mistake, Miss, and Blunder positions into Leitner SRS.`;
   return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
 }
 
 async function getGameStory(reviewData, prefs, forceRegen = false) {
   const lang = prefs.explainLang || 'english';
-  const cacheKey = `story:${reviewData.id}:${lang}`;
+  const sideKey = (reviewData.userColor === 'w' || reviewData.userColor === 'b') ? reviewData.userColor : 'n';
+  const cacheKey = `story:${reviewData.id}:${lang}:${sideKey}`;
   if (!forceRegen) {
     const cached = await dbGet('explanations', cacheKey);
     if (cached) return { text: cached.text, source: cached.source + ' (cached)', cached: true };
@@ -4006,8 +4444,12 @@ async function getGameStory(reviewData, prefs, forceRegen = false) {
   const langRule = lang === 'hinglish'
     ? 'Write in clear, natural Hinglish (Hindi in Latin script).'
     : 'Write in clear, concise English.';
+  const perspRule = storyFacts.userColor
+    ? `Write strictly from the user's perspective (${storyFacts.userSideName}, ${storyFacts.userName}). Address the user as "you" and focus on their mistakes.`
+    : 'Player identity is unknown; use neutral third-person wording (White and Black).';
 
   const prompt = `You are a chess coach writing a short post-game Game Story using ONLY the verified JSON facts below.
+PERSPECTIVE: ${perspRule}
 HARD RULES:
 1. Do NOT calculate chess or invent ANY move not present in the JSON below.
 2. Output exactly 3 parts:
@@ -5044,6 +5486,8 @@ class CoachController {
       startFen,
       isCustomPosition: Boolean(this.isCustomPosition || isCustomStartFen(startFen)),
       userColor: this.playerColor === 'white' ? 'w' : 'b',
+      userColorConfirmed: true,
+      coachPlayerColor: this.playerColor,
       plies,
       whiteAcc: avg(wAccs),
       blackAcc: avg(bAccs)
@@ -5132,10 +5576,12 @@ class CoachController {
 
 /* ==================== 2. GAME REVIEW CONTROLLER ==================== */
 async function saveMistakeToLeitnerSrs(plyRec) {
-  const bestSan = plyRec.bestUci ? (uciPvToSan(plyRec.fenBefore, [plyRec.bestUci])[0] || plyRec.bestUci) : '';
-  const puzzleId = `rev_${plyRec.ply}_${plyRec.uci}_${plyRec.bestUci || 'best'}`;
+  const isMate = isMissedMatePly(plyRec);
+  const firstMoveUci = (isMate && Array.isArray(plyRec.mateLineUci) && plyRec.mateLineUci[0]) ? plyRec.mateLineUci[0] : (plyRec.bestUci || '');
+  const bestSan = firstMoveUci ? (uciPvToSan(plyRec.fenBefore, [firstMoveUci])[0] || plyRec.bestSan || firstMoveUci) : '';
+  const puzzleId = `rev_${plyRec.ply}_${plyRec.uci}_${firstMoveUci || 'best'}`;
   const key = `review_mistakes:${puzzleId}`;
-  const hintSq = plyRec.bestUci ? plyRec.bestUci.slice(0, 2) : '';
+  const hintSq = firstMoveUci ? firstMoveUci.slice(0, 2) : '';
   const payload = {
     id: puzzleId,
     band: 'medium',
@@ -5143,10 +5589,14 @@ async function saveMistakeToLeitnerSrs(plyRec) {
     preFen: null,
     setupMove: null,
     fen: plyRec.fenBefore,
-    moves: plyRec.bestUci ? [plyRec.bestUci] : [],
+    moves: firstMoveUci ? [firstMoveUci] : [],
     san: bestSan ? [bestSan] : [],
-    hint: hintSq ? `Look at the piece on ${hintSq}.` : 'Find the strongest engine move.',
-    explain: `Instead of ${plyRec.san} (${LABELS[plyRec.label]?.name || plyRec.label}, -${plyRec.winLoss}% win chance), ${bestSan} keeps the strongest position.`,
+    hint: isMate
+      ? (hintSq ? `Missed mate in ${plyRec.mateIn || '?'} — look at the piece on ${hintSq}.` : `Find the forced mate in ${plyRec.mateIn || '?'}.`)
+      : (hintSq ? `Look at the piece on ${hintSq}.` : 'Find the strongest engine move.'),
+    explain: isMate
+      ? `Instead of ${plyRec.san}, ${bestSan} starts a forced mate in ${plyRec.mateIn || '?'}.`
+      : `Instead of ${plyRec.san} (${LABELS[plyRec.label]?.name || plyRec.label}, -${plyRec.winLoss}% win chance), ${bestSan} keeps the strongest position.`,
     source: 'game-review-mistake'
   };
 
@@ -5221,11 +5671,15 @@ class ReviewController {
     this.drillCg = null;
     this.orientation = 'white';
     this.showArrows = this.getPrefs().reviewArrows !== false;
-    this.bestMoveRevealed = false;
+    this.learnFrom = resolveLearnFromPref(this.getPrefs());
+    this.kmFilterMode = 'all'; // 'all' | 'missed_mates'
     this.branchActive = false;
-    this.reviewData = null; // { id, headers, startFen, plies, whiteAcc, blackAcc, userColor }
+    this.matePractice = null; // { mode: 'practice'|'viewer', plyRec, chess, lineUci, lineSan, stepIdx, hintsUsed, solved, srsSaved, showArrowForStep, statusText, statusTone, noteText }
+    this.reviewData = null; // { id, headers, startFen, plies, whiteAcc, blackAcc, userColor, userColorConfirmed }
     this.activeUserColor = null;
     this._lastFetchedUser = '';
+    this.pendingIdentity = { pgnSig: '', color: null, preselectedColor: null, matchedUsername: '', confirmed: false, skipped: false, headers: {} };
+    this.pendingAnalyzeOnConfirm = false;
     this.curPly = -1;
     this.analyzing = false;
     this.cancelFlag = false;
@@ -5251,6 +5705,11 @@ class ReviewController {
       progText: document.getElementById('review-progress-text'),
       btnRun: document.getElementById('btn-run-review'),
       btnCancel: document.getElementById('btn-cancel-review'),
+      preChooser: document.getElementById('rev-pre-identity-chooser'),
+      chipBar: document.getElementById('rev-identity-chip-bar'),
+      btnIdentityChip: document.getElementById('btn-rev-identity-chip'),
+      activeChooser: document.getElementById('rev-active-identity-chooser'),
+      learnFromBar: document.getElementById('rev-learn-from-bar'),
       btnWhy: document.getElementById('btn-rev-why'),
       btnArrows: document.getElementById('btn-rev-arrows'),
       btnPractice: document.getElementById('btn-rev-practice'),
@@ -5266,17 +5725,33 @@ class ReviewController {
       explainBox: document.getElementById('rev-explain-box'),
       bestCard: document.getElementById('rev-best-card'),
       bestHead: document.getElementById('rev-best-head'),
-      bestNudge: document.getElementById('rev-best-nudge'),
       bestReveal: document.getElementById('rev-best-reveal'),
       bestBranch: document.getElementById('rev-best-branch'),
       bestBranchText: document.getElementById('rev-best-branch-text'),
       btnBackToGame: document.getElementById('btn-rev-back-to-game'),
       bestActions: document.getElementById('rev-best-actions'),
-      btnShowBest: document.getElementById('btn-rev-show-best'),
       btnPlayBest: document.getElementById('btn-rev-play-best'),
       btnWhyBest: document.getElementById('btn-rev-why-best'),
+      btnShowMateLine: document.getElementById('btn-rev-show-mate-line'),
       bestMissing: document.getElementById('rev-best-missing'),
+      bestMissingText: document.getElementById('rev-best-missing-text'),
       btnReanalyze: document.getElementById('btn-rev-reanalyze'),
+      btnKmAll: document.getElementById('btn-rev-km-all'),
+      btnMissedMatesChip: document.getElementById('btn-rev-missed-mates-chip'),
+      matePanel: document.getElementById('rev-mate-panel'),
+      mateTitle: document.getElementById('rev-mate-title'),
+      mateHintsPill: document.getElementById('rev-mate-hints-pill'),
+      mateStatus: document.getElementById('rev-mate-status'),
+      mateNote: document.getElementById('rev-mate-note'),
+      mateSanList: document.getElementById('rev-mate-san-list'),
+      matePracticeActions: document.getElementById('rev-mate-practice-actions'),
+      mateViewerActions: document.getElementById('rev-mate-viewer-actions'),
+      btnMateHint: document.getElementById('btn-mate-hint'),
+      btnMateShowAnswer: document.getElementById('btn-mate-show-answer'),
+      btnMateBack: document.getElementById('btn-mate-back'),
+      btnMatePrev: document.getElementById('btn-mate-prev'),
+      btnMateNext: document.getElementById('btn-mate-next'),
+      btnMateViewerBack: document.getElementById('btn-mate-viewer-back'),
       customBadge: document.getElementById('rev-custom-badge'),
       storyBody: document.getElementById('rev-story-body'),
       mistakesList: document.getElementById('rev-mistakes-list'),
@@ -5310,8 +5785,38 @@ class ReviewController {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { this.el.pgnInput.value = String(reader.result || ''); showToast(`Loaded ${file.name}`); };
+      reader.onload = () => {
+        this.el.pgnInput.value = String(reader.result || '');
+        this._onPgnInputChanged();
+        showToast(`Loaded ${file.name}`);
+      };
       reader.readAsText(file);
+    });
+    this.el.pgnInput?.addEventListener('input', () => this._onPgnInputChanged());
+    this.el.pgnInput?.addEventListener('paste', () => setTimeout(() => this._onPgnInputChanged(), 0));
+    this.el.preChooser?.addEventListener('click', (e) => this._onChooserClick(e, 'pre'));
+    this.el.activeChooser?.addEventListener('click', (e) => this._onChooserClick(e, 'active'));
+    this.el.btnIdentityChip?.addEventListener('click', () => this.toggleActiveIdentityChooser());
+    this.el.learnFromBar?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-learn-from]');
+      if (!btn || btn.disabled) return;
+      this.setLearnFrom(btn.dataset.learnFrom);
+    });
+    this.el.btnKmAll?.addEventListener('click', () => {
+      this.kmFilterMode = 'all';
+      this._renderMistakes();
+    });
+    this.el.btnMissedMatesChip?.addEventListener('click', () => {
+      this.kmFilterMode = this.kmFilterMode === 'missed_mates' ? 'all' : 'missed_mates';
+      this._renderMistakes();
+      if (this.kmFilterMode === 'missed_mates' && this.reviewData) {
+        const side = getLearnFromSideFilter(this.learnFrom, this.activeUserColor);
+        const mates = filterMissedMates(this.reviewData.plies, side);
+        if (mates.length) {
+          const next = mates.find((m) => m.ply > this.curPly) || mates[0];
+          this.jumpTo(next.ply);
+        }
+      }
     });
     this.el.btnRun.addEventListener('click', () => this.runAnalysis());
     this.el.btnCancel.addEventListener('click', () => { this.cancelFlag = true; this.engine.cancelOwner('review'); });
@@ -5322,24 +5827,32 @@ class ReviewController {
     document.getElementById('btn-rev-flip').addEventListener('click', () => {
       this.orientation = this.orientation === 'white' ? 'black' : 'white';
       this.cg.set({ orientation: this.orientation });
-      this._renderCurrentPlyState();
+      if (this.matePractice) this._renderMatePracticeState();
+      else this._renderCurrentPlyState();
     });
     this.el.btnArrows.setAttribute('aria-pressed', String(this.showArrows));
     this.el.btnArrows.classList.toggle('btn-toggle-on', this.showArrows);
     this.el.btnArrows.textContent = this.showArrows ? '↗ Arrows: ON' : '↗ Arrows: OFF';
     this.el.btnArrows.addEventListener('click', () => {
       this.showArrows = !this.showArrows;
-      savePrefs({ reviewArrows: this.showArrows });
+      prefs = savePrefs({ reviewArrows: this.showArrows });
       this.el.btnArrows.setAttribute('aria-pressed', String(this.showArrows));
       this.el.btnArrows.classList.toggle('btn-toggle-on', this.showArrows);
       this.el.btnArrows.textContent = this.showArrows ? '↗ Arrows: ON' : '↗ Arrows: OFF';
-      this._renderCurrentPlyState();
+      if (this.matePractice) this._renderMatePracticeState();
+      else this._renderCurrentPlyState();
     });
-    this.el.btnShowBest?.addEventListener('click', () => this.toggleBestMoveReveal());
     this.el.btnPlayBest?.addEventListener('click', () => this.playBestMoveBranch());
     this.el.btnBackToGame?.addEventListener('click', () => this.backToGameFromBranch());
     this.el.btnWhyBest?.addEventListener('click', () => this.explainBestMove());
+    this.el.btnShowMateLine?.addEventListener('click', () => this.openMateLineViewer());
     this.el.btnReanalyze?.addEventListener('click', () => this.reanalyzeCurrentReview());
+    this.el.btnMateHint?.addEventListener('click', () => this.showMatePracticeHint());
+    this.el.btnMateShowAnswer?.addEventListener('click', () => this.showMatePracticeAnswer());
+    this.el.btnMateBack?.addEventListener('click', () => this.exitMatePractice());
+    this.el.btnMateViewerBack?.addEventListener('click', () => this.exitMatePractice());
+    this.el.btnMatePrev?.addEventListener('click', () => this.stepMateViewer(-1));
+    this.el.btnMateNext?.addEventListener('click', () => this.stepMateViewer(1));
     this.el.mistakeSide.addEventListener('change', () => this._renderMistakes());
     this.el.drillSide.addEventListener('change', () => {
       const drillIsActive = this.el.drillActive && !this.el.drillActive.classList.contains('hidden');
@@ -5359,6 +5872,15 @@ class ReviewController {
     this.el.btnStory.addEventListener('click', () => this.generateGameStory(true));
     this.el.btnPractice.addEventListener('click', () => {
       if (!this.reviewData) return;
+      const cur = this.curPly >= 0 ? this.reviewData.plies[this.curPly] : null;
+      if (cur && isMissedMatePly(cur)) {
+        if (hasStoredMateLine(cur)) {
+          this.startMatePractice(cur);
+        } else {
+          showToast('Mate line not stored — tap Re-analyze to train this missed mate.');
+        }
+        return;
+      }
       const fen = this.curPly < 0 ? this.reviewData.startFen : this.reviewData.plies[this.curPly].fenBefore;
       this.onPracticeFen(fen);
     });
@@ -5384,13 +5906,11 @@ class ReviewController {
       coordinates: true, viewOnly: true,
       animation: { enabled: true, duration: 180 },
       highlight: { lastMove: true, check: true },
+      movable: { free: false, showDests: true, events: { after: (o, d) => this._onMatePracticeMove(o, d) } },
       drawable: {
         brushes: {
-          green: { key: 'g', color: '#15781B', opacity: 1, lineWidth: 10 },
-          red: { key: 'r', color: '#882020', opacity: 1, lineWidth: 10 },
-          blue: { key: 'b', color: '#003088', opacity: 1, lineWidth: 10 },
-          yellow: { key: 'y', color: '#e68f00', opacity: 1, lineWidth: 10 },
-          bestSoft: { key: 'bestSoft', color: '#4ade80', opacity: 0.55, lineWidth: 9 }
+          green: { key: 'g', color: '#15781B', opacity: 0.92, lineWidth: 10 },
+          bestSoft: { key: 'bestSoft', color: '#22c55e', opacity: 0.85, lineWidth: 10 }
         }
       }
     });
@@ -5449,11 +5969,344 @@ class ReviewController {
         if (this.analyzing) { showToast('Stop current analysis before loading another game.'); return; }
         this._lastFetchedUser = user;
         this.el.pgnInput.value = games[Number(row.dataset.gidx)].pgn;
-        showToast('PGN loaded! Tap "Analyze Full Game".');
+        this._onPgnInputChanged({ fetchedUser: user });
+        showToast('PGN loaded! Confirm who you are to analyze.');
       };
     } catch (err) {
       this.el.fetchedList.innerHTML = `<div class="st-err">Fetch failed: ${escapeHtml(err.message)}</div>`;
     }
+  }
+
+  _getSavedUsername() {
+    return getSavedReviewUsername(this.getPrefs(), typeof myGames !== 'undefined' ? myGames?.meta : null);
+  }
+
+  _rememberChosenUsername(color, headers) {
+    if (color !== 'w' && color !== 'b') return;
+    const rawName = String(color === 'w' ? (headers?.White || '') : (headers?.Black || '')).trim();
+    if (!isGenericPlayerName(rawName)) {
+      prefs = savePrefs({ reviewUsername: rawName });
+    }
+  }
+
+  _buildChooserHtml(headers, { mode = 'pre', preselectedColor = null, confirmedColor = null, skipped = false, matchedUsername = '' } = {}) {
+    const wName = String(headers?.White || '').trim() || 'White';
+    const bName = String(headers?.Black || '').trim() || 'Black';
+    const savedUser = this._getSavedUsername();
+    const wPre = !confirmedColor && preselectedColor === 'w';
+    const bPre = !confirmedColor && preselectedColor === 'b';
+    const wConf = confirmedColor === 'w';
+    const bConf = confirmedColor === 'b';
+    const matchBadge = (preselectedColor && matchedUsername && !confirmedColor)
+      ? `<span class="rev-identity-match-pill">Matched: ${escapeHtml(matchedUsername)}</span>`
+      : (confirmedColor ? `<span class="rev-identity-match-pill">Selected: ${confirmedColor === 'w' ? 'White' : 'Black'}</span>`
+        : (skipped ? `<span class="rev-identity-match-pill">Neutral view</span>` : ''));
+    const confirmOneTap = (preselectedColor && !confirmedColor)
+      ? `<button type="button" class="btn btn-primary rev-identity-confirm-btn" data-confirm-preselect="${preselectedColor}">✓ Confirm: ${preselectedColor === 'w' ? 'White' : 'Black'} (${escapeHtml(preselectedColor === 'w' ? wName : bName)})${mode === 'pre' ? ' & Analyze' : ''}</button>`
+      : '';
+    const savedBtnLabel = savedUser
+      ? `Use my saved username (${escapeHtml(savedUser)})`
+      : 'Use my saved username';
+    return `
+      <div class="rev-identity-head">
+        <span class="rev-identity-title">Who are you in this game?</span>
+        ${matchBadge}
+      </div>
+      <div class="rev-identity-grid">
+        <button type="button" class="rev-identity-btn ${wPre ? 'is-preselected' : ''} ${wConf ? 'is-confirmed' : ''}" data-choose-color="w" data-preselected="${wPre ? 'true' : 'false'}" aria-pressed="${wConf ? 'true' : 'false'}">
+          <span class="rev-id-side">⬜ White</span>
+          <span class="rev-id-name">${escapeHtml(wName)}</span>
+        </button>
+        <button type="button" class="rev-identity-btn ${bPre ? 'is-preselected' : ''} ${bConf ? 'is-confirmed' : ''}" data-choose-color="b" data-preselected="${bPre ? 'true' : 'false'}" aria-pressed="${bConf ? 'true' : 'false'}">
+          <span class="rev-id-side">⬛ Black</span>
+          <span class="rev-id-name">${escapeHtml(bName)}</span>
+        </button>
+      </div>
+      ${confirmOneTap}
+      <div class="rev-identity-actions">
+        <button type="button" class="btn btn-sm" data-use-saved="1">${savedBtnLabel}</button>
+        <button type="button" class="btn btn-sm" data-skip-identity="1">Skip (neutral view)</button>
+      </div>`;
+  }
+
+  _onPgnInputChanged({ fetchedUser = '' } = {}) {
+    if (!this.el.preChooser) return;
+    const raw = String(this.el.pgnInput?.value || '').trim();
+    if (!raw) {
+      this.pendingIdentity = { pgnSig: '', color: null, preselectedColor: null, matchedUsername: '', confirmed: false, skipped: false, headers: {} };
+      this.pendingAnalyzeOnConfirm = false;
+      this.el.preChooser.classList.add('hidden');
+      this.el.preChooser.innerHTML = '';
+      return;
+    }
+    const headers = parsePgnHeaders(raw);
+    const hasHeadersOrMoves = Object.keys(headers).length > 0 || /\d+\.\s*[a-zA-Z]/.test(raw);
+    if (!hasHeadersOrMoves) {
+      this.el.preChooser.classList.add('hidden');
+      return;
+    }
+    const pgnSig = `${headers.White || ''}|${headers.Black || ''}|${headers.Date || headers.UTCDate || ''}|${raw.length}`;
+    if (this.pendingIdentity.pgnSig === pgnSig && (this.pendingIdentity.confirmed || this.pendingIdentity.skipped)) {
+      this._renderPreIdentityChooser();
+      return;
+    }
+    const savedU = this._getSavedUsername();
+    const match = matchSavedUsernameToPgn(headers, savedU, fetchedUser || this._lastFetchedUser || '');
+    this.pendingIdentity = {
+      pgnSig,
+      color: null,
+      preselectedColor: match.color,
+      matchedUsername: match.matchedUsername,
+      confirmed: false,
+      skipped: false,
+      headers
+    };
+    this.pendingAnalyzeOnConfirm = false;
+    this._renderPreIdentityChooser();
+  }
+
+  _renderPreIdentityChooser() {
+    if (!this.el.preChooser) return;
+    this.el.preChooser.innerHTML = this._buildChooserHtml(this.pendingIdentity.headers, {
+      mode: 'pre',
+      preselectedColor: this.pendingIdentity.preselectedColor,
+      confirmedColor: this.pendingIdentity.confirmed ? this.pendingIdentity.color : null,
+      skipped: this.pendingIdentity.skipped,
+      matchedUsername: this.pendingIdentity.matchedUsername
+    });
+    this.el.preChooser.classList.remove('hidden');
+  }
+
+  _showActiveIdentityChooser(headers) {
+    if (!this.el.activeChooser) return;
+    const savedU = this._getSavedUsername();
+    const match = matchSavedUsernameToPgn(headers || {}, savedU, this._lastFetchedUser || '');
+    this.el.activeChooser.innerHTML = this._buildChooserHtml(headers || {}, {
+      mode: 'active',
+      preselectedColor: this.activeUserColor ? null : match.color,
+      confirmedColor: this.activeUserColor,
+      skipped: Boolean(this.reviewData?.identitySkipped && !this.activeUserColor),
+      matchedUsername: match.matchedUsername
+    });
+    this.el.activeChooser.classList.remove('hidden');
+    this.el.btnIdentityChip?.setAttribute('aria-expanded', 'true');
+  }
+
+  _hideActiveIdentityChooser() {
+    this.el.activeChooser?.classList.add('hidden');
+    this.el.btnIdentityChip?.setAttribute('aria-expanded', 'false');
+  }
+
+  toggleActiveIdentityChooser() {
+    if (!this.reviewData || !this.el.activeChooser) return;
+    if (this.el.activeChooser.classList.contains('hidden')) {
+      this._showActiveIdentityChooser(this.reviewData.headers || {});
+    } else {
+      this._hideActiveIdentityChooser();
+    }
+  }
+
+  _updateIdentityChip() {
+    if (!this.el.chipBar || !this.el.btnIdentityChip) return;
+    if (!this.reviewData) {
+      this.el.chipBar.classList.add('hidden');
+      return;
+    }
+    this.el.chipBar.classList.remove('hidden');
+    const txt = formatIdentityChipText(this.activeUserColor, this.reviewData.headers || {});
+    this.el.btnIdentityChip.textContent = txt;
+    this.el.btnIdentityChip.classList.toggle('is-neutral', !this.activeUserColor);
+  }
+
+  async _onChooserClick(e, mode) {
+    const chooseBtn = e.target.closest('[data-choose-color]');
+    const confirmBtn = e.target.closest('[data-confirm-preselect]');
+    const savedBtn = e.target.closest('[data-use-saved]');
+    const skipBtn = e.target.closest('[data-skip-identity]');
+    if (!chooseBtn && !confirmBtn && !savedBtn && !skipBtn) return;
+
+    if (mode === 'pre') {
+      const h = this.pendingIdentity.headers || parsePgnHeaders(this.el.pgnInput?.value || '');
+      if (confirmBtn) {
+        const c = confirmBtn.dataset.confirmPreselect;
+        if (c === 'w' || c === 'b') {
+          this.pendingIdentity.color = c;
+          this.pendingIdentity.confirmed = true;
+          this.pendingIdentity.skipped = false;
+          this._rememberChosenUsername(c, h);
+          this._renderPreIdentityChooser();
+          this.pendingAnalyzeOnConfirm = false;
+          await this.runAnalysis();
+        }
+        return;
+      }
+      if (chooseBtn) {
+        const c = chooseBtn.dataset.chooseColor;
+        if (c === 'w' || c === 'b') {
+          this.pendingIdentity.color = c;
+          this.pendingIdentity.confirmed = true;
+          this.pendingIdentity.skipped = false;
+          this._rememberChosenUsername(c, h);
+          this._renderPreIdentityChooser();
+          if (this.pendingAnalyzeOnConfirm) {
+            this.pendingAnalyzeOnConfirm = false;
+            await this.runAnalysis();
+          } else {
+            showToast(`Confirmed: ${c === 'w' ? 'White' : 'Black'}. Tap "Analyze Full Game".`);
+          }
+        }
+        return;
+      }
+      if (savedBtn) {
+        const savedU = this._getSavedUsername();
+        if (!savedU) {
+          showToast('No saved username yet. Pick White or Black to save yours.');
+          return;
+        }
+        const match = matchSavedUsernameToPgn(h, savedU);
+        if (!match.color) {
+          showToast(`Saved username "${savedU}" does not match White or Black in this PGN.`);
+          return;
+        }
+        this.pendingIdentity.color = match.color;
+        this.pendingIdentity.confirmed = true;
+        this.pendingIdentity.skipped = false;
+        this._renderPreIdentityChooser();
+        if (this.pendingAnalyzeOnConfirm) {
+          this.pendingAnalyzeOnConfirm = false;
+          await this.runAnalysis();
+        } else {
+          showToast(`Matched ${savedU} as ${match.color === 'w' ? 'White' : 'Black'}!`);
+        }
+        return;
+      }
+      if (skipBtn) {
+        this.pendingIdentity.color = null;
+        this.pendingIdentity.confirmed = false;
+        this.pendingIdentity.skipped = true;
+        this._renderPreIdentityChooser();
+        if (this.pendingAnalyzeOnConfirm) {
+          this.pendingAnalyzeOnConfirm = false;
+          await this.runAnalysis();
+        } else {
+          showToast('Neutral view selected. Tap "Analyze Full Game".');
+        }
+        return;
+      }
+      return;
+    }
+
+    // Active review chooser (already analyzed/saved review or header chip change — NEVER calls engine)
+    if (!this.reviewData) return;
+    const h = this.reviewData.headers || {};
+    if (confirmBtn) {
+      const c = confirmBtn.dataset.confirmPreselect;
+      if (c === 'w' || c === 'b') await this.applyReviewIdentity(c, { persist: true, rememberUsername: true });
+      return;
+    }
+    if (chooseBtn) {
+      const c = chooseBtn.dataset.chooseColor;
+      if (c === 'w' || c === 'b') await this.applyReviewIdentity(c, { persist: true, rememberUsername: true });
+      return;
+    }
+    if (savedBtn) {
+      const savedU = this._getSavedUsername();
+      if (!savedU) {
+        showToast('No saved username yet. Pick White or Black to save yours.');
+        return;
+      }
+      const match = matchSavedUsernameToPgn(h, savedU);
+      if (!match.color) {
+        showToast(`Saved username "${savedU}" does not match White or Black in this game.`);
+        return;
+      }
+      await this.applyReviewIdentity(match.color, { persist: true, rememberUsername: false });
+      return;
+    }
+    if (skipBtn) {
+      await this.applyReviewIdentity(null, { persist: true, rememberUsername: false, skipped: true });
+    }
+  }
+
+  async applyReviewIdentity(color, { persist = true, rememberUsername = true, skipped = false } = {}) {
+    if (!this.reviewData) return;
+    const nextColor = (color === 'w' || color === 'b') ? color : null;
+    this.activeUserColor = nextColor;
+    this.reviewData.userColor = nextColor;
+    this.reviewData.userColorConfirmed = Boolean(nextColor);
+    this.reviewData.identitySkipped = Boolean(skipped && !nextColor);
+
+    if (nextColor && rememberUsername) {
+      this._rememberChosenUsername(nextColor, this.reviewData.headers || {});
+    }
+    if (persist && this.reviewData.id) {
+      await dbPut('reviews', this.reviewData);
+      this.renderSavedList();
+    }
+    if (nextColor) {
+      this.orientation = nextColor === 'b' ? 'black' : 'white';
+      this.cg?.set({ orientation: this.orientation });
+    }
+
+    if (!nextColor) {
+      this.learnFrom = 'both';
+    } else if (!this.getPrefs().reviewLearnFrom) {
+      this.learnFrom = resolveLearnFromPref(this.getPrefs());
+    }
+    this._syncLearnFromUi();
+    if (this.el.colorNote) this.el.colorNote.classList.toggle('hidden', Boolean(nextColor));
+    if (this.el.drillColorNote) this.el.drillColorNote.classList.toggle('hidden', Boolean(nextColor));
+    if (this.el.moveListTitle) {
+      this.el.moveListTitle.textContent = nextColor ? 'Moves (tap your move to inspect)' : 'Moves (tap a move to inspect)';
+    }
+
+    this._hideActiveIdentityChooser();
+    this._updateIdentityChip();
+    this.exitMatePractice({ skipRender: true });
+    this.exitMistakeDrill();
+    this._renderMoveList();
+    this._renderMistakes();
+    this._updateDrillSummary();
+    this._renderCurrentPlyState();
+    this._loadCachedOrPromptStory();
+  }
+
+  _syncLearnFromUi() {
+    const eff = getEffectiveLearnFrom(this.learnFrom, this.activeUserColor);
+    const hasId = this.activeUserColor === 'w' || this.activeUserColor === 'b';
+    if (this.el.learnFromBar) {
+      this.el.learnFromBar.classList.toggle('hidden', !this.reviewData);
+      this.el.learnFromBar.querySelectorAll('[data-learn-from]').forEach((btn) => {
+        const mode = btn.dataset.learnFrom;
+        const active = mode === eff;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+        btn.disabled = !hasId && mode !== 'both';
+      });
+    }
+    const sideFilter = getLearnFromSideFilter(eff, this.activeUserColor);
+    if (this.el.mistakeSide) this.el.mistakeSide.value = sideFilter;
+    if (this.el.drillSide) this.el.drillSide.value = sideFilter;
+  }
+
+  setLearnFrom(mode) {
+    if (!['mine', 'opponent', 'both'].includes(mode)) return;
+    if (!this.activeUserColor && mode !== 'both') {
+      showToast("Choose your side first to filter by My moves or Opponent's moves.");
+      return;
+    }
+    this.learnFrom = mode;
+    prefs = savePrefs({
+      reviewLearnFrom: mode,
+      reviewShowOpponentMoves: mode === 'both' || mode === 'opponent'
+    });
+    this._syncLearnFromUi();
+    this.exitMistakeDrill();
+    if (this.matePractice) this.exitMatePractice({ skipRender: true });
+    this._renderMoveList();
+    this._renderMistakes();
+    this._updateDrillSummary();
+    this._renderCurrentPlyState();
   }
 
   async runAnalysis() {
@@ -5463,6 +6316,16 @@ class ReviewController {
     let parsed;
     try { parsed = parseRobustPgn(this.el.pgnInput.value); }
     catch (err) { showToast(err.message, 4000); return; }
+
+    // Gate analysis on explicit user confirmation (or explicit Skip)
+    this._onPgnInputChanged();
+    if (!this.pendingIdentity.confirmed && !this.pendingIdentity.skipped) {
+      this.pendingAnalyzeOnConfirm = true;
+      this._renderPreIdentityChooser();
+      this.el.preChooser?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+      showToast('Choose who you are (or Skip) before analysis starts.');
+      return;
+    }
 
     this.analyzing = true;
     this.cancelFlag = false;
@@ -5495,6 +6358,17 @@ class ReviewController {
         } else {
           const res = await this.engine.analyze(fenList[i], { depth, multiPV: 2, owner: 'review' });
           if (res.cancelled) break;
+          const topLine = res.lines[0];
+          if (topLine && topLine.scoreType === 'mate' && topLine.scoreVal > 0 && topLine.scoreVal <= 8) {
+            const checked = buildValidatedMateLine(fenList[i], topLine.pv || []);
+            if (!checked.reachesMate) {
+              const mateDepth = Math.min(18, Math.max(depth + 2, topLine.scoreVal * 2 + 1));
+              const deepRes = await this.engine.analyze(fenList[i], { depth: mateDepth, multiPV: 1, owner: 'review' });
+              if (!deepRes.cancelled && deepRes.lines[0]?.pv?.length) {
+                res.lines[0] = { ...topLine, pv: deepRes.lines[0].pv };
+              }
+            }
+          }
           posEvals.push({ lines: res.lines, isMate: false, isDraw: false });
         }
       }
@@ -5559,9 +6433,8 @@ class ReviewController {
     }
 
     const avg = (arr) => arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1)) : 0;
-    const fetchedU = this._lastFetchedUser || document.getElementById('review-username')?.value?.trim() || '';
-    const mgU = (typeof myGames !== 'undefined' && myGames?.meta?.username) ? myGames.meta.username : '';
-    const detectedUserColor = detectReviewUserColor(parsed.headers, { fetchedUsername: fetchedU, myGamesUsername: mgU });
+    const confirmedColor = this.pendingIdentity.confirmed ? this.pendingIdentity.color : null;
+    const skippedIdentity = Boolean(this.pendingIdentity.skipped && !confirmedColor);
     const stableId = computeReviewGameId(parsed.headers, parsed.moves, parsed.startFen);
     const reviewRecord = {
       id: stableId,
@@ -5569,12 +6442,18 @@ class ReviewController {
       headers: parsed.headers,
       startFen: parsed.startFen,
       isCustomPosition: isCustomStartFen(parsed.startFen),
-      userColor: detectedUserColor,
+      userColor: confirmedColor,
+      userColorConfirmed: Boolean(confirmedColor),
+      identitySkipped: skippedIdentity,
       plies,
       whiteAcc: avg(wAccs),
       blackAcc: avg(bAccs)
     };
+    if (confirmedColor) {
+      this._rememberChosenUsername(confirmedColor, parsed.headers);
+    }
     await dbPut('reviews', reviewRecord);
+    this.el.preChooser?.classList.add('hidden');
     this.loadReview(reviewRecord);
     this.renderSavedList();
     showToast('Game review complete!');
@@ -5582,20 +6461,40 @@ class ReviewController {
 
   loadReview(data) {
     this.reviewData = data;
-    const fetchedU = this._lastFetchedUser || document.getElementById('review-username')?.value?.trim() || '';
-    const mgU = (typeof myGames !== 'undefined' && myGames?.meta?.username) ? myGames.meta.username : '';
-    const resolvedColor = (data.userColor === 'w' || data.userColor === 'b')
-      ? data.userColor
-      : detectReviewUserColor(data.headers || {}, { fetchedUsername: fetchedU, myGamesUsername: mgU });
+    let resolvedColor = null;
+    if (data.coachPlayerColor === 'w' || data.coachPlayerColor === 'white') {
+      resolvedColor = 'w';
+    } else if (data.coachPlayerColor === 'b' || data.coachPlayerColor === 'black') {
+      resolvedColor = 'b';
+    } else if (data.userColor === 'w' || data.userColor === 'b') {
+      resolvedColor = data.userColor;
+    } else {
+      // Check Coach-style "You" header only if no userColor set; otherwise keep null so chooser appears
+      const wH = String(data.headers?.White || '').trim().toLowerCase();
+      const bH = String(data.headers?.Black || '').trim().toLowerCase();
+      if (wH === 'you' && bH !== 'you') resolvedColor = 'w';
+      else if (bH === 'you' && wH !== 'you') resolvedColor = 'b';
+    }
     this.activeUserColor = resolvedColor;
-    const defaultSide = resolvedColor || 'w';
-    if (this.el.mistakeSide) this.el.mistakeSide.value = defaultSide;
-    if (this.el.drillSide) this.el.drillSide.value = defaultSide;
+    if (resolvedColor) {
+      this.orientation = resolvedColor === 'b' ? 'black' : 'white';
+      this.cg?.set({ orientation: this.orientation });
+    }
+    this.kmFilterMode = 'all';
+    this.learnFrom = resolvedColor ? resolveLearnFromPref(this.getPrefs()) : 'both';
+    this._syncLearnFromUi();
     if (this.el.colorNote) this.el.colorNote.classList.toggle('hidden', Boolean(resolvedColor));
     if (this.el.drillColorNote) this.el.drillColorNote.classList.toggle('hidden', Boolean(resolvedColor));
     if (this.el.moveListTitle) {
       this.el.moveListTitle.textContent = resolvedColor ? 'Moves (tap your move to inspect)' : 'Moves (tap a move to inspect)';
     }
+    this._updateIdentityChip();
+    if (!resolvedColor && needsReviewIdentityChoice(data)) {
+      this._showActiveIdentityChooser(data.headers || {});
+    } else {
+      this._hideActiveIdentityChooser();
+    }
+    this.exitMatePractice({ skipRender: true });
     this.exitMistakeDrill();
     this.el.whiteName.textContent = data.headers?.White || 'White';
     this.el.blackName.textContent = data.headers?.Black || 'Black';
@@ -5620,7 +6519,7 @@ class ReviewController {
     const max = this.reviewData.plies.length - 1;
     this.curPly = Math.max(-1, Math.min(max, plyIdx));
     this.branchActive = false;
-    this.bestMoveRevealed = this.getPrefs().reviewBestMoveMode === 'always';
+    this.exitMatePractice({ skipRender: true });
     this.el.explainBox.classList.add('hidden');
     this._renderCurrentPlyState();
   }
@@ -5632,8 +6531,10 @@ class ReviewController {
     if (this.curPly < 0) {
       this.cg.set({
         fen: this.reviewData.startFen,
+        viewOnly: true,
         lastMove: undefined,
         check: false,
+        movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: [] },
         highlight: { lastMove: true, check: true, custom: new Map() }
       });
@@ -5642,6 +6543,7 @@ class ReviewController {
       this.el.bestCard?.classList.add('hidden');
       this.el.btnWhy.disabled = true;
       this.el.btnPractice.disabled = false;
+      this.el.btnPractice.textContent = '🎯 Practice';
       this.el.evalFill.style.height = '50%';
       this.el.evalText.textContent = '0.0';
       this.el.moveList.querySelectorAll('.move-cell').forEach((c) => c.classList.remove('active-ply'));
@@ -5651,6 +6553,13 @@ class ReviewController {
 
     const p = this.reviewData.plies[this.curPly];
     const isWeak = isWeakMoveLabel(p.label);
+    const isMissedMate = isMissedMatePly(p);
+    const mateStored = hasStoredMateLine(p);
+    const effLearnFrom = getEffectiveLearnFrom(this.learnFrom, this.activeUserColor);
+    const inLearnFilter = shouldShowMoveForLearnFrom(p.color, this.activeUserColor, effLearnFrom);
+    const perspective = getMovePerspective(p.color, this.activeUserColor);
+    const isOppMove = perspective === 'opponent';
+    const showCard = inLearnFilter && (isWeak || isMissedMate);
     const hasBest = Boolean(p.bestUci && p.bestUci.length >= 4);
     const bestOrig = hasBest ? p.bestUci.slice(0, 2) : '';
     const bestDest = hasBest ? p.bestUci.slice(2, 4) : '';
@@ -5658,46 +6567,48 @@ class ReviewController {
     const bestPvSan = hasBest ? uciPvToSan(p.fenBefore, p.bestPv || []) : [];
 
     // Board rendering (either temporary best-move branch or actual game ply)
-    if (this.branchActive && isWeak && hasBest && p.fenBefore) {
+    if (this.branchActive && showCard && hasBest && p.fenBefore) {
       const tmp = new Chess(p.fenBefore);
       let mv = null;
       try {
         mv = tmp.move({ from: bestOrig, to: bestDest, promotion: p.bestUci[4] || undefined });
       } catch { mv = null; }
       if (mv) {
-        const branchShapes = this.showArrows ? [{ orig: bestOrig, dest: bestDest, brush: 'bestSoft' }] : [];
+        const branchShapes = this.showArrows ? [{ orig: bestOrig, dest: bestDest, brush: 'green' }] : [];
+        const branchHl = this.showArrows ? new Map([[bestDest, 'cg-best-dest']]) : new Map();
         this.cg.set({
           fen: tmp.fen(),
+          viewOnly: true,
           lastMove: [bestOrig, bestDest],
           check: tmp.inCheck(),
+          movable: { color: undefined, dests: new Map() },
           drawable: { autoShapes: branchShapes },
-          highlight: { lastMove: true, check: true, custom: new Map([[bestDest, 'cg-best-dest']]) }
+          highlight: { lastMove: true, check: true, custom: branchHl }
         });
         if (typeof this.cg.redrawAll === 'function') this.cg.redrawAll();
         this.el.badgeOverlay.innerHTML = '';
       } else {
         this.branchActive = false;
       }
+    } else if (this.branchActive && !showCard) {
+      this.branchActive = false;
     }
 
     if (!this.branchActive) {
       const g = new Chess(p.fenAfter);
-      const shapes = [];
-      if (this.showArrows) {
-        if (isWeak && p.from && p.to) {
-          shapes.push({ orig: p.from, dest: p.to, brush: 'red' });
-        }
-        if (isWeak && this.bestMoveRevealed && hasBest) {
-          shapes.push({ orig: bestOrig, dest: bestDest, brush: 'bestSoft' });
-        }
-      }
-      const customHl = (isWeak && this.bestMoveRevealed && hasBest)
+      // Group A: ONE arrow type only (green best-move arrow) when Arrows ON & move matches Learn-from selector
+      const shapes = (this.showArrows && inLearnFilter && hasBest)
+        ? [{ orig: bestOrig, dest: bestDest, brush: 'green' }]
+        : [];
+      const customHl = (this.showArrows && inLearnFilter && hasBest)
         ? new Map([[bestDest, 'cg-best-dest']])
         : new Map();
       this.cg.set({
         fen: p.fenAfter,
+        viewOnly: true,
         lastMove: [p.from, p.to],
         check: g.inCheck(),
+        movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: shapes },
         highlight: { lastMove: true, check: true, custom: customHl }
       });
@@ -5708,41 +6619,52 @@ class ReviewController {
     this.el.evalFill.style.height = `${Math.max(4, Math.min(96, p.whiteWinAfter))}%`;
     this.el.evalText.textContent = p.whiteEvalAfterText || p.evalAfterText;
 
-    // Best-move card (shown ONLY for Inaccuracy, Mistake, Miss, Blunder)
+    // Best-move / Missed-mate card (always shows best SAN directly; no hidden reveal)
     if (this.el.bestCard) {
-      if (!isWeak) {
+      if (!showCard) {
         this.el.bestCard.classList.add('hidden');
+        this.el.bestCard.classList.remove('is-opponent');
       } else {
         this.el.bestCard.classList.remove('hidden');
+        this.el.bestCard.classList.toggle('is-opponent', isOppMove);
         const labelName = LABELS[p.label]?.name || p.label;
-        const headline = formatBestMoveHeadline(p, this.activeUserColor, labelName);
+        const headline = formatBestMoveHeadline(p, this.activeUserColor, labelName, bestSan);
+        const oppPill = isOppMove ? '<span class="rev-opp-badge">Opponent</span>' : '';
+        const matePill = isMissedMate ? `<span class="rev-mate-badge">Missed M${p.mateIn || '?'}</span>` : '';
         if (this.el.bestHead) {
-          this.el.bestHead.innerHTML = `${getBadgeSvg(p.label, 18)}<span>${escapeHtml(headline)}</span>`;
+          this.el.bestHead.innerHTML = `${getBadgeSvg(p.label, 18)}${oppPill}${matePill}<span>${escapeHtml(headline)}</span>`;
         }
-        if (!hasBest) {
-          this.el.bestNudge?.classList.add('hidden');
-          this.el.bestReveal?.classList.add('hidden');
-          this.el.bestBranch?.classList.add('hidden');
-          this.el.bestActions?.classList.add('hidden');
-          this.el.bestMissing?.classList.remove('hidden');
-        } else {
-          this.el.bestMissing?.classList.add('hidden');
-          this.el.bestActions?.classList.remove('hidden');
-          const showNudge = isNudgeMoveLabel(p.label) && !this.bestMoveRevealed && !this.branchActive;
-          this.el.bestNudge?.classList.toggle('hidden', !showNudge);
-          if (this.el.btnShowBest) {
-            this.el.btnShowBest.textContent = this.bestMoveRevealed ? 'Hide best move' : 'Show best move';
-            this.el.btnShowBest.setAttribute('aria-pressed', String(this.bestMoveRevealed));
-            this.el.btnShowBest.classList.toggle('btn-toggle-on', this.bestMoveRevealed);
+        const missingMateLine = isMissedMate && !mateStored;
+        if (!hasBest || missingMateLine) {
+          if (this.el.bestMissingText) {
+            this.el.bestMissingText.textContent = missingMateLine
+              ? 'Mate line not stored - Re-analyze'
+              : 'Best move not stored - Re-analyze';
           }
-          if (this.el.bestReveal) {
-            if (this.bestMoveRevealed) {
+          this.el.bestMissing?.classList.remove('hidden');
+          if (!hasBest) {
+            this.el.bestReveal?.classList.add('hidden');
+            this.el.bestBranch?.classList.add('hidden');
+            this.el.bestActions?.classList.add('hidden');
+          } else {
+            this.el.bestActions?.classList.remove('hidden');
+            this.el.btnShowMateLine?.classList.add('hidden');
+            if (this.el.bestReveal) {
               const linePart = bestPvSan.length > 1 ? ` <span class="muted">(${escapeHtml(bestPvSan.slice(0, 4).join(' '))})</span>` : '';
               this.el.bestReveal.innerHTML = `Best move: <strong>${escapeHtml(bestSan)}</strong>${linePart}`;
               this.el.bestReveal.classList.remove('hidden');
-            } else {
-              this.el.bestReveal.classList.add('hidden');
             }
+          }
+        } else {
+          this.el.bestMissing?.classList.add('hidden');
+          this.el.bestActions?.classList.remove('hidden');
+          this.el.btnShowMateLine?.classList.toggle('hidden', !(isMissedMate && mateStored));
+          if (this.el.bestReveal) {
+            const linePart = isMissedMate && p.mateLineSan?.length > 1
+              ? ` <span class="muted">(Forced mate in ${p.mateIn})</span>`
+              : (bestPvSan.length > 1 ? ` <span class="muted">(${escapeHtml(bestPvSan.slice(0, 4).join(' '))})</span>` : '');
+            this.el.bestReveal.innerHTML = `Best move: <strong>${escapeHtml(bestSan)}</strong>${linePart}`;
+            this.el.bestReveal.classList.remove('hidden');
           }
           if (this.el.bestBranch) {
             this.el.bestBranch.classList.toggle('hidden', !this.branchActive);
@@ -5754,31 +6676,27 @@ class ReviewController {
       }
     }
 
-    const sideLabel = p.color === 'w' ? 'White' : 'Black';
+    const actorLabel = formatMoveDetailActor(p.color, this.activeUserColor);
+    const labelName = LABELS[p.label]?.name || p.label;
     this.el.detail.classList.remove('hidden');
-    this.el.detail.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${getBadgeSvg(p.label, 18)}<strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(p.san)}</strong> <span class="muted">(${sideLabel} • ${LABELS[p.label]?.name || p.label})</span></span><div class="muted" style="margin-top:4px;">Win% ${p.winBefore}% → ${p.winAfter}% (${p.evalAfterText})</div>`;
+    this.el.detail.classList.toggle('is-opponent', isOppMove && inLearnFilter);
+    const oppTag = (isOppMove && inLearnFilter) ? '<span class="rev-opp-badge">Opponent</span>' : '';
+    const mateTag = (isMissedMate && inLearnFilter) ? `<span class="rev-mate-badge">Missed M${p.mateIn || '?'}</span>` : '';
+    this.el.detail.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${getBadgeSvg(p.label, 18)}${oppTag}${mateTag}<strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(actorLabel)} ${escapeHtml(p.san)}</strong> <span class="muted">(${escapeHtml(labelName)})</span></span><div class="muted" style="margin-top:4px;">Win% ${p.winBefore}% → ${p.winAfter}% (${p.evalAfterText})</div>`;
 
     this.el.btnWhy.disabled = false;
     this.el.btnPractice.disabled = false;
+    this.el.btnPractice.textContent = (isMissedMate && mateStored) ? '🎯 Practice Mate' : '🎯 Practice';
     this.el.moveList.querySelectorAll('.move-cell').forEach((c) => {
       c.classList.toggle('active-ply', Number(c.dataset.ply) === this.curPly);
     });
     this._updateGraphCursor();
   }
 
-  toggleBestMoveReveal() {
-    if (!this.reviewData || this.curPly < 0) return;
-    const p = this.reviewData.plies[this.curPly];
-    if (!p || !isWeakMoveLabel(p.label) || !p.bestUci) return;
-    this.bestMoveRevealed = !this.bestMoveRevealed;
-    this._renderCurrentPlyState();
-  }
-
   playBestMoveBranch() {
     if (!this.reviewData || this.curPly < 0) return;
     const p = this.reviewData.plies[this.curPly];
-    if (!p || !isWeakMoveLabel(p.label) || !p.bestUci || !p.fenBefore) return;
-    this.bestMoveRevealed = true;
+    if (!p || (!isWeakMoveLabel(p.label) && !isMissedMatePly(p)) || !p.bestUci || !p.fenBefore) return;
     this.branchActive = true;
     this._renderCurrentPlyState();
   }
@@ -5787,6 +6705,267 @@ class ReviewController {
     if (!this.reviewData || this.curPly < 0) return;
     this.branchActive = false;
     this._renderCurrentPlyState();
+  }
+
+  /* ---- Group B: Missed Mate Practice & Mating Line Viewer ---- */
+  startMatePractice(plyRec) {
+    const p = plyRec || (this.reviewData && this.curPly >= 0 ? this.reviewData.plies[this.curPly] : null);
+    if (!p || !isMissedMatePly(p) || !hasStoredMateLine(p) || !p.fenBefore) return;
+    const validated = buildValidatedMateLine(p.fenBefore, p.mateLineUci);
+    if (!validated.uci.length) return;
+    this.branchActive = false;
+    this.matePractice = {
+      mode: 'practice',
+      plyRec: p,
+      chess: new Chess(p.fenBefore),
+      lineUci: validated.uci,
+      lineSan: validated.san,
+      stepIdx: 0,
+      hintsUsed: 0,
+      solved: false,
+      srsSaved: false,
+      hintArrowUci: null,
+      statusText: `Mate in ${p.mateIn || Math.ceil(validated.uci.length / 2)} — Try it yourself! Play the mating move.`,
+      statusTone: '',
+      noteText: 'Following the stored engine defence line.'
+    };
+    this._renderMatePracticeState();
+  }
+
+  openMateLineViewer(plyRec) {
+    const p = plyRec || (this.reviewData && this.curPly >= 0 ? this.reviewData.plies[this.curPly] : null);
+    if (!p || !isMissedMatePly(p) || !hasStoredMateLine(p) || !p.fenBefore) return;
+    const validated = buildValidatedMateLine(p.fenBefore, p.mateLineUci);
+    if (!validated.uci.length) return;
+    this.branchActive = false;
+    this.matePractice = {
+      mode: 'viewer',
+      plyRec: p,
+      chess: new Chess(p.fenBefore),
+      lineUci: validated.uci,
+      lineSan: validated.san,
+      stepIdx: 0,
+      hintsUsed: 0,
+      solved: false,
+      srsSaved: false,
+      hintArrowUci: null,
+      statusText: `Mating line (Mate in ${p.mateIn || Math.ceil(validated.uci.length / 2)}) — step through with Prev / Next.`,
+      statusTone: '',
+      noteText: 'Read-only engine mating line (stored game unchanged).'
+    };
+    this._renderMatePracticeState();
+  }
+
+  showMatePracticeHint() {
+    const mp = this.matePractice;
+    if (!mp || mp.mode !== 'practice' || mp.solved) return;
+    const nextUci = mp.lineUci[mp.stepIdx];
+    if (!nextUci) return;
+    mp.hintsUsed++;
+    mp.hintArrowUci = nextUci;
+    const pieceHint = describePieceMoveHint(mp.chess.fen(), nextUci);
+    mp.statusText = `Hint: ${pieceHint}`;
+    mp.statusTone = '';
+    this._renderMatePracticeState();
+  }
+
+  async showMatePracticeAnswer() {
+    const mp = this.matePractice;
+    if (!mp) return;
+    if (mp.mode === 'practice' && !mp.solved && !mp.srsSaved) {
+      mp.srsSaved = true;
+      await saveMistakeToLeitnerSrs(mp.plyRec);
+    }
+    mp.mode = 'viewer';
+    mp.chess = new Chess(mp.plyRec.fenBefore);
+    mp.stepIdx = 0;
+    mp.hintArrowUci = null;
+    mp.statusText = `Showing full mating line (Mate in ${mp.plyRec.mateIn || Math.ceil(mp.lineUci.length / 2)}). Use Prev / Next to step through.`;
+    mp.statusTone = '';
+    this._renderMatePracticeState();
+  }
+
+  stepMateViewer(delta) {
+    const mp = this.matePractice;
+    if (!mp || mp.mode !== 'viewer') return;
+    const nextIdx = Math.max(0, Math.min(mp.lineUci.length, mp.stepIdx + delta));
+    mp.stepIdx = nextIdx;
+    mp.chess = new Chess(mp.plyRec.fenBefore);
+    for (let i = 0; i < mp.stepIdx; i++) {
+      const u = mp.lineUci[i];
+      try { mp.chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined }); } catch { break; }
+    }
+    if (mp.stepIdx >= mp.lineUci.length || mp.chess.isCheckmate()) {
+      mp.statusText = 'Checkmate!';
+      mp.statusTone = 'ok';
+    } else if (mp.stepIdx === 0) {
+      mp.statusText = `Start of mating line — next move: ${mp.lineSan[0] || mp.lineUci[0]}`;
+      mp.statusTone = '';
+    } else {
+      const prevSan = mp.lineSan[mp.stepIdx - 1] || '';
+      const nextSan = mp.lineSan[mp.stepIdx] || '';
+      mp.statusText = `Step ${mp.stepIdx} / ${mp.lineUci.length}: played ${prevSan}${nextSan ? ` · Next: ${nextSan}` : ''}`;
+      mp.statusTone = '';
+    }
+    this._renderMatePracticeState();
+  }
+
+  exitMatePractice({ skipRender = false } = {}) {
+    if (!this.matePractice) {
+      this.el.matePanel?.classList.add('hidden');
+      return;
+    }
+    this.matePractice = null;
+    this.el.matePanel?.classList.add('hidden');
+    if (!skipRender && this.reviewData) {
+      this._renderCurrentPlyState();
+    }
+  }
+
+  async _onMatePracticeMove(orig, dest) {
+    const mp = this.matePractice;
+    if (!mp || mp.mode !== 'practice' || mp.solved) return;
+    const piece = mp.chess.get(orig);
+    const isPromo = piece && piece.type === 'p' && ((piece.color === 'w' && dest[1] === '8') || (piece.color === 'b' && dest[1] === '1'));
+    const promotion = isPromo ? await askPromotion(piece.color, this.getPrefs().pieceSet) : undefined;
+    const playedUci = orig + dest + (promotion || '');
+
+    let mv = null;
+    try { mv = mp.chess.move({ from: orig, to: dest, promotion }); } catch { mv = null; }
+    if (!mv) { this._renderMatePracticeState(); return; }
+
+    const expectedUci = mp.lineUci[mp.stepIdx];
+    const isDirectMate = mp.chess.isCheckmate();
+    if (playedUci === expectedUci || isDirectMate) {
+      mp.hintArrowUci = null;
+      mp.stepIdx++;
+      if (isDirectMate || mp.stepIdx >= mp.lineUci.length) {
+        mp.solved = true;
+        mp.statusText = `Checkmate! (Hints used: ${mp.hintsUsed})`;
+        mp.statusTone = 'ok';
+        playSound('success');
+        this._renderMatePracticeState();
+        return;
+      }
+      // Auto-play opponent's reply from stored engine line
+      const oppLegalCount = mp.chess.moves().length;
+      const oppUci = mp.lineUci[mp.stepIdx];
+      let oppMv = null;
+      if (oppUci) {
+        try { oppMv = mp.chess.move({ from: oppUci.slice(0, 2), to: oppUci.slice(2, 4), promotion: oppUci[4] || undefined }); } catch { oppMv = null; }
+      }
+      if (oppMv) {
+        mp.stepIdx++;
+        mp.statusText = `Good move (${mv.san})! Opponent replied ${oppMv.san}. Find the next mating move.`;
+        mp.statusTone = 'ok';
+        mp.noteText = oppLegalCount > 1
+          ? `Opponent had ${oppLegalCount} legal replies — following stored engine line (${oppMv.san}).`
+          : `Forced reply: ${oppMv.san} (stored engine line).`;
+      } else {
+        mp.solved = true;
+        mp.statusText = `Checkmate! (Hints used: ${mp.hintsUsed})`;
+        mp.statusTone = 'ok';
+      }
+      playSound('move');
+      this._renderMatePracticeState();
+    } else {
+      // Wrong move: undo, NO red arrow, let user retry, save to Leitner SRS
+      mp.chess.undo();
+      playSound('error');
+      mp.statusText = 'Not the mating move - try again';
+      mp.statusTone = 'bad';
+      if (!mp.srsSaved) {
+        mp.srsSaved = true;
+        await saveMistakeToLeitnerSrs(mp.plyRec);
+      }
+      this._renderMatePracticeState();
+    }
+  }
+
+  _renderMatePracticeState() {
+    const mp = this.matePractice;
+    if (!mp || !this.cg) return;
+    const isPractice = mp.mode === 'practice';
+    const turnColor = mp.chess.turn() === 'w' ? 'white' : 'black';
+
+    // Determine arrow:
+    // Step 1 (practice, no hint): NO arrow.
+    // Step 2 (explicit [Hint]): green arrow for ONLY next move (always shown even if Arrows OFF).
+    // Step 3 (Show answer / Show mating line): green arrow for current step's move (always shown even if Arrows OFF).
+    let shapes = [];
+    let customHl = new Map();
+    if (isPractice) {
+      if (mp.hintArrowUci && mp.hintArrowUci.length >= 4 && !mp.solved) {
+        const o = mp.hintArrowUci.slice(0, 2), d = mp.hintArrowUci.slice(2, 4);
+        shapes = [{ orig: o, dest: d, brush: 'green' }];
+        customHl = new Map([[d, 'cg-best-dest']]);
+      }
+    } else {
+      const stepUci = mp.stepIdx < mp.lineUci.length ? mp.lineUci[mp.stepIdx] : null;
+      if (stepUci && stepUci.length >= 4) {
+        const o = stepUci.slice(0, 2), d = stepUci.slice(2, 4);
+        shapes = [{ orig: o, dest: d, brush: 'green' }];
+        customHl = new Map([[d, 'cg-best-dest']]);
+      }
+    }
+
+    let lastMovePair = undefined;
+    if (mp.stepIdx > 0 && mp.lineUci[mp.stepIdx - 1]) {
+      const prevU = mp.lineUci[mp.stepIdx - 1];
+      lastMovePair = [prevU.slice(0, 2), prevU.slice(2, 4)];
+    }
+
+    this.cg.set({
+      fen: mp.chess.fen(),
+      orientation: this.orientation,
+      viewOnly: !isPractice || mp.solved,
+      turnColor,
+      lastMove: lastMovePair,
+      check: mp.chess.inCheck(),
+      movable: (isPractice && !mp.solved)
+        ? { color: turnColor, dests: getDestsMap(mp.chess) }
+        : { color: undefined, dests: new Map() },
+      drawable: { autoShapes: shapes },
+      highlight: { lastMove: true, check: true, custom: customHl }
+    });
+    if (typeof this.cg.redrawAll === 'function') this.cg.redrawAll();
+    this.el.badgeOverlay.innerHTML = '';
+
+    if (this.el.matePanel) {
+      this.el.matePanel.classList.remove('hidden');
+      if (this.el.mateTitle) {
+        const n = mp.plyRec.mateIn || Math.ceil(mp.lineUci.length / 2);
+        this.el.mateTitle.textContent = isPractice ? `🎯 Mate Practice (Mate in ${n})` : `♟ Mating Line (Mate in ${n})`;
+      }
+      if (this.el.mateHintsPill) {
+        this.el.mateHintsPill.textContent = `Hints used: ${mp.hintsUsed}`;
+        this.el.mateHintsPill.classList.toggle('hidden', !isPractice && mp.hintsUsed === 0);
+      }
+      if (this.el.mateStatus) {
+        this.el.mateStatus.textContent = mp.statusText;
+        this.el.mateStatus.classList.toggle('is-ok', mp.statusTone === 'ok');
+        this.el.mateStatus.classList.toggle('is-bad', mp.statusTone === 'bad');
+      }
+      if (this.el.mateNote) {
+        this.el.mateNote.textContent = mp.noteText || '';
+      }
+      this.el.matePracticeActions?.classList.toggle('hidden', !isPractice);
+      this.el.mateViewerActions?.classList.toggle('hidden', isPractice);
+      if (this.el.mateSanList) {
+        if (isPractice) {
+          this.el.mateSanList.classList.add('hidden');
+          this.el.mateSanList.innerHTML = '';
+        } else {
+          this.el.mateSanList.classList.remove('hidden');
+          this.el.mateSanList.innerHTML = mp.lineSan.map((san, idx) => {
+            const isCur = idx === mp.stepIdx || (mp.stepIdx === mp.lineSan.length && idx === mp.lineSan.length - 1);
+            return `<span class="rev-mate-san-pill ${isCur ? 'is-cur' : ''}" data-mate-step="${idx}">${idx + 1}. ${escapeHtml(san)}</span>`;
+          }).join('');
+        }
+      }
+      if (this.el.btnMatePrev) this.el.btnMatePrev.disabled = mp.stepIdx <= 0;
+      if (this.el.btnMateNext) this.el.btnMateNext.disabled = mp.stepIdx >= mp.lineUci.length;
+    }
   }
 
   async explainBestMove() {
@@ -5807,6 +6986,14 @@ class ReviewController {
     const pgn = buildPgnFromReviewData(this.reviewData);
     if (!pgn) { showToast('Could not reconstruct PGN for re-analysis.'); return; }
     this.el.pgnInput.value = pgn;
+    this._onPgnInputChanged();
+    if (this.activeUserColor === 'w' || this.activeUserColor === 'b') {
+      this.pendingIdentity.color = this.activeUserColor;
+      this.pendingIdentity.confirmed = true;
+      this.pendingIdentity.skipped = false;
+    } else if (this.reviewData.identitySkipped) {
+      this.pendingIdentity.skipped = true;
+    }
     await this.runAnalysis();
   }
 
@@ -5842,14 +7029,31 @@ class ReviewController {
 
   _renderMoveList() {
     const plies = this.reviewData.plies;
+    const uc = this.activeUserColor;
+    const effLearnFrom = getEffectiveLearnFrom(this.learnFrom, uc);
+    const cellCls = (rec) => {
+      const cls = ['move-cell'];
+      if (rec.ply === this.curPly) cls.push('active-ply');
+      const inFilter = shouldShowMoveForLearnFrom(rec.color, uc, effLearnFrom);
+      if (uc === 'w' || uc === 'b') {
+        if (rec.color === uc) {
+          cls.push('move-user');
+          if (inFilter && (isWeakMoveLabel(rec.label) || isMissedMatePly(rec))) cls.push('move-user-weak');
+        } else {
+          cls.push('move-opp');
+          if (inFilter && (isWeakMoveLabel(rec.label) || isMissedMatePly(rec))) cls.push('move-opp-weak');
+        }
+      }
+      return cls.join(' ');
+    };
     let html = '';
     for (let i = 0; i < plies.length; i += 2) {
       const w = plies[i], b = plies[i + 1];
       const mn = Math.floor(i / 2) + 1;
       html += `<div class="move-num">${mn}.</div>`;
-      html += `<div class="move-cell" role="button" tabindex="0" data-ply="${i}" aria-label="Move ${mn} White ${escapeHtml(w.san)}, ${LABELS[w.label].name}">${getBadgeSvg(w.label, 15)}<span>${escapeHtml(w.san)}</span></div>`;
+      html += `<div class="${cellCls(w)}" role="button" tabindex="0" data-ply="${i}" aria-label="Move ${mn} White ${escapeHtml(w.san)}, ${LABELS[w.label].name}">${getBadgeSvg(w.label, 15)}<span>${escapeHtml(w.san)}</span></div>`;
       html += b
-        ? `<div class="move-cell" role="button" tabindex="0" data-ply="${i + 1}" aria-label="Move ${mn} Black ${escapeHtml(b.san)}, ${LABELS[b.label].name}">${getBadgeSvg(b.label, 15)}<span>${escapeHtml(b.san)}</span></div>`
+        ? `<div class="${cellCls(b)}" role="button" tabindex="0" data-ply="${i + 1}" aria-label="Move ${mn} Black ${escapeHtml(b.san)}, ${LABELS[b.label].name}">${getBadgeSvg(b.label, 15)}<span>${escapeHtml(b.san)}</span></div>`
         : `<div></div>`;
     }
     this.el.moveList.innerHTML = html;
@@ -5892,24 +7096,53 @@ class ReviewController {
   _renderMistakes() {
     if (!this.reviewData) return;
     const side = this.el.mistakeSide.value;
-    const filtered = filterKeyMoments(this.reviewData.plies, side);
-
-    if (!filtered.length) {
-      this.el.mistakesList.innerHTML = '<div class="muted">No significant mistakes.</div>';
-      return;
+    const uc = this.activeUserColor;
+    const missedMates = filterMissedMates(this.reviewData.plies, side);
+    if (this.el.btnKmAll && this.el.btnMissedMatesChip) {
+      const isMateMode = this.kmFilterMode === 'missed_mates';
+      this.el.btnKmAll.classList.toggle('is-active', !isMateMode);
+      this.el.btnKmAll.setAttribute('aria-pressed', String(!isMateMode));
+      this.el.btnMissedMatesChip.classList.toggle('is-active', isMateMode);
+      this.el.btnMissedMatesChip.classList.toggle('has-mates', missedMates.length > 0);
+      this.el.btnMissedMatesChip.setAttribute('aria-pressed', String(isMateMode));
+      this.el.btnMissedMatesChip.textContent = `Missed mates (${missedMates.length})`;
     }
-    this.el.mistakesList.innerHTML = filtered.map((p) => {
-      const bestSan = p.bestUci ? (uciPvToSan(p.fenBefore, [p.bestUci])[0] || '') : '';
+
+    const filtered = this.kmFilterMode === 'missed_mates'
+      ? missedMates
+      : filterKeyMoments(this.reviewData.plies, side);
+
+    const renderRow = (p) => {
+      const bestSan = p.bestUci ? (p.bestSan || uciPvToSan(p.fenBefore, [p.bestUci])[0] || '') : '';
+      const persp = getMovePerspective(p.color, uc);
+      const isOpp = persp === 'opponent';
+      const isMate = isMissedMatePly(p);
+      const actor = formatMoveDetailActor(p.color, uc);
+      const oppBadge = isOpp ? '<span class="rev-opp-badge">Opponent</span>' : '';
+      const mateBadge = isMate ? `<span class="rev-mate-badge">Missed M${p.mateIn || '?'}</span>` : '';
+      const subText = isMate
+        ? `Missed mate in ${p.mateIn || '?'}${bestSan ? ` · Best ${escapeHtml(bestSan)}` : ''}`
+        : `${LABELS[p.label].name}${bestSan && bestSan !== p.san ? ` · Best ${escapeHtml(bestSan)}` : ''}`;
       return `
-      <div class="mistake-item" role="button" tabindex="0" data-jump="${p.ply}" aria-label="Jump to move ${Math.floor(p.ply / 2) + 1} ${escapeHtml(p.san)}">
+      <div class="mistake-item ${isOpp ? 'is-opponent' : ''}" role="button" tabindex="0" data-jump="${p.ply}" data-color="${p.color}" data-missed-mate="${isMate ? '1' : '0'}" aria-label="Jump to move ${Math.floor(p.ply / 2) + 1} ${escapeHtml(p.san)}">
         <span style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
           ${getBadgeSvg(p.label, 18)}
-          <strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(p.san)}</strong>
-          <span class="muted">(${LABELS[p.label].name}${bestSan && bestSan !== p.san ? ` · Best ${escapeHtml(bestSan)}` : ''})</span>
+          ${oppBadge}
+          ${mateBadge}
+          <strong>${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'} ${escapeHtml(actor)} ${escapeHtml(p.san)}</strong>
+          <span class="muted">(${subText})</span>
         </span>
-        <span class="st-err" style="font-weight:800;white-space:nowrap;">-${p.winLoss}%</span>
+        <span class="st-err" style="font-weight:800;white-space:nowrap;">${isMate ? `M${p.mateIn || '?'}` : `-${p.winLoss}%`}</span>
       </div>`;
-    }).join('');
+    };
+
+    if (!filtered.length) {
+      this.el.mistakesList.innerHTML = this.kmFilterMode === 'missed_mates'
+        ? '<div class="muted">No missed mates for this selection.</div>'
+        : '<div class="muted">No significant mistakes for this selection.</div>';
+      return;
+    }
+    this.el.mistakesList.innerHTML = filtered.map(renderRow).join('');
     this.el.mistakesList.onclick = (e) => {
       const item = e.target.closest('[data-jump]');
       if (item) this.jumpTo(Number(item.dataset.jump));
@@ -5934,7 +7167,8 @@ class ReviewController {
   async _loadCachedOrPromptStory() {
     if (!this.reviewData) return;
     const lang = this.getPrefs().explainLang || 'english';
-    const cached = await dbGet('explanations', `story:${this.reviewData.id}:${lang}`);
+    const sideKey = (this.reviewData.userColor === 'w' || this.reviewData.userColor === 'b') ? this.reviewData.userColor : 'n';
+    const cached = await dbGet('explanations', `story:${this.reviewData.id}:${lang}:${sideKey}`);
     if (cached) {
       this.el.storyBody.classList.remove('muted');
       this.el.storyBody.innerHTML = `${renderSafeMarkdown(cached.text)}<div class="explain-meta"><span>Source: ${escapeHtml(cached.source)} (cached)</span><span>Verified Key Moments</span></div>`;
@@ -5965,7 +7199,7 @@ class ReviewController {
     if (!this.reviewData) return [];
     const side = this.el.drillSide.value;
     return this.reviewData.plies.filter(
-      (p) => (side === 'both' || p.color === side) && ['mistake', 'miss', 'blunder'].includes(p.label) && p.bestUci && p.bestUci.length >= 4
+      (p) => (side === 'both' || p.color === side) && (['mistake', 'miss', 'blunder'].includes(p.label) || isMissedMatePly(p)) && p.bestUci && p.bestUci.length >= 4
     );
   }
 
@@ -6079,7 +7313,7 @@ class ReviewController {
         fen: this.drillChess.fen(),
         turnColor,
         movable: { color: turnColor, dests: getDestsMap(this.drillChess) },
-        drawable: { autoShapes: [{ orig, dest, brush: 'red' }] }
+        drawable: { autoShapes: [] }
       });
       let srsNote = '';
       if (!this.drillFailedCur) {
@@ -6842,8 +8076,8 @@ function detectReviewUserColor(headers, { fetchedUsername = '', coachPlayerColor
 function filterKeyMoments(plies, side = 'w') {
   const weakLabels = new Set(['inaccuracy', 'mistake', 'miss', 'blunder']);
   return (plies || [])
-    .filter((p) => (side === 'both' || p.color === side) && weakLabels.has(p.label) && (p.winLoss || 0) >= 6)
-    .sort((a, b) => (b.winLoss || 0) - (a.winLoss || 0))
+    .filter((p) => (side === 'both' || p.color === side) && ((weakLabels.has(p.label) && (p.winLoss || 0) >= 6) || isMissedMatePly(p)))
+    .sort((a, b) => (Number(isMissedMatePly(b)) - Number(isMissedMatePly(a))) || ((b.winLoss || 0) - (a.winLoss || 0)))
     .slice(0, 5);
 }
 
@@ -7434,18 +8668,22 @@ function isWeakMoveLabel(label) {
   return ['inaccuracy', 'mistake', 'miss', 'blunder'].includes(String(label || '').toLowerCase());
 }
 
-function isNudgeMoveLabel(label) {
-  return ['blunder', 'miss'].includes(String(label || '').toLowerCase());
-}
-
-function formatBestMoveHeadline(plyRec, userColor, labelName = '') {
+function formatBestMoveHeadline(plyRec, userColor, labelName = '', bestSan = '') {
   const perspective = getMovePerspective(plyRec?.color, userColor);
   const san = plyRec?.san || '';
   const lbl = labelName || plyRec?.label || '';
-  if (perspective === 'user') return `You played ${san} (${lbl}) · A better move exists`;
-  if (perspective === 'opponent') return `Opponent played ${san} (${lbl}) · A better move exists`;
+  const bSan = String(bestSan || plyRec?.bestSan || '').trim();
+  const bestSuffix = bSan ? ` - Best was ${bSan}` : '';
   const sideName = plyRec?.color === 'b' ? 'Black' : 'White';
-  return `${sideName} played ${san} (${lbl}) · A better move exists`;
+  if (isMissedMatePly(plyRec)) {
+    const n = plyRec?.mateIn || '?';
+    if (perspective === 'user') return `You missed mate in ${n}${bestSuffix}`;
+    if (perspective === 'opponent') return `Opponent missed mate in ${n}${bestSuffix}`;
+    return `${sideName} missed mate in ${n}${bestSuffix}`;
+  }
+  if (perspective === 'user') return `You played ${san} (${lbl})${bestSuffix}`;
+  if (perspective === 'opponent') return `Opponent played ${san} (${lbl})${bestSuffix}`;
+  return `${sideName} played ${san} (${lbl})${bestSuffix}`;
 }
 
 function isCoachStrengthWeakened(profile) {
@@ -7498,6 +8736,181 @@ function buildPgnFromReviewData(reviewData) {
   const moves = reviewData.plies.map((p) => p.san).filter(Boolean);
   if (!moves.length) return '';
   return `${headerLines.join('\n')}${headerLines.length ? '\n\n' : ''}${moves.join(' ')}`;
+}
+
+function getSavedReviewUsername(prefsObj, myGamesMeta = null) {
+  const fromPrefs = String(prefsObj?.reviewUsername || '').trim();
+  if (fromPrefs) return fromPrefs;
+  return String(myGamesMeta?.username || '').trim();
+}
+
+function isGenericPlayerName(name) {
+  const s = String(name || '').trim().toLowerCase();
+  if (!s) return true;
+  if (['?', 'white', 'black', 'you', 'anonymous', 'unknown', 'player', 'player 1', 'player 2'].includes(s)) return true;
+  if (/^coach\s*\(/i.test(s)) return true;
+  return false;
+}
+
+function matchSavedUsernameToPgn(headers, savedUsername, fallbackUsername = '') {
+  const h = headers || {};
+  const candidates = [String(savedUsername || '').trim(), String(fallbackUsername || '').trim()].filter(Boolean);
+  for (const cand of candidates) {
+    const color = detectUserColor(h, cand);
+    if (color) return { color, matchedUsername: cand };
+  }
+  return { color: null, matchedUsername: '' };
+}
+
+function formatIdentityChipText(userColor, headers) {
+  const h = headers || {};
+  if (userColor === 'w') {
+    const wName = String(h.White || '').trim();
+    return (!wName || wName.toLowerCase() === 'white')
+      ? 'You: White - change'
+      : `You: White (${wName}) - change`;
+  }
+  if (userColor === 'b') {
+    const bName = String(h.Black || '').trim();
+    return (!bName || bName.toLowerCase() === 'black')
+      ? 'You: Black - change'
+      : `You: Black (${bName}) - change`;
+  }
+  return 'Viewing: Neutral (both sides) - choose side';
+}
+
+function shouldShowWeakMoveGuidance(moveColor, userColor, showOpponentMoves = false) {
+  if (userColor === 'w' || userColor === 'b') {
+    if (moveColor === userColor) return true;
+    return Boolean(showOpponentMoves);
+  }
+  return true;
+}
+
+function needsReviewIdentityChoice(reviewData) {
+  if (!reviewData) return false;
+  if (reviewData.userColor === 'w' || reviewData.userColor === 'b') return false;
+  if (['w', 'b', 'white', 'black'].includes(String(reviewData.coachPlayerColor || '').toLowerCase())) return false;
+  if (reviewData.identitySkipped === true) return false;
+  return true;
+}
+
+function formatMoveDetailActor(moveColor, userColor) {
+  const p = getMovePerspective(moveColor, userColor);
+  if (p === 'user') return 'You played';
+  if (p === 'opponent') return 'Opponent played';
+  return moveColor === 'b' ? 'Black played' : 'White played';
+}
+
+function resolveLearnFromPref(prefsObj) {
+  const raw = String(prefsObj?.reviewLearnFrom || '').trim().toLowerCase();
+  if (raw === 'mine' || raw === 'opponent' || raw === 'both') return raw;
+  if (prefsObj?.reviewShowOpponentMoves === true) return 'both';
+  return 'mine';
+}
+
+function getEffectiveLearnFrom(learnFromPref, userColor) {
+  if (userColor !== 'w' && userColor !== 'b') return 'both';
+  const v = String(learnFromPref || 'mine').toLowerCase();
+  return (v === 'mine' || v === 'opponent' || v === 'both') ? v : 'mine';
+}
+
+function shouldShowMoveForLearnFrom(moveColor, userColor, learnFromPref) {
+  const eff = getEffectiveLearnFrom(learnFromPref, userColor);
+  if (eff === 'both') return true;
+  if (userColor !== 'w' && userColor !== 'b') return true;
+  if (eff === 'mine') return moveColor === userColor;
+  return moveColor !== userColor;
+}
+
+function getLearnFromSideFilter(learnFromPref, userColor) {
+  const eff = getEffectiveLearnFrom(learnFromPref, userColor);
+  if (eff === 'both' || (userColor !== 'w' && userColor !== 'b')) return 'both';
+  if (eff === 'mine') return userColor;
+  return userColor === 'w' ? 'b' : 'w';
+}
+
+function buildValidatedMateLine(fenBefore, pvUci, ChessCtor = Chess) {
+  if (!fenBefore || !Array.isArray(pvUci) || !pvUci.length) {
+    return { uci: [], san: [], reachesMate: false };
+  }
+  const g = new ChessCtor(fenBefore);
+  const uci = [];
+  const san = [];
+  let reachesMate = false;
+  for (const raw of pvUci) {
+    const u = String(raw || '').trim();
+    if (u.length < 4) break;
+    try {
+      const mv = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined });
+      if (!mv) break;
+      uci.push(mv.from + mv.to + (mv.promotion || ''));
+      san.push(mv.san);
+      if (g.isCheckmate()) {
+        reachesMate = true;
+        break;
+      }
+    } catch { break; }
+  }
+  return { uci, san, reachesMate };
+}
+
+function detectMissedMate({ fenBefore, fenAfter, playedUci, preLines, postLine, isCheckmateAfter, maxMateIn = 8, ChessCtor = Chess } = {}) {
+  const bestLine = preLines?.[0] || null;
+  if (!bestLine || bestLine.scoreType !== 'mate' || !(bestLine.scoreVal > 0) || bestLine.scoreVal > maxMateIn) {
+    return { missedMate: false, mateIn: null, mateLineUci: [], mateLineSan: [], reachesMate: false };
+  }
+  const mateIn = bestLine.scoreVal;
+  const validated = buildValidatedMateLine(fenBefore, bestLine.pv || (bestLine.move ? [bestLine.move] : []), ChessCtor);
+  // If mover delivered checkmate or kept a forced mate for mover, mate was NOT missed
+  if (isCheckmateAfter) {
+    return { missedMate: false, mateIn: null, mateLineUci: validated.uci, mateLineSan: validated.san, reachesMate: validated.reachesMate };
+  }
+  if (postLine && postLine.scoreType === 'mate' && (-postLine.scoreVal) > 0) {
+    return { missedMate: false, mateIn: null, mateLineUci: validated.uci, mateLineSan: validated.san, reachesMate: validated.reachesMate };
+  }
+  return {
+    missedMate: true,
+    mateIn,
+    mateLineUci: validated.uci,
+    mateLineSan: validated.san,
+    reachesMate: validated.reachesMate
+  };
+}
+
+function isMissedMatePly(plyRec) {
+  if (!plyRec) return false;
+  if (plyRec.missedMate === true) return true;
+  if (Number.isInteger(plyRec.mateIn) && plyRec.mateIn >= 1 && plyRec.mateIn <= 8) return true;
+  // Backward compatibility for old reviews that only stored evalBeforeText / evalAfterText
+  const preM = String(plyRec.evalBeforeText || '').match(/^\+M([1-8])$/);
+  if (preM) {
+    const postTxt = String(plyRec.evalAfterText || '');
+    if (!/^\+M\d+$/.test(postTxt)) return true;
+  }
+  return false;
+}
+
+function hasStoredMateLine(plyRec) {
+  return Boolean(plyRec && Array.isArray(plyRec.mateLineUci) && plyRec.mateLineUci.length > 0);
+}
+
+function filterMissedMates(plies, side = 'both') {
+  return (plies || []).filter((p) => (side === 'both' || p.color === side) && isMissedMatePly(p));
+}
+
+function describePieceMoveHint(fen, uci, ChessCtor = Chess) {
+  const names = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', q: 'Queen', k: 'King' };
+  const orig = String(uci || '').slice(0, 2);
+  if (!fen || orig.length < 2) return 'Find the next forcing move.';
+  try {
+    const g = new ChessCtor(fen);
+    const sq = g.get(orig);
+    const pName = sq ? (names[sq.type] || 'Piece') : 'Piece';
+    return `Move your ${pName} from ${orig}.`;
+  } catch {
+    return `Look at the piece on ${orig}.`;
+  }
 }
 /* === PURE LOGIC END === */
 
@@ -7849,8 +9262,9 @@ class MyGamesController {
   async refreshFromDb() {
     this.games = (await mgGetAll('mygames')).sort((a, b) => (b.endTime || 0) - (a.endTime || 0));
     this.meta = await mgGet('meta', 'sync_state');
-    if (this.meta?.username && this.el.username && !this.el.username.value) {
-      this.el.username.value = this.meta.username;
+    const savedU = this.meta?.username || this.getPrefs()?.reviewUsername || '';
+    if (savedU && this.el.username && !this.el.username.value) {
+      this.el.username.value = savedU;
     }
     this._populateOpeningFilter();
     this.renderAll();
@@ -8651,7 +10065,7 @@ class MyGamesController {
     this.el.openingList.innerHTML = insights.openingReport.slice(0, 12).map((o) => `
       <div class="mg-opening-row">
         <div class="mg-opening-head">
-          <div class="mg-opening-name">${o.color === 'w' ? '⬜' : '⬛'} ${escapeHtml(o.opening)}${o.lowConfidence ? '<span class="mg-badge-low">kam data, bharosa kam</span>' : ''}</div>
+          <div class="mg-opening-name">${o.color === 'w' ? '⬜ As White · ' : '⬛ As Black · '}${escapeHtml(o.opening)}${o.lowConfidence ? '<span class="mg-badge-low">kam data, bharosa kam</span>' : ''}</div>
           <span class="mg-badge-tag">${o.games}g · ${o.wins}W/${o.draws}D/${o.losses}L</span>
         </div>
         <div class="mg-opening-stats">
@@ -8881,7 +10295,7 @@ class MyGamesController {
         fen: this.drillChess.fen(),
         turnColor,
         movable: { color: turnColor, dests: getDestsMap(this.drillChess) },
-        drawable: { autoShapes: [{ orig, dest, brush: 'red' }] }
+        drawable: { autoShapes: [] }
       });
       let srsNote = '';
       if (!this.drillFailedCur) {
@@ -8996,7 +10410,6 @@ const sTheme = document.getElementById('setting-theme');
 const sBoard = document.getElementById('setting-board');
 const sPieces = document.getElementById('setting-pieces');
 const sPerf = document.getElementById('setting-perf');
-const sBestMoveMode = document.getElementById('setting-review-best-move');
 const sSound = document.getElementById('setting-sound');
 
 sApiKey.value = prefs.apiKey;
@@ -9006,7 +10419,6 @@ sTheme.value = prefs.theme;
 sBoard.value = prefs.boardTheme;
 sPieces.value = prefs.pieceSet;
 sPerf.value = prefs.perfMode;
-if (sBestMoveMode) sBestMoveMode.value = prefs.reviewBestMoveMode || 'hidden';
 sSound.checked = prefs.sound;
 
 document.getElementById('btn-toggle-key').addEventListener('click', () => {
@@ -9020,10 +10432,6 @@ sTheme.addEventListener('change', (e) => { prefs = savePrefs({ theme: e.target.v
 sBoard.addEventListener('change', (e) => { prefs = savePrefs({ boardTheme: e.target.value }); applyAppearance(prefs); });
 sPieces.addEventListener('change', (e) => { prefs = savePrefs({ pieceSet: e.target.value }); applyAppearance(prefs); });
 sPerf.addEventListener('change', (e) => { prefs = savePrefs({ perfMode: e.target.value }); engine.setHash(prefs.perfMode === 'normal' ? 32 : 16); });
-sBestMoveMode?.addEventListener('change', (e) => {
-  prefs = savePrefs({ reviewBestMoveMode: e.target.value });
-  if (review.reviewData && review.curPly >= 0) review.jumpTo(review.curPly);
-});
 sSound.addEventListener('change', (e) => { prefs = savePrefs({ sound: e.target.checked }); soundEnabled = e.target.checked; });
 
 document.getElementById('btn-coach-flip')?.addEventListener('click', () => {
@@ -9214,7 +10622,6 @@ window.RookWiseTestHooks = {
   STANDARD_START_FEN,
   COACH_SETUP_EXAMPLES,
   isWeakMoveLabel,
-  isNudgeMoveLabel,
   formatBestMoveHeadline,
   isCoachStrengthWeakened,
   isCustomStartFen,
@@ -9227,6 +10634,23 @@ window.RookWiseTestHooks = {
   engine,
   loadPrefs,
   savePrefs,
+  getSavedReviewUsername,
+  isGenericPlayerName,
+  matchSavedUsernameToPgn,
+  formatIdentityChipText,
+  shouldShowWeakMoveGuidance,
+  needsReviewIdentityChoice,
+  formatMoveDetailActor,
+  resolveLearnFromPref,
+  getEffectiveLearnFrom,
+  shouldShowMoveForLearnFrom,
+  getLearnFromSideFilter,
+  buildValidatedMateLine,
+  detectMissedMate,
+  isMissedMatePly,
+  hasStoredMateLine,
+  filterMissedMates,
+  describePieceMoveHint,
   dbGet,
   dbPut,
   dbGetAll

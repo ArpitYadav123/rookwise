@@ -1,5 +1,5 @@
-// RookWise Service Worker (GPL-3.0) — v26: Master v15 (Review Best-Move Card, Coach Move Explanations & Engine Best, Coach Setup Position)
-const CACHE_NAME = 'rookwise-v26';
+// RookWise Service Worker (GPL-3.0) — v28: Master v17 (Green-Only Best-Move Arrow, Learn-From Selector & Missed-Mate Training)
+const CACHE_NAME = 'rookwise-v28';
 const CORE_ASSETS = [
   './',
   './index.html',
