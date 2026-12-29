@@ -587,7 +587,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
 .explain-box p:last-of-type { margin-bottom: 0; }
 .explain-box ul { margin: 6px 0 8px 18px; padding: 0; }
 .explain-box li { margin-bottom: 4px; }
-.explain-box strong { color: #fff; font-weight: 700; }
+.explain-box strong { color: inherit; font-weight: 700; }
 .explain-meta {
   font-size: var(--text-xs);
   color: var(--text-muted);
@@ -741,7 +741,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
 .story-body p { margin: 0 0 8px 0; }
 .story-body ul { margin: 6px 0 8px 18px; padding: 0; }
 .story-body li { margin-bottom: 5px; }
-.story-body strong { color: #fff; }
+.story-body strong { color: inherit; font-weight: 700; }
 .drill-wrap {
   display: flex;
   flex-direction: column;
@@ -1539,9 +1539,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
   word-break: break-word;
 }
 .rev-learn-btn.is-active {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 .rev-learn-btn:disabled {
   opacity: 0.45;
@@ -1568,17 +1568,93 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
   gap: 6px;
 }
 .rev-km-chip.is-active {
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 .rev-km-chip.has-mates {
-  border-color: #f59e0b;
+  border-color: #d97706;
 }
 .rev-km-chip.has-mates.is-active {
-  background: #d97706;
-  border-color: #d97706;
-  color: #fff;
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+.best-move-card strong,
+.mistake-item strong,
+.feedback-line strong,
+.rev-mate-panel strong,
+.rev-mate-status strong,
+.rev-explore-panel strong {
+  color: inherit;
+  font-weight: 700;
+}
+.rev-pos-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.rev-pos-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1 1 200px;
+}
+.rev-username-update-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  font-size: var(--text-xs);
+}
+.rev-explore-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--info);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.explain-retry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.explain-retry-row .btn {
+  min-height: 44px;
+}
+.explain-auth-warn {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.explain-eval-line {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .rev-mate-panel {
   margin-top: 8px;
@@ -1959,12 +2035,20 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
             <button id="btn-rev-identity-chip" class="rev-identity-chip" type="button" aria-expanded="false"></button>
           </div>
           <div id="rev-active-identity-chooser" class="rev-identity-chooser hidden" role="region" aria-label="Choose or change your side in this review"></div>
+          <div id="rev-username-update-bar" class="rev-username-update-bar hidden" role="region" aria-label="Update saved username"></div>
           <div id="rev-learn-from-bar" class="rev-learn-bar hidden" role="group" aria-label="Learn from moves selector">
             <span class="rev-learn-label">Learn from:</span>
             <div class="rev-learn-seg">
               <button type="button" class="rev-learn-btn is-active" data-learn-from="mine" aria-pressed="true">My moves</button>
               <button type="button" class="rev-learn-btn" data-learn-from="opponent" aria-pressed="false">Opponent's moves</button>
               <button type="button" class="rev-learn-btn" data-learn-from="both" aria-pressed="false">Both</button>
+            </div>
+          </div>
+          <div id="rev-pos-view-bar" class="rev-pos-bar hidden" role="group" aria-label="Board position before or after move">
+            <span class="rev-learn-label">Position:</span>
+            <div class="rev-pos-seg">
+              <button type="button" class="rev-learn-btn is-active" data-pos-view="after" aria-pressed="true">After my move</button>
+              <button type="button" class="rev-learn-btn" data-pos-view="before" aria-pressed="false">Before my move</button>
             </div>
           </div>
 
@@ -1990,6 +2074,23 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
             <button id="btn-rev-arrows" class="btn btn-toggle-on" aria-pressed="true" aria-label="Toggle green best move arrow">↗ Arrows: ON</button>
             <button id="btn-rev-practice" class="btn btn-primary" disabled aria-label="Practice this position">🎯 Practice</button>
             <button id="btn-rev-flip" class="btn" aria-label="Flip board orientation">⇅ Flip Board</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button id="btn-rev-explore" class="btn" style="flex:1;min-height:44px;" disabled aria-label="Explore moves from this position">🧭 Explore from here</button>
+          </div>
+          <div id="rev-explore-panel" class="rev-explore-panel hidden" role="region" aria-label="Explore from here branch board">
+            <div class="rev-mate-head">
+              <span id="rev-explore-title">🧭 Explore from here</span>
+              <span class="status-pill" id="rev-explore-turn">White to move</span>
+            </div>
+            <div id="rev-explore-status" class="rev-mate-status" aria-live="polite">Play any legal move on the board to explore variations.</div>
+            <div id="rev-explore-moves" class="rev-mate-san-list hidden"></div>
+            <div class="rev-mate-actions">
+              <button id="btn-explore-opp" class="btn btn-sm" type="button">🤖 Continue as opponent</button>
+              <button id="btn-explore-why" class="btn btn-sm" type="button">❓ Why?</button>
+              <button id="btn-explore-undo" class="btn btn-sm" type="button">↩ Undo</button>
+              <button id="btn-explore-back" class="btn btn-sm btn-primary" type="button">↩ Back to game</button>
+            </div>
           </div>
           <div id="rev-mate-panel" class="rev-mate-panel hidden" role="region" aria-label="Mate practice and mating line viewer">
             <div class="rev-mate-head">
@@ -2582,9 +2683,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
         <div class="card">
           <div class="card-title">
             <span>App Version &amp; Cache</span>
-            <span class="status-pill" id="app-version-badge">v17</span>
+            <span class="status-pill" id="app-version-badge">v18</span>
           </div>
-          <p class="muted" style="margin-top:0;">RookWise PWA v17 (cache <code>rookwise-v28</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <p class="muted" style="margin-top:0;">RookWise PWA v18 (cache <code>rookwise-v29</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
@@ -2705,7 +2806,8 @@ const DEFAULT_PREFS = {
   reviewMode: 'single',
   reviewUsername: '',
   reviewShowOpponentMoves: false,
-  reviewLearnFrom: ''
+  reviewLearnFrom: '',
+  reviewPositionView: 'after'
 };
 
 function loadPrefs() {
@@ -3925,357 +4027,438 @@ function extractVerifiedFacts(rec) {
   return facts;
 }
 
+const GEMINI_RETRY_CONFIG = {
+  baseDelayMs: 1000,
+  maxJitterMs: 250
+};
+
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return null;
+  const s = String(headerVal).trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return Math.max(0, Math.round(parseFloat(s) * 1000));
+  const dt = Date.parse(s);
+  if (!Number.isNaN(dt)) return Math.max(0, dt - Date.now());
+  return null;
+}
+
+async function callGeminiWithRetry(prompt, prefs, { maxOutputTokens = 320, temperature = 0.25, onStatus = null } = {}) {
+  const apiKey = String(prefs?.apiKey || '').trim();
+  if (!apiKey || navigator.onLine === false) {
+    return { ok: false, authError: false, status: 0, errorMsg: '', attempts: 0, noKeyOrOffline: true };
+  }
+  const primaryModel = String(prefs?.modelName || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+  const fallbackModel = primaryModel === 'gemini-2.5-flash' ? 'gemini-flash-latest' : 'gemini-2.5-flash';
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
+  const authStatuses = new Set([400, 401, 403]);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let attempts = 0;
+  let lastStatus = 0;
+
+  const tryOne = async (model) => {
+    attempts++;
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens, temperature }
+        })
+      }
+    );
+    lastStatus = resp.status;
+    if (resp.ok) {
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (text) return { ok: true, text, modelUsed: model, source: `Gemini (${model})`, attempts };
+      return { ok: false, retryable: false, status: resp.status, empty: true };
+    }
+    if (authStatuses.has(resp.status)) {
+      return { ok: false, authError: true, retryable: false, status: resp.status };
+    }
+    const retryAfterMs = parseRetryAfterMs(resp.headers?.get?.('Retry-After'));
+    return { ok: false, authError: false, retryable: retryableStatuses.has(resp.status), status: resp.status, retryAfterMs };
+  };
+
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await tryOne(primaryModel);
+      if (r.ok) return r;
+      if (r.authError) {
+        return { ok: false, authError: true, status: r.status, errorMsg: 'Check your Gemini API key or model in Settings.', attempts };
+      }
+      if (!r.retryable) {
+        return { ok: false, authError: false, status: r.status, errorMsg: `Gemini HTTP ${r.status}`, attempts };
+      }
+      if (i < 2) {
+        onStatus?.('Gemini is busy, retrying...');
+        const expDelay = GEMINI_RETRY_CONFIG.baseDelayMs * Math.pow(2, i);
+        const jitter = GEMINI_RETRY_CONFIG.maxJitterMs > 0 ? Math.floor(Math.random() * GEMINI_RETRY_CONFIG.maxJitterMs) : 0;
+        const waitMs = (typeof r.retryAfterMs === 'number' && r.retryAfterMs >= 0) ? r.retryAfterMs : (expDelay + jitter);
+        await sleep(waitMs);
+      }
+    } catch {
+      lastStatus = 0;
+      if (i < 2) {
+        onStatus?.('Gemini is busy, retrying...');
+        const expDelay = GEMINI_RETRY_CONFIG.baseDelayMs * Math.pow(2, i);
+        const jitter = GEMINI_RETRY_CONFIG.maxJitterMs > 0 ? Math.floor(Math.random() * GEMINI_RETRY_CONFIG.maxJitterMs) : 0;
+        await sleep(expDelay + jitter);
+      }
+    }
+  }
+
+  // One automatic fallback attempt on fallbackModel
+  try {
+    onStatus?.('Gemini is busy, retrying...');
+    const fb = await tryOne(fallbackModel);
+    if (fb.ok) return fb;
+    if (fb.authError) {
+      return { ok: false, authError: true, status: fb.status, errorMsg: 'Check your Gemini API key or model in Settings.', attempts };
+    }
+  } catch {
+    lastStatus = 0;
+  }
+
+  return { ok: false, authError: false, status: lastStatus, errorMsg: lastStatus ? `Gemini HTTP ${lastStatus}` : 'Network error', attempts };
+}
+
+function renderExplainHtml(res, { retryAttr = 'data-retry-gemini="1"', extraMeta = 'Facts: Stockfish + chess.js' } = {}) {
+  const authBanner = res.authError
+    ? `<div class="explain-auth-warn">⚠ ${escapeHtml(res.errorMsg || 'Check your Gemini API key or model in Settings.')}</div>`
+    : '';
+  const retryBtn = res.isFallback
+    ? `<div class="explain-retry-row"><button type="button" class="btn btn-sm" ${retryAttr}>🔄 Retry with Gemini</button></div>`
+    : '';
+  return `${renderSafeMarkdown(res.text)}${authBanner}${retryBtn}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>${escapeHtml(extraMeta)}</span></div>`;
+}
+
+function describeEvalChangeWords(winBefore, winAfter, lang = 'english') {
+  const loss = Math.max(0, (Number(winBefore) || 50) - (Number(winAfter) || 50));
+  if (lang === 'hinglish') {
+    if (loss >= 20) return 'Isse advantage seedha opponent ke haath mein chala gaya.';
+    if (loss >= 10) return 'Isse tumhari position kaafi kamzor pad gayi.';
+    if (loss >= 5) return 'Isse thoda edge opponent ki taraf khisak gaya.';
+    if ((Number(winAfter) || 50) >= 65) return 'Position abhi bhi tumhare favour mein strong hai.';
+    if ((Number(winAfter) || 50) <= 35) return 'Position abhi bhi mushkil aur opponent ke favour mein hai.';
+    return 'Evaluation lagbhag barabar rahi.';
+  }
+  if (loss >= 20) return 'This swung the advantage decisively to the opponent.';
+  if (loss >= 10) return 'This gave away a clear chunk of your advantage.';
+  if (loss >= 5) return 'This eased the pressure and handed a slight edge back.';
+  if ((Number(winAfter) || 50) >= 65) return 'The position stays clearly in your favour.';
+  if ((Number(winAfter) || 50) <= 35) return 'The position remains difficult for this side.';
+  return 'The evaluation stayed roughly balanced.';
+}
+
+function pickVerifiedReason(f, lang = 'english') {
+  const bm = f?.bestMove;
+  const pm = f?.playedMove;
+  if (!bm) return '';
+  if (lang === 'hinglish') {
+    if (bm.givesMate) return 'seedha checkmate deta hai';
+    if (pm?.hangingFriendly?.length && !(bm.hangingFriendly?.length)) return `${pm.hangingFriendly[0]} ko bachata hai`;
+    if (bm.givesCheck) return 'tempo ke saath check deta hai';
+    if (bm.isCapture) return `${bm.to} par ${bm.capturedPiece} capture karta hai`;
+    if (bm.castling && bm.castling !== 'none') return 'castling karke king ko safe karta hai';
+    if (bm.threats?.length) return bm.threats[0];
+    if (bm.pieceActivity?.length) return bm.pieceActivity[0];
+    if (bm.kingSafety && pm?.kingSafety && bm.kingSafety.pawnShieldCount > pm.kingSafety.pawnShieldCount) return 'king ka pawn shield mazboot rakhta hai';
+    return '';
+  }
+  if (bm.givesMate) return 'it delivers immediate checkmate';
+  if (pm?.hangingFriendly?.length && !(bm.hangingFriendly?.length)) return `it avoids leaving ${pm.hangingFriendly[0]}`;
+  if (bm.givesCheck) return 'it gives check with tempo';
+  if (bm.isCapture) return `it captures the ${bm.capturedPiece} on ${bm.to}`;
+  if (bm.castling && bm.castling !== 'none') return `it castles ${bm.castling} to keep the king safe`;
+  if (bm.threats?.length) return `it creates a threat (${bm.threats[0]})`;
+  if (bm.pieceActivity?.length) return `it improves piece activity (${bm.pieceActivity[0]})`;
+  if (bm.kingSafety && pm?.kingSafety && bm.kingSafety.pawnShieldCount > pm.kingSafety.pawnShieldCount) return 'it keeps a safer king pawn shield';
+  return '';
+}
+
+function describePlayedAction(pm, lang = 'english') {
+  if (!pm) return '';
+  if (lang === 'hinglish') {
+    if (pm.givesMate) return 'seedha checkmate kar deta hai';
+    if (pm.isCapture) return `${pm.to} par ${pm.capturedPiece} capture karta hai`;
+    if (pm.castling && pm.castling !== 'none') return `${pm.castling} castling karke king safe karta hai`;
+    if (pm.givesCheck) return 'opponent king ko check deta hai';
+    if (pm.hangingFriendly?.length) return `${pm.hangingFriendly[0]} ko khatre mein chhod deta hai`;
+    if (pm.pieceActivity?.length) return pm.pieceActivity[0];
+    return `${pm.piece} ko ${pm.from} se ${pm.to} par le jata hai`;
+  }
+  if (pm.givesMate) return 'delivers checkmate';
+  if (pm.isCapture) return `captures the ${pm.capturedPiece} on ${pm.to}`;
+  if (pm.castling && pm.castling !== 'none') return `castles ${pm.castling} for king safety`;
+  if (pm.givesCheck) return 'gives check';
+  if (pm.hangingFriendly?.length) return `leaves ${pm.hangingFriendly[0]}`;
+  if (pm.pieceActivity?.length) return pm.pieceActivity[0];
+  return `moves the ${pm.piece} from ${pm.from} to ${pm.to}`;
+}
+
 function buildFallbackExplanation(f, lang, perspective = 'neutral') {
   if (!f || !f.playedMove) return lang === 'hinglish' ? 'Is move ke verified facts available nahi hain.' : 'Verified facts are unavailable for this move.';
   const pm = f.playedMove;
   const bm = f.bestMove || null;
   const isWeak = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(f.label);
-  const oppSide = f.side === 'White' ? 'Black' : 'White';
-  const isUser = perspective === 'user';
+  const playedAct = describePlayedAction(pm, lang);
+  const reason = pickVerifiedReason(f, lang);
+  const evalWords = describeEvalChangeWords(f.winBefore, f.winAfter, lang);
+  const evalLine = `\n\nEval: ${f.evalBefore} -> ${f.evalAfter}`;
 
   if (lang === 'hinglish') {
-    const sents = [];
-    if (pm.givesMate) {
-      sents.push(`**${pm.san}** seedha checkmate kar deta hai (${f.side} ki jeet pakki).`);
-      return sents.join(' ');
-    }
+    if (pm.givesMate) return `**${pm.san}** seedha checkmate kar deta hai.${evalLine}`;
     if (!isWeak) {
-      const gains = [];
-      if (pm.isCapture) gains.push(`${pm.to} par ${pm.capturedPiece} capture kiya`);
-      if (pm.castling !== 'none') gains.push(`${pm.castling} castling karke king safe kiya`);
-      if (pm.givesCheck) gains.push(`${oppSide} king ko check diya`);
-      if (pm.promotion) gains.push(`pawn ko ${pm.promotion} promote kiya`);
-      if (pm.pieceActivity?.length) gains.push(pm.pieceActivity[0]);
-      if (pm.openedFiles?.length) gains.push(`${pm.openedFiles[0]} kholi`);
-      if (pm.threats?.length) gains.push(pm.threats[0]);
-      const gainStr = gains.length ? gains.slice(0, 2).join(' aur ') : `${pm.piece} ko ${pm.from} se ${pm.to} par rakha`;
-      sents.push(`**${pm.san}** (${f.label}, ${f.phase}) ne ${gainStr}.`);
-      sents.push(`Evaluation ${f.evalBefore} se ${f.evalAfter} par rahi (Win% ${f.winBefore}% → ${f.winAfter}%).`);
-      if (pm.attacksCreated?.length) sents.push(`Ab ${pm.to} wala ${pm.piece} opponent ke ${pm.attacksCreated.slice(0, 2).join(' aur ')} par attack kar raha hai.`);
-      if (f.opponentBestReply) sents.push(`${oppSide} ka sabse acha jawab **${f.opponentBestReply}** hai${f.refutationLineSan?.length > 1 ? ` (${f.refutationLineSan.join(' ')})` : ''}.`);
-      return sents.join(' ');
+      const s1 = `**${pm.san}** ek acchi chaal hai jo ${playedAct}.`;
+      const s2 = f.opponentBestReply ? `Opponent ka sabse strong jawab **${f.opponentBestReply}** hai.` : evalWords;
+      return `${s1} ${s2}${evalLine}`;
     }
-
-    // Weak move in Hinglish: (a) what happened & dropped, (b) best move & why, (c) punish line, (d) takeaway
-    const issues = [];
-    if (pm.hangingFriendly?.length) issues.push(`${pm.hangingFriendly[0]} undefended/khatre mein chhod diya`);
-    if (pm.kingSafetyChanges?.length) issues.push(pm.kingSafetyChanges[0]);
-    if (pm.pawnStructureChanges?.length) issues.push(pm.pawnStructureChanges[0]);
-    if (pm.blockedLines?.length) issues.push(pm.blockedLines[0]);
-    const issueStr = issues.length ? ` aur ${issues.slice(0, 2).join(', ')}` : '';
-    sents.push(`**${pm.san}** ek **${f.label}** tha (${f.phase} mein Win% ${f.winBefore}% se ${f.winAfter}% gir gaya, eval ${f.evalBefore} → ${f.evalAfter})${issueStr}.`);
-    if (bm) {
-      const reasons = (f.whyBestIsBetter || []).slice(0, 2).join('; ');
-      sents.push(`Behtar chaal **${bm.san}** thi${reasons ? ` kyunki yeh ${reasons}` : ''}${f.bestLineSan?.length > 1 ? ` (engine line: ${f.bestLineSan.join(' ')})` : ''}.`);
-    }
-    if (f.refutationLineSan?.length) {
-      sents.push(`${oppSide} is galti ko **${f.refutationLineSan[0]}** se punish kar sakta hai (line: ${f.refutationLineSan.join(' ')}).`);
-    }
-    const lesson = pm.hangingFriendly?.length
-      ? (isUser
-          ? 'Seekh: Chaal chalne se pehle check karo ki tumhara koi piece undefended ya kam value wale piece ke attack mein to nahi aa raha.'
-          : `Seekh: Chaal chalne se pehle check karna chahiye ki ${f.side} ka koi piece undefended ya kam value wale piece ke attack mein to nahi aa raha.`)
-      : (pm.kingSafety?.exposed ? 'Seekh: King ke aage ka pawn shield aur open files hamesha surakshit rakhne chahiye.' : 'Seekh: Har tactical position mein pehle Checks, Captures aur best reply scan karna chahiye.');
-    sents.push(lesson);
-    return sents.join(' ');
+    const s1 = `**${pm.san}** ek **${f.label}** tha jo ${playedAct}.`;
+    const s2 = bm
+      ? (reason ? `Behtar chaal **${bm.san}** thi kyunki yeh ${reason}.` : `Behtar chaal **${bm.san}** thi, halanki yahan koi ek obvious tactical reason verified facts mein nahi dikhta.`)
+      : 'Yahan koi alag verified best move store nahi hai.';
+    return `${s1} ${s2} ${evalWords}${evalLine}`;
   }
 
-  // English fallback
-  const sents = [];
-  if (pm.givesMate) {
-    sents.push(`**${pm.san}** delivers immediate checkmate, ending the game for ${f.side}.`);
-    return sents.join(' ');
-  }
+  if (pm.givesMate) return `**${pm.san}** delivers immediate checkmate.${evalLine}`;
   if (!isWeak) {
-    const gains = [];
-    if (pm.isCapture) gains.push(`captures the ${pm.capturedPiece} on ${pm.to}`);
-    if (pm.castling !== 'none') gains.push(`castles ${pm.castling} to shelter the king`);
-    if (pm.givesCheck) gains.push(`gives check to ${oppSide}'s king`);
-    if (pm.promotion) gains.push(`promotes to a ${pm.promotion}`);
-    if (pm.pieceActivity?.length) gains.push(pm.pieceActivity[0]);
-    if (pm.openedFiles?.length) gains.push(`opens the ${pm.openedFiles[0]}`);
-    if (pm.threats?.length) gains.push(pm.threats[0]);
-    const gainStr = gains.length ? gains.slice(0, 2).join(' and ') : `moves the ${pm.piece} from ${pm.from} to ${pm.to}`;
-    sents.push(`**${pm.san}** (**${f.label}** in the ${f.phase}) ${gainStr}.`);
-    sents.push(`The evaluation stays at ${f.evalAfter} (Win% ${f.winBefore}% → ${f.winAfter}%).`);
-    if (pm.attacksCreated?.length) sents.push(`From ${pm.to}, the ${pm.piece} puts direct pressure on ${oppSide}'s ${pm.attacksCreated.slice(0, 2).join(' and ')}.`);
-    if (f.opponentBestReply) sents.push(`${oppSide}'s strongest reply is **${f.opponentBestReply}**${f.refutationLineSan?.length > 1 ? ` (${f.refutationLineSan.join(' ')})` : ''}.`);
-    return sents.join(' ');
+    const s1 = `**${pm.san}** is a solid move that ${playedAct}.`;
+    const s2 = f.opponentBestReply ? `The opponent's strongest reply is **${f.opponentBestReply}**.` : evalWords;
+    return `${s1} ${s2}${evalLine}`;
   }
-
-  const issues = [];
-  if (pm.hangingFriendly?.length) issues.push(`leaving the ${pm.hangingFriendly[0]}`);
-  if (pm.kingSafetyChanges?.length) issues.push(pm.kingSafetyChanges[0]);
-  if (pm.pawnStructureChanges?.length) issues.push(pm.pawnStructureChanges[0]);
-  if (pm.blockedLines?.length) issues.push(pm.blockedLines[0]);
-  const issueStr = issues.length ? `, ${issues.slice(0, 2).join(' and ')}` : '';
-  sents.push(`**${pm.san}** is a **${f.label}** in the ${f.phase}, dropping ${f.side}'s win chance from ${f.winBefore}% to ${f.winAfter}% (eval ${f.evalBefore} → ${f.evalAfter})${issueStr}.`);
-  if (bm) {
-    const reasons = (f.whyBestIsBetter || []).slice(0, 2).join('; ');
-    sents.push(`The stronger choice was **${bm.san}**${reasons ? ` because it ${reasons}` : ''}${f.bestLineSan?.length > 1 ? ` (engine line: ${f.bestLineSan.join(' ')})` : ''}.`);
-  }
-  if (f.refutationLineSan?.length) {
-    sents.push(`${oppSide} punishes this with **${f.refutationLineSan[0]}** (${f.refutationLineSan.join(' ')}).`);
-  }
-  const lesson = pm.hangingFriendly?.length
-    ? 'Takeaway: Before releasing a piece, verify every friendly piece stays defended against lower-value attackers.'
-    : (pm.kingSafety?.exposed
-        ? (isUser ? 'Takeaway: Protect your king pawn shield and watch open files near your king.' : `Takeaway: Protect ${f.side}'s king pawn shield and watch open files near the king.`)
-        : (isUser ? 'Takeaway: Scan forcing checks, captures, and your opponent\'s strongest reply before committing.' : `Takeaway: Scan forcing checks, captures, and ${oppSide}'s strongest reply before committing.`));
-  sents.push(lesson);
-  return sents.join(' ');
+  const s1 = `**${pm.san}** was a **${f.label}** that ${playedAct}.`;
+  const s2 = bm
+    ? (reason ? `**${bm.san}** was stronger because ${reason}.` : `**${bm.san}** was stronger, though no single concrete tactical reason stands out in the verified facts.`)
+    : 'No separate stronger move was verified for this position.';
+  return `${s1} ${s2} ${evalWords}${evalLine}`;
 }
 
-async function getMoveExplanation(rec, prefs, perspective = 'neutral') {
+async function getMoveExplanation(rec, prefs, perspective = 'neutral', { forceRegen = false, onStatus = null } = {}) {
   const facts = extractVerifiedFacts(rec);
   const lang = prefs.explainLang || 'english';
   const perspKey = perspective === 'user' ? 'u' : (perspective === 'opponent' ? 'o' : 'n');
-  const cacheKey = `v14|${rec.fenBefore}|${rec.uci}|${lang}|${perspKey}`;
-  const cached = (await dbGet('explanations', cacheKey)) || (perspective === 'neutral' ? await dbGet('explanations', `v12|${rec.fenBefore}|${rec.uci}|${lang}`) : null);
-  if (cached) return { text: cached.text, source: cached.source + ' (cached)', facts };
-
-  const fallback = buildFallbackExplanation(facts, lang, perspective);
-  if (!prefs.apiKey || !navigator.onLine) {
-    return { text: fallback, source: 'Engine Fact Fallback (no API key or offline)', facts };
+  const cacheKey = `v18|${rec.fenBefore}|${rec.uci}|${lang}|${perspKey}`;
+  if (!forceRegen) {
+    const cached = await dbGet('explanations', cacheKey);
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: cached.source + ' (cached)', facts, isFallback: false };
+    }
   }
 
-  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
+  const fallback = buildFallbackExplanation(facts, lang, perspective);
   const langRule = lang === 'hinglish'
-    ? 'Write in crisp, practical Hinglish (Hindi in Latin script). Never use vague phrases like "thoda weak", "fayda kam", or "theek tha".'
-    : 'Write in crisp, practical English. Never use vague phrases like "slightly weak", "less effective", or "maintains the position".';
-
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms (fork, pin, check, king safety, blunder).'
+    : 'Write in friendly, plain English.';
   const perspRule = perspective === 'user'
-    ? 'This move was played by the user (you may address the mover as "you").'
+    ? 'This move was played by the user (address them as "you").'
     : (perspective === 'opponent'
-        ? 'This move was played by the user\'s opponent — do NOT say "you played"; refer to them as "Opponent" or by color (White/Black).'
-        : 'Player perspective is unknown — use neutral third-person wording (refer to White or Black, never "you played").');
-  const prompt = `You are a concrete chess coach. Explain the move using ONLY the verified JSON facts below.
+        ? 'This move was played by the opponent (refer to them as "Opponent" or White/Black, never "you played").'
+        : 'Player perspective is unknown (refer to White or Black, never "you played").');
+
+  const prompt = `You are a friendly chess coach helping a ~1000-rated blitz player.
 PERSPECTIVE: ${perspRule}
-HARD RULES:
-1. Do NOT calculate chess yourself.
-2. NEVER mention any chess move (SAN) that is NOT explicitly present in the JSON facts below. Do NOT invent alternative moves or variations.
-3. NEVER use vague filler phrases ("thoda weak", "fayda kam", "slightly weak", "could be better", "solid position"). Give concrete reasons directly from the facts.
-4. If the move is Best/Great/Brilliant/Excellent/Book/Good: state concretely what the played move achieved (piece activity, capture, king safety, lines/files, threats, eval/Win%).
-5. If the move is Inaccuracy/Mistake/Miss/Blunder: cover (a) what was played and what it gave up or left exposed, (b) what the better move was and why it beats the played move, (c) the opponent's punishment line from refutationLineSan, and (d) one short concrete takeaway.
-6. Write 3-5 sentences total. ${langRule}
+RULES:
+1. Write 3-4 short sentences total.
+2. Start with a plain verdict first (e.g. "${facts?.playedMove?.san || 'This move'} was a mistake because..."), then name the better move and its concrete reason, then give one short tip to remember.
+3. Use ONLY the supplied VERIFIED FACTS JSON below. NEVER invent lines, tactics, or moves not in the JSON.
+4. Include at most ONE number in your entire reply.
+5. ${langRule}
 
 VERIFIED FACTS JSON:
 ${JSON.stringify(facts)}`;
 
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 320, temperature: 0.25 }
-        })
-      }
-    );
-    if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified engine fallback.)', source: 'Fallback (429)', facts };
-    }
-    if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified engine fallback.)`, source: `Fallback (HTTP ${resp.status})`, facts };
-    }
-    const data = await resp.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', facts };
-
-    await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})`, facts };
-  } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified engine fallback.)', source: 'Fallback (network)', facts };
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 320, temperature: 0.25, onStatus });
+  if (gem.ok) {
+    await dbPut('explanations', { id: cacheKey, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, facts, isFallback: false, attempts: gem.attempts };
   }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    facts,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
 }
 
 function buildFallbackBestMoveExplanation(f, lang, perspective = 'neutral') {
   if (!f || !f.playedMove) {
-    return lang === 'hinglish'
-      ? 'Is move ke verified engine facts available nahi hain.'
-      : 'Verified engine facts are unavailable for this move.';
+    return lang === 'hinglish' ? 'Is move ke verified facts available nahi hain.' : 'Verified facts are unavailable for this move.';
   }
   const pm = f.playedMove;
   const bm = f.bestMove || null;
-  if (!bm) {
-    return buildFallbackExplanation(f, lang, perspective);
-  }
-  const oppSide = f.side === 'White' ? 'Black' : 'White';
-  const reasons = (f.whyBestIsBetter || []).slice(0, 3);
+  if (!bm) return buildFallbackExplanation(f, lang, perspective);
+  const reason = pickVerifiedReason(f, lang);
+  const evalWords = describeEvalChangeWords(f.winBefore, f.winAfter, lang);
+  const evalLine = `\n\nEval: ${f.evalBefore} -> ${f.evalAfter}`;
+
   if (lang === 'hinglish') {
-    const sents = [];
-    sents.push(`**${bm.san}** yahan **${pm.san}** (${f.label}) se behtar chaal thi${reasons.length ? ` kyunki yeh ${reasons.join('; ')}` : ''}.`);
-    if (pm.hangingFriendly?.length) {
-      sents.push(`Kheli gayi chaal **${pm.san}** ne ${pm.hangingFriendly[0]} khatre mein chhod diya tha.`);
-    } else if (f.winLoss >= 1) {
-      sents.push(`**${pm.san}** se Win% ${f.winBefore}% se ${f.winAfter}% gir gaya (eval ${f.evalBefore} → ${f.evalAfter}).`);
-    }
-    if (f.bestLineSan?.length > 1) {
-      sents.push(`Engine ki best line: **${f.bestLineSan.join(' ')}**.`);
-    }
-    if (f.refutationLineSan?.length) {
-      sents.push(`Jabki **${pm.san}** ke baad ${oppSide} **${f.refutationLineSan[0]}** se punish kar sakta hai.`);
-    }
-    return sents.join(' ');
+    const s1 = `**${bm.san}** yahan **${pm.san}** se behtar tha${reason ? ` kyunki yeh ${reason}` : ' — koi ek alag tactic verified facts mein nahi hai, par yeh position zyada safe rakhta hai'}.`;
+    const s2 = f.refutationLineSan?.length
+      ? `**${pm.san}** ke baad opponent **${f.refutationLineSan[0]}** se pressure bana sakta tha.`
+      : evalWords;
+    return `${s1} ${s2}${evalLine}`;
   }
-  const sents = [];
-  sents.push(`**${bm.san}** beats **${pm.san}** (${f.label}) here${reasons.length ? ` because it ${reasons.join('; ')}` : ''}.`);
-  if (pm.hangingFriendly?.length) {
-    sents.push(`By contrast, **${pm.san}** left ${pm.hangingFriendly[0]}.`);
-  } else if (f.winLoss >= 1) {
-    sents.push(`**${pm.san}** dropped ${f.side}'s win chance from ${f.winBefore}% to ${f.winAfter}% (eval ${f.evalBefore} → ${f.evalAfter}).`);
-  }
-  if (f.bestLineSan?.length > 1) {
-    sents.push(`Verified best continuation: **${f.bestLineSan.join(' ')}**.`);
-  }
-  if (f.refutationLineSan?.length) {
-    sents.push(`After **${pm.san}**, ${oppSide} punishes with **${f.refutationLineSan[0]}** (${f.refutationLineSan.join(' ')}).`);
-  }
-  return sents.join(' ');
+  const s1 = `**${bm.san}** was better than **${pm.san}** here${reason ? ` because ${reason}` : ', though no single tactical reason is isolated in the verified facts'}.`;
+  const s2 = f.refutationLineSan?.length
+    ? `After **${pm.san}**, the opponent could respond with **${f.refutationLineSan[0]}**.`
+    : evalWords;
+  return `${s1} ${s2}${evalLine}`;
 }
 
-async function getBestMoveExplanation(rec, prefs, perspective = 'neutral') {
+async function getBestMoveExplanation(rec, prefs, perspective = 'neutral', { forceRegen = false, onStatus = null } = {}) {
   const facts = extractVerifiedFacts(rec);
   const lang = prefs.explainLang || 'english';
   const perspKey = perspective === 'user' ? 'u' : (perspective === 'opponent' ? 'o' : 'n');
-  const cacheKey = `v15|best|${rec.fenBefore}|${rec.uci}|${rec.bestUci || ''}|${lang}|${perspKey}`;
-  const cached = await dbGet('explanations', cacheKey);
-  if (cached) return { text: cached.text, source: cached.source + ' (cached)', facts };
-
-  const fallback = buildFallbackBestMoveExplanation(facts, lang, perspective);
-  if (!prefs.apiKey || !navigator.onLine) {
-    return { text: fallback, source: 'Engine Fact Fallback (no API key or offline)', facts };
+  const cacheKey = `v18|best|${rec.fenBefore}|${rec.uci}|${rec.bestUci || ''}|${lang}|${perspKey}`;
+  if (!forceRegen) {
+    const cached = await dbGet('explanations', cacheKey);
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: cached.source + ' (cached)', facts, isFallback: false };
+    }
   }
 
-  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
+  const fallback = buildFallbackBestMoveExplanation(facts, lang, perspective);
   const langRule = lang === 'hinglish'
-    ? 'Write in crisp, practical Hinglish (Hindi in Latin script). Never use vague phrases.'
-    : 'Write in crisp, practical English. Never use vague phrases.';
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms.'
+    : 'Write in friendly, plain English.';
   const perspRule = perspective === 'user'
-    ? 'The played move was by the user (you may address them as "you").'
+    ? 'The played move was by the user (address them as "you").'
     : (perspective === 'opponent'
-        ? 'The played move was by the user\'s opponent — do NOT say "you played"; refer to them as "Opponent" or by color (White/Black).'
-        : 'Player perspective is unknown — use neutral third-person wording (White/Black, never "you played").');
+        ? 'The played move was by the opponent (refer to them as "Opponent" or White/Black, never "you played").'
+        : 'Player perspective is unknown (refer to White or Black, never "you played").');
 
-  const prompt = `You are a concrete chess coach. Explain WHY the engine's best move is better than the played move using ONLY the verified JSON facts below.
+  const prompt = `You are a friendly chess coach helping a ~1000-rated blitz player understand why the engine's best move is better.
 PERSPECTIVE: ${perspRule}
-HARD RULES:
-1. Do NOT calculate chess yourself.
-2. NEVER mention any chess move (SAN) that is NOT explicitly present in the JSON facts below.
-3. Focus specifically on why bestMove.san outperforms playedMove.san using whyBestIsBetter, bestLineSan, and refutationLineSan.
-4. Write 2-4 crisp sentences. ${langRule}
+RULES:
+1. Write 3-4 short sentences: plain verdict first, then why bestMove.san beats playedMove.san, then one short tip to remember.
+2. Use ONLY the supplied VERIFIED FACTS JSON below. NEVER invent lines or tactics not in the JSON.
+3. Include at most ONE number in your reply.
+4. ${langRule}
 
 VERIFIED FACTS JSON:
 ${JSON.stringify(facts)}`;
 
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 280, temperature: 0.25 }
-        })
-      }
-    );
-    if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified engine fallback.)', source: 'Fallback (429)', facts };
-    }
-    if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified engine fallback.)`, source: `Fallback (HTTP ${resp.status})`, facts };
-    }
-    const data = await resp.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', facts };
-
-    await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})`, facts };
-  } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified engine fallback.)', source: 'Fallback (network)', facts };
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 280, temperature: 0.25, onStatus });
+  if (gem.ok) {
+    await dbPut('explanations', { id: cacheKey, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, facts, isFallback: false, attempts: gem.attempts };
   }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    facts,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
 }
 
 function buildFallbackCoachMoveExplanation(f, lang, { coachWeakened = false, coachElo = 2200 } = {}) {
   if (!f || !f.playedMove) {
-    return lang === 'hinglish'
-      ? 'Coach ki is chaal ke verified engine facts available nahi hain.'
-      : 'Verified engine facts are unavailable for this coach move.';
+    return lang === 'hinglish' ? 'Coach ki is chaal ke verified facts available nahi hain.' : 'Verified facts are unavailable for this coach move.';
   }
   const base = buildFallbackExplanation(f, lang, 'opponent');
   if (!coachWeakened) return base;
   const bmSan = f.bestMove?.san || null;
   if (lang === 'hinglish') {
-    const note = `Note (${coachElo} Elo): the coach is set to a weaker level, so this move may not be the engine's best.${bmSan ? ` Engine facts ke hisaab se behtar chaal **${bmSan}** thi.` : ''}`;
+    const note = `Note (${coachElo} Elo): coach kam strength par set hai, isliye yeh engine ki best chaal nahi bhi ho sakti.${bmSan ? ` Engine ke hisaab se **${bmSan}** stronger tha.` : ''}`;
     return `${note} ${base}`;
   }
   const note = `Note (${coachElo} Elo): the coach is set to a weaker level, so this move may not be the engine's best.${bmSan ? ` Engine facts show **${bmSan}** was stronger here.` : ''}`;
   return `${note} ${base}`;
 }
 
-async function getCoachMoveExplanation(rec, prefs, { coachWeakened = false, coachElo = 2200 } = {}) {
+async function getCoachMoveExplanation(rec, prefs, { coachWeakened = false, coachElo = 2200, forceRegen = false, onStatus = null } = {}) {
   const facts = extractVerifiedFacts(rec);
   const lang = prefs.explainLang || 'english';
   const weakKey = coachWeakened ? `w${coachElo}` : 'full';
-  const cacheKey = `v15|coach|${rec.fenBefore}|${rec.uci}|${lang}|${weakKey}`;
-  const cached = await dbGet('explanations', cacheKey);
-  if (cached) return { text: cached.text, source: cached.source + ' (cached)', facts };
-
-  const fallback = buildFallbackCoachMoveExplanation(facts, lang, { coachWeakened, coachElo });
-  if (!prefs.apiKey || !navigator.onLine) {
-    return { text: fallback, source: 'Engine Fact Fallback (no API key or offline)', facts };
+  const cacheKey = `v18|coach|${rec.fenBefore}|${rec.uci}|${lang}|${weakKey}`;
+  if (!forceRegen) {
+    const cached = await dbGet('explanations', cacheKey);
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: cached.source + ' (cached)', facts, isFallback: false };
+    }
   }
 
-  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
+  const fallback = buildFallbackCoachMoveExplanation(facts, lang, { coachWeakened, coachElo });
   const langRule = lang === 'hinglish'
-    ? 'Write in crisp, practical Hinglish (Hindi in Latin script). Never use vague phrases.'
-    : 'Write in crisp, practical English. Never use vague phrases.';
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms.'
+    : 'Write in friendly, plain English.';
   const weakRule = coachWeakened
-    ? `IMPORTANT: The coach was deliberately weakened (set to ${coachElo} Elo via UCI_Elo / Skill Level). You MUST honestly state: "the coach is set to a weaker level, so this move may not be the engine's best". If bestMove.san is present in the JSON facts, state it as a fact.`
+    ? `IMPORTANT: The coach was weakened (${coachElo} Elo), so state honestly that the coach is set to a weaker level and this may not be the engine's best.`
     : 'The coach played at full strength.';
 
-  const prompt = `You are a concrete chess coach explaining WHY the coach (opponent) played this move, using ONLY the verified JSON facts below.
-PERSPECTIVE: This move was played by the coach (refer to them as "the coach" or by color White/Black, never "you played").
+  const prompt = `You are a friendly chess coach explaining why the coach (opponent) played this move to a ~1000-rated blitz player.
 ${weakRule}
-HARD RULES:
-1. Do NOT calculate chess yourself.
-2. NEVER mention any chess move (SAN) that is NOT explicitly present in the JSON facts below.
-3. State concretely what the coach's move does from the facts (captures, checks, piece activity, threats, king safety, eval/Win%).
-4. Write 3-5 sentences total. ${langRule}
+RULES:
+1. Write 3-4 short sentences: plain verdict first, what the coach's move does, and one practical tip to remember.
+2. Use ONLY the supplied VERIFIED FACTS JSON below. NEVER invent moves or tactics.
+3. Include at most ONE number in your reply.
+4. ${langRule}
 
 VERIFIED FACTS JSON:
 ${JSON.stringify(facts)}`;
 
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 320, temperature: 0.25 }
-        })
-      }
-    );
-    if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified engine fallback.)', source: 'Fallback (429)', facts };
-    }
-    if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified engine fallback.)`, source: `Fallback (HTTP ${resp.status})`, facts };
-    }
-    const data = await resp.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', facts };
-
-    await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})`, facts };
-  } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified engine fallback.)', source: 'Fallback (network)', facts };
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 320, temperature: 0.25, onStatus });
+  if (gem.ok) {
+    await dbPut('explanations', { id: cacheKey, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, facts, isFallback: false, attempts: gem.attempts };
   }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    facts,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
+}
+
+async function getExploreMoveExplanation(rec, prefs, { forceRegen = false, onStatus = null } = {}) {
+  const facts = extractVerifiedFacts(rec);
+  const lang = prefs.explainLang || 'english';
+  const cacheKey = `v18|explore|${rec.fenBefore}|${rec.uci}|${lang}`;
+  if (!forceRegen) {
+    const cached = await dbGet('explanations', cacheKey);
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: cached.source + ' (cached)', facts, isFallback: false };
+    }
+  }
+  const fallback = buildFallbackExplanation(facts, lang, 'neutral');
+  const langRule = lang === 'hinglish'
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms.'
+    : 'Write in friendly, plain English.';
+  const prompt = `You are a friendly chess coach explaining a move in an exploration branch to a ~1000-rated blitz player.
+RULES:
+1. Write 3-4 short sentences: plain verdict first, then the better move if any, then one tip to remember.
+2. Use ONLY the supplied VERIFIED FACTS JSON below. NEVER invent moves or tactics.
+3. Include at most ONE number in your reply.
+4. ${langRule}
+
+VERIFIED FACTS JSON:
+${JSON.stringify(facts)}`;
+
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 300, temperature: 0.25, onStatus });
+  if (gem.ok) {
+    await dbPut('explanations', { id: cacheKey, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, facts, isFallback: false, attempts: gem.attempts };
+  }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    facts,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
 }
 
 function computeReviewStats(reviewData) {
@@ -4370,124 +4553,83 @@ function buildFallbackGameStory(storyFacts, lang) {
     const uSide = uc === 'w' ? 'White' : 'Black';
     const oppName = storyFacts.opponentName || (uc === 'w' ? 'Black' : 'White');
     if (lang === 'hinglish') {
-      const p1 = `**Aapki Opening (${uSide}):** Aapne opening mein ${uOp !== null ? uOp + '%' : '--'} accuracy rakhi (opponent ${oppName}: ${oOp !== null ? oOp + '%' : '--'}), aur poori game mein aapki overall accuracy ${uAcc}% rahi (opponent: ${oAcc}%).`;
+      const p1 = `**Aapki Opening (${uSide}):** Aapne opening mein ${uOp !== null ? uOp + '%' : '--'} accuracy rakhi (opponent ${oppName}: ${oOp !== null ? oOp + '%' : '--'}), aur poori game mein aapki overall accuracy ${uAcc}% rahi.`;
       const p2 = top
-        ? `**Aapki sabse badi galti:** Aapka turning point **${top.moveNumber} ${top.playedSan}** (${top.label}, -${top.winLoss}% win chance) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}. Aapki kul major galtiyan (Mistake/Miss/Blunder): ${uErr}${hangCount ? `, jinmein ${hangCount} baar piece hanging chhuta` : ''}.`
-        : `**Aapki sabse badi galti:** Aapne ${uSide} se clean game khela aur koi bada tactical blunder nahi hua (aapki errors: ${uErr}).`;
-      const b1 = top && top.bestSan
-        ? `- Apne turning point **${top.moveNumber} ${top.playedSan}** ki jagah **${top.bestSan}** khelne ki practice karo.`
-        : `- Opening phase mein development aur king safety maintain rakho.`;
-      const b2 = hangCount > 0
-        ? `- Har move se pehle blunder-check karo taaki aapka koi piece undefended na chhute (${hangCount} key moments mein piece khatre mein aaya).`
-        : `- Critical middlegame positions mein opponent ke forcing replies aur checks pehle scan karo.`;
-      const b3 = `- "Learn from Your Mistakes" drill chala kar apni Mistake/Miss/Blunder positions ko repeat karo.`;
+        ? `**Aapki sabse badi galti:** Turning point **${top.moveNumber} ${top.playedSan}** (${top.label}) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}. Aapki kul major galtiyan: ${uErr}.`
+        : `**Aapki sabse badi galti:** Aapne ${uSide} se clean game khela aur koi bada blunder nahi hua.`;
+      const b1 = top && top.bestSan ? `- **${top.moveNumber} ${top.playedSan}** ki jagah **${top.bestSan}** khelne ki practice karo.` : `- Opening mein development aur king safety maintain rakho.`;
+      const b2 = hangCount > 0 ? `- Har move se pehle blunder-check karo taaki koi piece undefended na chhute.` : `- Critical positions mein opponent ke checks aur captures pehle scan karo.`;
+      const b3 = `- "Learn from Your Mistakes" drill chala kar apni mistakes repeat karo.`;
       return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
     }
     const p1 = `**Your opening (${uSide}):** You scored ${uOp !== null ? uOp + '%' : '--'} in the opening (vs ${oppName}'s ${oOp !== null ? oOp + '%' : '--'}), finishing at ${uAcc}% overall accuracy against ${oAcc}%.`;
     const p2 = top
-      ? `**Your biggest mistake pattern:** Your decisive swing came when you played **${top.moveNumber} ${top.playedSan}** (${top.label}, -${top.winLoss}% win chance)${top.bestSan ? `, where **${top.bestSan}** kept your position on track` : ''}. You had ${uErr} Mistake/Miss/Blunder move${uErr === 1 ? '' : 's'}${hangCount ? `, with ${hangCount} key moment${hangCount === 1 ? '' : 's'} leaving a piece hanging` : ''}.`
-      : `**Your biggest mistake pattern:** You played cleanly as ${uSide} with no major win-chance collapse (${uErr} Mistake/Miss/Blunder move${uErr === 1 ? '' : 's'}).`;
-    const b1 = top && top.bestSan
-      ? `- Revisit **${top.moveNumber} ${top.playedSan}** and drill the stronger **${top.bestSan}** continuation.`
-      : `- Keep prioritizing quick minor-piece development and early king safety in the opening.`;
-    const b2 = hangCount > 0
-      ? `- Run a quick hanging-piece check before every move (${hangCount} of your key moments left a piece vulnerable).`
-      : `- Calculate your opponent's most forcing check or capture before committing in sharp phases.`;
-    const b3 = `- Use "Learn from Your Mistakes" below to drill your Mistake, Miss, and Blunder positions into Leitner SRS.`;
+      ? `**Your biggest mistake pattern:** Your decisive swing came on **${top.moveNumber} ${top.playedSan}** (${top.label})${top.bestSan ? `, where **${top.bestSan}** kept your position on track` : ''}. You had ${uErr} Mistake/Miss/Blunder move${uErr === 1 ? '' : 's'}.`
+      : `**Your biggest mistake pattern:** You played cleanly as ${uSide} with no major collapse.`;
+    const b1 = top && top.bestSan ? `- Revisit **${top.moveNumber} ${top.playedSan}** and practice **${top.bestSan}**.` : `- Keep prioritizing quick piece development and early king safety.`;
+    const b2 = hangCount > 0 ? `- Run a quick hanging-piece check before every move.` : `- Scan your opponent's checks and captures before committing.`;
+    const b3 = `- Use "Learn from Your Mistakes" below to drill these positions into Leitner SRS.`;
     return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
   }
 
   if (lang === 'hinglish') {
     const p1 = `**Opening ka haal:** ${storyFacts.white} (${wOp !== null ? wOp + '%' : '--'}) aur ${storyFacts.black} (${bOp !== null ? bOp + '%' : '--'}) ki opening accuracy rahi; poori game mein White ${storyFacts.whiteAccuracy}% aur Black ${storyFacts.blackAccuracy}% accurate khele.`;
     const p2 = top
-      ? `**Sabse badi galti ka pattern:** Turning point **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label}, -${top.winLoss}% win chance) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}. Kul major galtiyan (Mistake/Miss/Blunder): White ${wErr}, Black ${bErr}${hangCount ? `, jinmein ${hangCount} baar piece hanging chhuta` : ''}.`
-      : `**Sabse badi galti ka pattern:** Dono sides ne clean game khela aur koi bada tactical blunder nahi hua (White errors: ${wErr}, Black errors: ${bErr}).`;
-    const b1 = top && top.bestSan
-      ? `- Turning point **${top.moveNumber} ${top.playedSan}** ki jagah **${top.bestSan}** khelne ki practice karo.`
-      : `- Opening phase mein development aur king safety maintain rakho.`;
-    const b2 = hangCount > 0
-      ? `- Har move se pehle blunder-check karo taaki koi piece undefended na chhute (${hangCount} key moments mein piece khatre mein aaya).`
-      : `- Critical middlegame positions mein opponent ke forcing replies aur checks pehle scan karo.`;
-    const b3 = `- "Learn from Your Mistakes" drill chala kar is game ke Mistake/Miss/Blunder positions ko repeat karo.`;
-    return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+      ? `**Sabse badi galti ka pattern:** Turning point **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label}) tha${top.bestSan ? ` jahan **${top.bestSan}** behtar tha` : ''}.`
+      : `**Sabse badi galti ka pattern:** Dono sides ne clean game khela.`;
+    return `${p1}\n\n${p2}\n\n- Key moments ko board par replay karo.\n- Har move se pehle checks aur captures scan karo.\n- Mistake drill se apni galtiyan fix karo.`;
   }
 
   const p1 = `**Opening summary:** ${storyFacts.white} scored ${wOp !== null ? wOp + '%' : '--'} and ${storyFacts.black} scored ${bOp !== null ? bOp + '%' : '--'} in the opening, finishing at ${storyFacts.whiteAccuracy}% vs ${storyFacts.blackAccuracy}% overall accuracy.`;
   const p2 = top
-    ? `**Biggest mistake pattern:** The decisive swing came on **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label}, -${top.winLoss}% win chance)${top.bestSan ? `, where **${top.bestSan}** kept the position on track` : ''}. Total Mistake/Miss/Blunder counts were White ${wErr} and Black ${bErr}${hangCount ? `, with ${hangCount} key moments leaving pieces hanging` : ''}.`
-    : `**Biggest mistake pattern:** Both sides kept errors low with no major win-chance collapse (White errors: ${wErr}, Black errors: ${bErr}).`;
-  const b1 = top && top.bestSan
-    ? `- Revisit **${top.moveNumber} ${top.playedSan}** and drill the stronger **${top.bestSan}** continuation.`
-    : `- Keep prioritizing quick minor-piece development and early king safety in the opening.`;
-  const b2 = hangCount > 0
-    ? `- Run a quick hanging-piece check before every move (${hangCount} key moments left a piece vulnerable).`
-    : `- Calculate the opponent's most forcing check or capture before committing in sharp phases.`;
-  const b3 = `- Use "Learn from Your Mistakes" below to drill Mistake, Miss, and Blunder positions into Leitner SRS.`;
-  return `${p1}\n\n${p2}\n\n${b1}\n${b2}\n${b3}`;
+    ? `**Biggest mistake pattern:** The decisive swing came on **${top.moveNumber} ${top.playedSan}** (${top.side}, ${top.label})${top.bestSan ? `, where **${top.bestSan}** kept the position on track` : ''}.`
+    : `**Biggest mistake pattern:** Both sides kept errors low with no major collapse.`;
+  return `${p1}\n\n${p2}\n\n- Revisit the turning point and practice the stronger move.\n- Scan checks and captures before committing in sharp positions.\n- Use "Learn from Your Mistakes" below to drill key positions.`;
 }
 
-async function getGameStory(reviewData, prefs, forceRegen = false) {
+async function getGameStory(reviewData, prefs, forceRegen = false, { onStatus = null } = {}) {
   const lang = prefs.explainLang || 'english';
   const sideKey = (reviewData.userColor === 'w' || reviewData.userColor === 'b') ? reviewData.userColor : 'n';
-  const cacheKey = `story:${reviewData.id}:${lang}:${sideKey}`;
+  const cacheKey = `v18:story:${reviewData.id}:${lang}:${sideKey}`;
   if (!forceRegen) {
     const cached = await dbGet('explanations', cacheKey);
-    if (cached) return { text: cached.text, source: cached.source + ' (cached)', cached: true };
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: cached.source + ' (cached)', cached: true, isFallback: false };
+    }
   }
   const storyFacts = buildGameStoryFacts(reviewData);
   const fallback = buildFallbackGameStory(storyFacts, lang);
-  if (!prefs.apiKey || !navigator.onLine) {
-    return { text: fallback, source: 'Facts-Based Story (offline / no API key)', cached: false };
-  }
-
-  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
   const langRule = lang === 'hinglish'
-    ? 'Write in clear, natural Hinglish (Hindi in Latin script).'
-    : 'Write in clear, concise English.';
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms.'
+    : 'Write in friendly, plain English.';
   const perspRule = storyFacts.userColor
-    ? `Write strictly from the user's perspective (${storyFacts.userSideName}, ${storyFacts.userName}). Address the user as "you" and focus on their mistakes.`
+    ? `Write strictly from the user's perspective (${storyFacts.userSideName}, ${storyFacts.userName}). Address the user as "you".`
     : 'Player identity is unknown; use neutral third-person wording (White and Black).';
 
-  const prompt = `You are a chess coach writing a short post-game Game Story using ONLY the verified JSON facts below.
+  const prompt = `You are a friendly chess coach writing a short post-game Game Story for a ~1000-rated blitz player using ONLY the verified JSON facts below.
 PERSPECTIVE: ${perspRule}
-HARD RULES:
-1. Do NOT calculate chess or invent ANY move not present in the JSON below.
-2. Output exactly 3 parts:
-   - **Opening**: 1-2 sentences on how the opening went using phaseAccuracy and facts.
-   - **Biggest Mistake Pattern**: 1-2 sentences naming the biggest swing from keyMoments and the recurring error pattern.
-   - 3 concise bullet points (- ...) with concrete lessons from these key moments.
+RULES:
+1. Do NOT calculate chess or invent ANY move not in the JSON.
+2. Output 3 concise parts: **Opening**, **Biggest Mistake Pattern**, and 3 short bullet tips (- ...).
 3. ${langRule}
 
 VERIFIED GAME FACTS JSON:
 ${JSON.stringify(storyFacts)}`;
 
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 380, temperature: 0.3 }
-        })
-      }
-    );
-    if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit reached — showing verified facts story.)', source: 'Fallback (429)', cached: false };
-    }
-    if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini API returned HTTP ${resp.status} — showing verified facts story.)`, source: `Fallback (HTTP ${resp.status})`, cached: false };
-    }
-    const data = await resp.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty AI reply)', cached: false };
-
-    await dbPut('explanations', { id: cacheKey, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})`, cached: false };
-  } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing verified facts story.)', source: 'Fallback (network)', cached: false };
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 380, temperature: 0.3, onStatus });
+  if (gem.ok) {
+    await dbPut('explanations', { id: cacheKey, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, cached: false, isFallback: false, attempts: gem.attempts };
   }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    cached: false,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
 }
 
 /* ==================== ROBUST PGN SANITIZER & PARSER ==================== */
@@ -4772,7 +4914,7 @@ class CoachController {
         this._updatePlayerBars();
         this._renderClocks();
         this._renderMoveList();
-        this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, check: this.chess.inCheck() });
+        this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, turnColor: this.chess.turn() === 'w' ? 'white' : 'black', check: checkColorFor(this.chess) });
         this._setFeedback(null, 'Game resumed', 'Picked up right where you left off.');
         const lastPlayer = [...this.moveRecords].reverse().find((r) => r.label);
         if (lastPlayer) { this.selectedRec = lastPlayer; this.el.btnWhy.disabled = false; }
@@ -4830,7 +4972,7 @@ class CoachController {
     this._updatePlayerBars();
     this._renderMoveList();
     this._syncCoachHelperButtons();
-    this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, lastMove: undefined, check: this.chess.inCheck(), drawable: { autoShapes: [] } });
+    this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: undefined, check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
     this._setFeedback(
       null,
       this.isCustomPosition ? 'Custom position' : 'New game started',
@@ -4909,7 +5051,7 @@ class CoachController {
     this.cg.set({
       fen: this.chess.fen(),
       turnColor: this.playerColor,
-      check: this.chess.inCheck(),
+      check: checkColorFor(this.chess),
       movable: { color: this.playerColor, dests: getDestsMap(this.chess) }
     });
     this._startClock();
@@ -4979,7 +5121,7 @@ class CoachController {
     this.busy = true;
     this._disableBoard();
     this.el.explainBox.classList.add('hidden');
-    this.cg.set({ fen: this.chess.fen(), lastMove: [orig, dest], check: this.chess.inCheck(), drawable: { autoShapes: [] } });
+    this.cg.set({ fen: this.chess.fen(), turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: [orig, dest], check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
 
     const playedUci = orig + dest + (promotion || '');
     const fenAfter = this.chess.fen();
@@ -5133,7 +5275,7 @@ class CoachController {
     this.moveRecords.push(coachRec);
     this.lastCoachRec = coachRec;
     this._renderMoveList();
-    this.cg.set({ fen: this.chess.fen(), lastMove: [moveObj.from, moveObj.to], check: this.chess.inCheck() });
+    this.cg.set({ fen: this.chess.fen(), turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: [moveObj.from, moveObj.to], check: checkColorFor(this.chess) });
     this._persistGame();
 
     this.busy = false;
@@ -5172,7 +5314,7 @@ class CoachController {
     this._syncCoachHelperButtons();
 
     this._renderMoveList();
-    this.cg.set({ fen: this.chess.fen(), lastMove: this._lastMovePair(), check: this.chess.inCheck(), drawable: { autoShapes: [] } });
+    this.cg.set({ fen: this.chess.fen(), turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: this._lastMovePair(), check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
     this._setFeedback(null, 'Move undone', 'Try a different move.');
     this._persistGame();
     this._enablePlayerTurn();
@@ -5211,13 +5353,18 @@ class CoachController {
     }
   }
 
-  async explainSelected() {
+  async explainSelected(forceRegen = false) {
     if (!this.selectedRec) return;
     this.el.explainBox.classList.remove('hidden');
-    this.el.explainBox.textContent = 'Generating explanation from verified Stockfish facts…';
+    this.el.explainBox.innerHTML = '<span class="muted">Generating explanation from verified Stockfish facts…</span>';
     const persp = this.selectedRec.color === this.playerColor ? 'user' : 'opponent';
-    const res = await getMoveExplanation(this.selectedRec, this.getPrefs(), persp);
-    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    const res = await getMoveExplanation(this.selectedRec, this.getPrefs(), persp, {
+      forceRegen,
+      onStatus: (msg) => { this.el.explainBox.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
+    });
+    this.el.explainBox.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-coach-sel="1"' });
+    this.el.explainBox.querySelector('[data-retry-coach-sel]')?.addEventListener('click', () => this.explainSelected(true));
+    return res;
   }
 
   resign() {
@@ -5319,9 +5466,12 @@ class CoachController {
 
     const res = await getCoachMoveExplanation(rec, this.getPrefs(), {
       coachWeakened: Boolean(rec.isWeakened),
-      coachElo: rec.coachElo || Number(this.el.eloSlider?.value || 1000)
+      coachElo: rec.coachElo || Number(this.el.eloSlider?.value || 1000),
+      forceRegen: Boolean(arguments[0]),
+      onStatus: (msg) => { this.el.explainBox.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
     });
-    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    this.el.explainBox.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-coach-last="1"' });
+    this.el.explainBox.querySelector('[data-retry-coach-last]')?.addEventListener('click', () => this.explainLastCoachMove(true));
     this._syncCoachHelperButtons();
     return res;
   }
@@ -5403,7 +5553,7 @@ class CoachController {
     this._updatePlayerBars();
     this._renderClocks();
     this._syncCoachHelperButtons();
-    this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, check: this.chess.inCheck(), drawable: { autoShapes: [] } });
+    this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, turnColor: this.chess.turn() === 'w' ? 'white' : 'black', check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
     this._setFeedback(null, this.isCustomPosition ? 'Custom position' : 'Side flipped', `Now playing as ${this.playerColor}.`);
     this._persistGame();
     if (!this.gameOver) {
@@ -5672,9 +5822,12 @@ class ReviewController {
     this.orientation = 'white';
     this.showArrows = this.getPrefs().reviewArrows !== false;
     this.learnFrom = resolveLearnFromPref(this.getPrefs());
+    this.positionView = this.getPrefs().reviewPositionView === 'before' ? 'before' : 'after';
     this.kmFilterMode = 'all'; // 'all' | 'missed_mates'
     this.branchActive = false;
-    this.matePractice = null; // { mode: 'practice'|'viewer', plyRec, chess, lineUci, lineSan, stepIdx, hintsUsed, solved, srsSaved, showArrowForStep, statusText, statusTone, noteText }
+    this.matePractice = null;
+    this.exploreState = null; // { baseFen, chess, movesSan, movesUci, lastRec, busy }
+    this.pendingUsernameOffer = null; // { oldName, newName }
     this.reviewData = null; // { id, headers, startFen, plies, whiteAcc, blackAcc, userColor, userColorConfirmed }
     this.activeUserColor = null;
     this._lastFetchedUser = '';
@@ -5709,7 +5862,19 @@ class ReviewController {
       chipBar: document.getElementById('rev-identity-chip-bar'),
       btnIdentityChip: document.getElementById('btn-rev-identity-chip'),
       activeChooser: document.getElementById('rev-active-identity-chooser'),
+      usernameUpdateBar: document.getElementById('rev-username-update-bar'),
       learnFromBar: document.getElementById('rev-learn-from-bar'),
+      posViewBar: document.getElementById('rev-pos-view-bar'),
+      btnExplore: document.getElementById('btn-rev-explore'),
+      explorePanel: document.getElementById('rev-explore-panel'),
+      exploreTitle: document.getElementById('rev-explore-title'),
+      exploreTurn: document.getElementById('rev-explore-turn'),
+      exploreStatus: document.getElementById('rev-explore-status'),
+      exploreMoves: document.getElementById('rev-explore-moves'),
+      btnExploreOpp: document.getElementById('btn-explore-opp'),
+      btnExploreWhy: document.getElementById('btn-explore-why'),
+      btnExploreUndo: document.getElementById('btn-explore-undo'),
+      btnExploreBack: document.getElementById('btn-explore-back'),
       btnWhy: document.getElementById('btn-rev-why'),
       btnArrows: document.getElementById('btn-rev-arrows'),
       btnPractice: document.getElementById('btn-rev-practice'),
@@ -5802,6 +5967,16 @@ class ReviewController {
       if (!btn || btn.disabled) return;
       this.setLearnFrom(btn.dataset.learnFrom);
     });
+    this.el.posViewBar?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pos-view]');
+      if (!btn) return;
+      this.setPositionView(btn.dataset.posView);
+    });
+    this.el.btnExplore?.addEventListener('click', () => this.startExploreFromHere());
+    this.el.btnExploreOpp?.addEventListener('click', () => this.exploreContinueAsOpponent());
+    this.el.btnExploreWhy?.addEventListener('click', () => this.explainExploreMove(false));
+    this.el.btnExploreUndo?.addEventListener('click', () => this.exploreUndo());
+    this.el.btnExploreBack?.addEventListener('click', () => this.exitExploreFromHere());
     this.el.btnKmAll?.addEventListener('click', () => {
       this.kmFilterMode = 'all';
       this._renderMistakes();
@@ -5827,7 +6002,8 @@ class ReviewController {
     document.getElementById('btn-rev-flip').addEventListener('click', () => {
       this.orientation = this.orientation === 'white' ? 'black' : 'white';
       this.cg.set({ orientation: this.orientation });
-      if (this.matePractice) this._renderMatePracticeState();
+      if (this.exploreState) this._renderExploreState();
+      else if (this.matePractice) this._renderMatePracticeState();
       else this._renderCurrentPlyState();
     });
     this.el.btnArrows.setAttribute('aria-pressed', String(this.showArrows));
@@ -5839,7 +6015,8 @@ class ReviewController {
       this.el.btnArrows.setAttribute('aria-pressed', String(this.showArrows));
       this.el.btnArrows.classList.toggle('btn-toggle-on', this.showArrows);
       this.el.btnArrows.textContent = this.showArrows ? '↗ Arrows: ON' : '↗ Arrows: OFF';
-      if (this.matePractice) this._renderMatePracticeState();
+      if (this.exploreState) this._renderExploreState();
+      else if (this.matePractice) this._renderMatePracticeState();
       else this._renderCurrentPlyState();
     });
     this.el.btnPlayBest?.addEventListener('click', () => this.playBestMoveBranch());
@@ -5906,7 +6083,7 @@ class ReviewController {
       coordinates: true, viewOnly: true,
       animation: { enabled: true, duration: 180 },
       highlight: { lastMove: true, check: true },
-      movable: { free: false, showDests: true, events: { after: (o, d) => this._onMatePracticeMove(o, d) } },
+      movable: { free: false, showDests: true, events: { after: (o, d) => this._onReviewBoardMove(o, d) } },
       drawable: {
         brushes: {
           green: { key: 'g', color: '#15781B', opacity: 0.92, lineWidth: 10 },
@@ -5989,21 +6166,27 @@ class ReviewController {
     }
   }
 
-  _buildChooserHtml(headers, { mode = 'pre', preselectedColor = null, confirmedColor = null, skipped = false, matchedUsername = '' } = {}) {
+  _buildChooserHtml(headers, { mode = 'pre', preselectedColor = null, confirmedColor = null, skipped = false, matchedUsername = '', fuzzyMatch = null } = {}) {
     const wName = String(headers?.White || '').trim() || 'White';
     const bName = String(headers?.Black || '').trim() || 'Black';
     const savedUser = this._getSavedUsername();
-    const wPre = !confirmedColor && preselectedColor === 'w';
-    const bPre = !confirmedColor && preselectedColor === 'b';
+    const isFuzzy = Boolean(!confirmedColor && !preselectedColor && fuzzyMatch?.color);
+    const effectivePre = preselectedColor || (isFuzzy ? fuzzyMatch.color : null);
+    const wPre = !confirmedColor && effectivePre === 'w';
+    const bPre = !confirmedColor && effectivePre === 'b';
     const wConf = confirmedColor === 'w';
     const bConf = confirmedColor === 'b';
-    const matchBadge = (preselectedColor && matchedUsername && !confirmedColor)
-      ? `<span class="rev-identity-match-pill">Matched: ${escapeHtml(matchedUsername)}</span>`
-      : (confirmedColor ? `<span class="rev-identity-match-pill">Selected: ${confirmedColor === 'w' ? 'White' : 'Black'}</span>`
-        : (skipped ? `<span class="rev-identity-match-pill">Neutral view</span>` : ''));
-    const confirmOneTap = (preselectedColor && !confirmedColor)
-      ? `<button type="button" class="btn btn-primary rev-identity-confirm-btn" data-confirm-preselect="${preselectedColor}">✓ Confirm: ${preselectedColor === 'w' ? 'White' : 'Black'} (${escapeHtml(preselectedColor === 'w' ? wName : bName)})${mode === 'pre' ? ' & Analyze' : ''}</button>`
-      : '';
+    const matchBadge = isFuzzy
+      ? `<span class="rev-identity-match-pill" data-fuzzy-pill="1">Did you mean ${escapeHtml(fuzzyMatch.matchedName)}?</span>`
+      : ((preselectedColor && matchedUsername && !confirmedColor)
+          ? `<span class="rev-identity-match-pill">Matched: ${escapeHtml(matchedUsername)}</span>`
+          : (confirmedColor ? `<span class="rev-identity-match-pill">Selected: ${confirmedColor === 'w' ? 'White' : 'Black'}</span>`
+            : (skipped ? `<span class="rev-identity-match-pill">Neutral view</span>` : '')));
+    const confirmOneTap = isFuzzy
+      ? `<button type="button" class="btn btn-primary rev-identity-confirm-btn" data-confirm-preselect="${fuzzyMatch.color}" data-is-fuzzy="1">Did you mean ${escapeHtml(fuzzyMatch.matchedName)}? (${fuzzyMatch.color === 'w' ? 'White' : 'Black'})${mode === 'pre' ? ' & Analyze' : ''}</button>`
+      : ((preselectedColor && !confirmedColor)
+          ? `<button type="button" class="btn btn-primary rev-identity-confirm-btn" data-confirm-preselect="${preselectedColor}">✓ Confirm: ${preselectedColor === 'w' ? 'White' : 'Black'} (${escapeHtml(preselectedColor === 'w' ? wName : bName)})${mode === 'pre' ? ' & Analyze' : ''}</button>`
+          : '');
     const savedBtnLabel = savedUser
       ? `Use my saved username (${escapeHtml(savedUser)})`
       : 'Use my saved username';
@@ -6029,11 +6212,34 @@ class ReviewController {
       </div>`;
   }
 
+  _showUsernameUpdateOffer(oldName, newName) {
+    if (!this.el.usernameUpdateBar || !newName || isGenericPlayerName(newName)) return;
+    if (String(oldName || '').trim().toLowerCase() === String(newName).trim().toLowerCase()) return;
+    this.pendingUsernameOffer = { oldName, newName };
+    this.el.usernameUpdateBar.innerHTML = `
+      <span>Update saved username from <strong>${escapeHtml(oldName)}</strong> to <strong>${escapeHtml(newName)}</strong>?</span>
+      <span style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm btn-primary" data-accept-username-update="1" style="min-height:44px;">Update</button>
+        <button type="button" class="btn btn-sm" data-dismiss-username-update="1" style="min-height:44px;">Keep</button>
+      </span>`;
+    this.el.usernameUpdateBar.classList.remove('hidden');
+    this.el.usernameUpdateBar.querySelector('[data-accept-username-update]')?.addEventListener('click', () => {
+      prefs = savePrefs({ reviewUsername: newName });
+      this.pendingUsernameOffer = null;
+      this.el.usernameUpdateBar.classList.add('hidden');
+      showToast(`Saved username updated to ${newName}`);
+    });
+    this.el.usernameUpdateBar.querySelector('[data-dismiss-username-update]')?.addEventListener('click', () => {
+      this.pendingUsernameOffer = null;
+      this.el.usernameUpdateBar.classList.add('hidden');
+    });
+  }
+
   _onPgnInputChanged({ fetchedUser = '' } = {}) {
     if (!this.el.preChooser) return;
     const raw = String(this.el.pgnInput?.value || '').trim();
     if (!raw) {
-      this.pendingIdentity = { pgnSig: '', color: null, preselectedColor: null, matchedUsername: '', confirmed: false, skipped: false, headers: {} };
+      this.pendingIdentity = { pgnSig: '', color: null, preselectedColor: null, matchedUsername: '', fuzzyMatch: null, confirmed: false, skipped: false, headers: {} };
       this.pendingAnalyzeOnConfirm = false;
       this.el.preChooser.classList.add('hidden');
       this.el.preChooser.innerHTML = '';
@@ -6052,11 +6258,13 @@ class ReviewController {
     }
     const savedU = this._getSavedUsername();
     const match = matchSavedUsernameToPgn(headers, savedU, fetchedUser || this._lastFetchedUser || '');
+    const fuzzy = (!match.color && savedU) ? findFuzzyUsernameMatch(headers, savedU) : null;
     this.pendingIdentity = {
       pgnSig,
       color: null,
       preselectedColor: match.color,
       matchedUsername: match.matchedUsername,
+      fuzzyMatch: fuzzy?.color ? fuzzy : null,
       confirmed: false,
       skipped: false,
       headers
@@ -6072,7 +6280,8 @@ class ReviewController {
       preselectedColor: this.pendingIdentity.preselectedColor,
       confirmedColor: this.pendingIdentity.confirmed ? this.pendingIdentity.color : null,
       skipped: this.pendingIdentity.skipped,
-      matchedUsername: this.pendingIdentity.matchedUsername
+      matchedUsername: this.pendingIdentity.matchedUsername,
+      fuzzyMatch: this.pendingIdentity.fuzzyMatch
     });
     this.el.preChooser.classList.remove('hidden');
   }
@@ -6081,12 +6290,14 @@ class ReviewController {
     if (!this.el.activeChooser) return;
     const savedU = this._getSavedUsername();
     const match = matchSavedUsernameToPgn(headers || {}, savedU, this._lastFetchedUser || '');
+    const fuzzy = (!match.color && savedU) ? findFuzzyUsernameMatch(headers || {}, savedU) : null;
     this.el.activeChooser.innerHTML = this._buildChooserHtml(headers || {}, {
       mode: 'active',
       preselectedColor: this.activeUserColor ? null : match.color,
       confirmedColor: this.activeUserColor,
       skipped: Boolean(this.reviewData?.identitySkipped && !this.activeUserColor),
-      matchedUsername: match.matchedUsername
+      matchedUsername: match.matchedUsername,
+      fuzzyMatch: this.activeUserColor ? null : (fuzzy?.color ? fuzzy : null)
     });
     this.el.activeChooser.classList.remove('hidden');
     this.el.btnIdentityChip?.setAttribute('aria-expanded', 'true');
@@ -6129,11 +6340,16 @@ class ReviewController {
       const h = this.pendingIdentity.headers || parsePgnHeaders(this.el.pgnInput?.value || '');
       if (confirmBtn) {
         const c = confirmBtn.dataset.confirmPreselect;
+        const wasFuzzy = confirmBtn.dataset.isFuzzy === '1';
         if (c === 'w' || c === 'b') {
+          const oldSaved = this._getSavedUsername();
+          const chosenName = String(c === 'w' ? (h?.White || '') : (h?.Black || '')).trim();
           this.pendingIdentity.color = c;
           this.pendingIdentity.confirmed = true;
           this.pendingIdentity.skipped = false;
-          this._rememberChosenUsername(c, h);
+          this.pendingIdentity.wasFuzzyConfirm = wasFuzzy;
+          if (!wasFuzzy) this._rememberChosenUsername(c, h);
+          else if (oldSaved && chosenName) this._showUsernameUpdateOffer(oldSaved, chosenName);
           this._renderPreIdentityChooser();
           this.pendingAnalyzeOnConfirm = false;
           await this.runAnalysis();
@@ -6201,7 +6417,13 @@ class ReviewController {
     const h = this.reviewData.headers || {};
     if (confirmBtn) {
       const c = confirmBtn.dataset.confirmPreselect;
-      if (c === 'w' || c === 'b') await this.applyReviewIdentity(c, { persist: true, rememberUsername: true });
+      const wasFuzzy = confirmBtn.dataset.isFuzzy === '1';
+      if (c === 'w' || c === 'b') {
+        const oldSaved = this._getSavedUsername();
+        const chosenName = String(c === 'w' ? (h?.White || '') : (h?.Black || '')).trim();
+        await this.applyReviewIdentity(c, { persist: true, rememberUsername: !wasFuzzy });
+        if (wasFuzzy && oldSaved && chosenName) this._showUsernameUpdateOffer(oldSaved, chosenName);
+      }
       return;
     }
     if (chooseBtn) {
@@ -6287,6 +6509,24 @@ class ReviewController {
     const sideFilter = getLearnFromSideFilter(eff, this.activeUserColor);
     if (this.el.mistakeSide) this.el.mistakeSide.value = sideFilter;
     if (this.el.drillSide) this.el.drillSide.value = sideFilter;
+    if (this.el.posViewBar) {
+      this.el.posViewBar.classList.toggle('hidden', !this.reviewData);
+      this.el.posViewBar.querySelectorAll('[data-pos-view]').forEach((btn) => {
+        const active = btn.dataset.posView === this.positionView;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+  }
+
+  setPositionView(mode) {
+    if (mode !== 'after' && mode !== 'before') return;
+    this.positionView = mode;
+    prefs = savePrefs({ reviewPositionView: mode });
+    this._syncLearnFromUi();
+    if (!this.matePractice && !this.exploreState && this.reviewData) {
+      this._renderCurrentPlyState();
+    }
   }
 
   setLearnFrom(mode) {
@@ -6392,16 +6632,48 @@ class ReviewController {
       const pre = posEvals[i];
       const post = posEvals[i + 1];
       const phase = detectGamePhase(new Chess(fenList[i]));
-      const ev = classifyMove({
+      let preLinesUse = pre.lines;
+      let postLineUse = post.lines[0] || null;
+      let ev = classifyMove({
         fenBefore: fenList[i],
         fenAfter: fenList[i + 1],
         playedUci: uci,
         sanHistory: sanHistoryList[i],
-        preLines: pre.lines,
-        postLine: post.lines[0] || null,
+        preLines: preLinesUse,
+        postLine: postLineUse,
         isCheckmateAfter: post.isMate,
         isDrawAfter: post.isDraw
       });
+      let brilliantRechecked = false;
+      if (shouldRecheckBrilliantCandidate(fenList[i], fenList[i + 1], uci, ev, depth)) {
+        const recheckDepth = Math.min(16, depth + 4);
+        this.engine.acquireForeground('review');
+        try {
+          const deepPre = await this.engine.analyze(fenList[i], { depth: recheckDepth, multiPV: 2, owner: 'review' });
+          let deepPostLine = postLineUse;
+          if (!post.isMate && !post.isDraw) {
+            const deepPost = await this.engine.analyze(fenList[i + 1], { depth: recheckDepth, multiPV: 1, owner: 'review' });
+            if (!deepPost.cancelled && deepPost.lines?.[0]) deepPostLine = deepPost.lines[0];
+          }
+          if (!deepPre.cancelled && deepPre.lines?.length) {
+            preLinesUse = deepPre.lines;
+            postLineUse = deepPostLine;
+            ev = classifyMove({
+              fenBefore: fenList[i],
+              fenAfter: fenList[i + 1],
+              playedUci: uci,
+              sanHistory: sanHistoryList[i],
+              preLines: preLinesUse,
+              postLine: postLineUse,
+              isCheckmateAfter: post.isMate,
+              isDrawAfter: post.isDraw
+            });
+            brilliantRechecked = true;
+          }
+        } finally {
+          this.engine.releaseForeground('review');
+        }
+      }
       let whiteWinAfter = 50;
       let whiteEvalAfterText = '0.0';
       if (post.isMate) {
@@ -6428,7 +6700,8 @@ class ReviewController {
         whiteWinAfter: Number(whiteWinAfter.toFixed(1)),
         whiteEvalAfterText,
         ...ev,
-        bestSan
+        bestSan,
+        brilliantRechecked
       });
     }
 
@@ -6449,7 +6722,7 @@ class ReviewController {
       whiteAcc: avg(wAccs),
       blackAcc: avg(bAccs)
     };
-    if (confirmedColor) {
+    if (confirmedColor && !this.pendingIdentity.wasFuzzyConfirm) {
       this._rememberChosenUsername(confirmedColor, parsed.headers);
     }
     await dbPut('reviews', reviewRecord);
@@ -6520,6 +6793,7 @@ class ReviewController {
     this.curPly = Math.max(-1, Math.min(max, plyIdx));
     this.branchActive = false;
     this.exitMatePractice({ skipRender: true });
+    this.exitExploreFromHere({ skipRender: true });
     this.el.explainBox.classList.add('hidden');
     this._renderCurrentPlyState();
   }
@@ -6529,11 +6803,13 @@ class ReviewController {
     this.el.plyCounter.textContent = this.curPly < 0 ? 'Start' : `Ply ${this.curPly + 1} / ${this.reviewData.plies.length}`;
 
     if (this.curPly < 0) {
+      const startCh = new Chess(this.reviewData.startFen);
       this.cg.set({
         fen: this.reviewData.startFen,
         viewOnly: true,
+        turnColor: startCh.turn() === 'w' ? 'white' : 'black',
         lastMove: undefined,
-        check: false,
+        check: checkColorFor(startCh),
         movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: [] },
         highlight: { lastMove: true, check: true, custom: new Map() }
@@ -6543,6 +6819,7 @@ class ReviewController {
       this.el.bestCard?.classList.add('hidden');
       this.el.btnWhy.disabled = true;
       this.el.btnPractice.disabled = false;
+      if (this.el.btnExplore) this.el.btnExplore.disabled = false;
       this.el.btnPractice.textContent = '🎯 Practice';
       this.el.evalFill.style.height = '50%';
       this.el.evalText.textContent = '0.0';
@@ -6579,8 +6856,9 @@ class ReviewController {
         this.cg.set({
           fen: tmp.fen(),
           viewOnly: true,
+          turnColor: tmp.turn() === 'w' ? 'white' : 'black',
           lastMove: [bestOrig, bestDest],
-          check: tmp.inCheck(),
+          check: checkColorFor(tmp),
           movable: { color: undefined, dests: new Map() },
           drawable: { autoShapes: branchShapes },
           highlight: { lastMove: true, check: true, custom: branchHl }
@@ -6595,7 +6873,9 @@ class ReviewController {
     }
 
     if (!this.branchActive) {
-      const g = new Chess(p.fenAfter);
+      const showBefore = this.positionView === 'before' && Boolean(p.fenBefore);
+      const displayFen = showBefore ? p.fenBefore : p.fenAfter;
+      const g = new Chess(displayFen);
       // Group A: ONE arrow type only (green best-move arrow) when Arrows ON & move matches Learn-from selector
       const shapes = (this.showArrows && inLearnFilter && hasBest)
         ? [{ orig: bestOrig, dest: bestDest, brush: 'green' }]
@@ -6604,16 +6884,21 @@ class ReviewController {
         ? new Map([[bestDest, 'cg-best-dest']])
         : new Map();
       this.cg.set({
-        fen: p.fenAfter,
+        fen: displayFen,
         viewOnly: true,
-        lastMove: [p.from, p.to],
-        check: g.inCheck(),
+        turnColor: g.turn() === 'w' ? 'white' : 'black',
+        lastMove: showBefore ? undefined : [p.from, p.to],
+        check: checkColorFor(g),
         movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: shapes },
         highlight: { lastMove: true, check: true, custom: customHl }
       });
       if (typeof this.cg.redrawAll === 'function') this.cg.redrawAll();
-      placeBoardBadge(this.el.badgeOverlay, p.to, p.label, this.orientation);
+      if (showBefore) {
+        this.el.badgeOverlay.innerHTML = '';
+      } else {
+        placeBoardBadge(this.el.badgeOverlay, p.to, p.label, this.orientation);
+      }
     }
 
     this.el.evalFill.style.height = `${Math.max(4, Math.min(96, p.whiteWinAfter))}%`;
@@ -6686,6 +6971,7 @@ class ReviewController {
 
     this.el.btnWhy.disabled = false;
     this.el.btnPractice.disabled = false;
+    if (this.el.btnExplore) this.el.btnExplore.disabled = false;
     this.el.btnPractice.textContent = (isMissedMate && mateStored) ? '🎯 Practice Mate' : '🎯 Practice';
     this.el.moveList.querySelectorAll('.move-cell').forEach((c) => {
       c.classList.toggle('active-ply', Number(c.dataset.ply) === this.curPly);
@@ -6921,7 +7207,7 @@ class ReviewController {
       viewOnly: !isPractice || mp.solved,
       turnColor,
       lastMove: lastMovePair,
-      check: mp.chess.inCheck(),
+      check: checkColorFor(mp.chess),
       movable: (isPractice && !mp.solved)
         ? { color: turnColor, dests: getDestsMap(mp.chess) }
         : { color: undefined, dests: new Map() },
@@ -6968,15 +7254,219 @@ class ReviewController {
     }
   }
 
-  async explainBestMove() {
+  _onReviewBoardMove(orig, dest) {
+    if (this.exploreState) return this._onExploreMove(orig, dest);
+    if (this.matePractice) return this._onMatePracticeMove(orig, dest);
+  }
+
+  /* ---- Carry-over Part 3: Explore from here (including Continue as opponent & Why?) ---- */
+  startExploreFromHere() {
+    if (!this.reviewData) return;
+    this.exitMatePractice({ skipRender: true });
+    this.branchActive = false;
+    let baseFen = this.reviewData.startFen;
+    if (this.curPly >= 0) {
+      const p = this.reviewData.plies[this.curPly];
+      baseFen = (this.positionView === 'before' && p.fenBefore) ? p.fenBefore : p.fenAfter;
+    }
+    this.exploreState = {
+      baseFen,
+      chess: new Chess(baseFen),
+      movesSan: [],
+      movesUci: [],
+      lastRec: null,
+      lastArrow: null,
+      busy: false,
+      statusText: 'Explore mode active — play any legal move, or tap "Continue as opponent".'
+    };
+    this.el.explainBox?.classList.add('hidden');
+    this._renderExploreState();
+  }
+
+  exitExploreFromHere({ skipRender = false } = {}) {
+    if (!this.exploreState) {
+      this.el.explorePanel?.classList.add('hidden');
+      return;
+    }
+    this.exploreState = null;
+    this.el.explorePanel?.classList.add('hidden');
+    if (!skipRender && this.reviewData) {
+      this._renderCurrentPlyState();
+    }
+  }
+
+  async _onExploreMove(orig, dest) {
+    const ex = this.exploreState;
+    if (!ex || ex.busy) return;
+    const fenBefore = ex.chess.fen();
+    const piece = ex.chess.get(orig);
+    const isPromo = piece && piece.type === 'p' && ((piece.color === 'w' && dest[1] === '8') || (piece.color === 'b' && dest[1] === '1'));
+    const promotion = isPromo ? await askPromotion(piece.color, this.getPrefs().pieceSet) : undefined;
+    let mv = null;
+    try { mv = ex.chess.move({ from: orig, to: dest, promotion }); } catch { mv = null; }
+    if (!mv) { this._renderExploreState(); return; }
+    const uci = mv.from + mv.to + (mv.promotion || '');
+    ex.movesSan.push(mv.san);
+    ex.movesUci.push(uci);
+    ex.lastArrow = null;
+    ex.lastRec = {
+      fenBefore,
+      fenAfter: ex.chess.fen(),
+      uci,
+      san: mv.san,
+      color: mv.color,
+      label: 'good',
+      evalBeforeText: '0.0',
+      evalAfterText: '0.0',
+      winBefore: 50,
+      winAfter: 50,
+      winLoss: 0,
+      bestUci: uci,
+      bestPv: [uci],
+      refutationPv: []
+    };
+    ex.statusText = ex.chess.isCheckmate()
+      ? `Checkmate! (${mv.san})`
+      : `Played ${mv.san}. Play next move or tap "Continue as opponent".`;
+    playSound('move');
+    this._renderExploreState();
+  }
+
+  async exploreContinueAsOpponent() {
+    const ex = this.exploreState;
+    if (!ex || ex.busy || ex.chess.isGameOver()) return;
+    if (!this.engine.ready) { showToast('Stockfish engine is still loading…'); return; }
+    ex.busy = true;
+    ex.statusText = 'Engine thinking for opponent…';
+    this._renderExploreState();
+    const fenBefore = ex.chess.fen();
+    this.engine.acquireForeground('review');
+    try {
+      const res = await this.engine.analyze(fenBefore, { depth: 10, multiPV: 1, owner: 'review' });
+      const uci = res.lines?.[0]?.move || res.bestmove;
+      if (!res.cancelled && uci && uci.length >= 4) {
+        const mv = ex.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || undefined });
+        if (mv) {
+          ex.movesSan.push(mv.san);
+          ex.movesUci.push(uci);
+          ex.lastArrow = { orig: mv.from, dest: mv.to };
+          const top = res.lines?.[0];
+          const evalTxt = top ? formatScore(top.scoreType, top.scoreVal) : '0.0';
+          ex.lastRec = {
+            fenBefore,
+            fenAfter: ex.chess.fen(),
+            uci,
+            san: mv.san,
+            color: mv.color,
+            label: 'best',
+            evalBeforeText: evalTxt,
+            evalAfterText: evalTxt,
+            winBefore: 50,
+            winAfter: 50,
+            winLoss: 0,
+            bestUci: uci,
+            bestPv: top?.pv?.slice(0, 6) || [uci],
+            refutationPv: []
+          };
+          ex.statusText = ex.chess.isCheckmate()
+            ? `Opponent played ${mv.san} — Checkmate!`
+            : `Opponent played ${mv.san} (${evalTxt}).`;
+          playSound('move');
+        }
+      } else {
+        ex.statusText = 'Could not compute opponent reply.';
+      }
+    } finally {
+      this.engine.releaseForeground('review');
+      ex.busy = false;
+      this._renderExploreState();
+    }
+  }
+
+  exploreUndo() {
+    const ex = this.exploreState;
+    if (!ex || ex.busy || !ex.movesUci.length) return;
+    ex.chess.undo();
+    ex.movesSan.pop();
+    ex.movesUci.pop();
+    ex.lastArrow = null;
+    ex.lastRec = null;
+    ex.statusText = ex.movesSan.length ? `Undid move. Current branch: ${ex.movesSan.join(' ')}` : 'Back at starting explore position.';
+    this._renderExploreState();
+  }
+
+  async explainExploreMove(forceRegen = false) {
+    const ex = this.exploreState;
+    if (!ex || !ex.lastRec) { showToast('Play a move in Explore mode first.'); return; }
+    this.el.explainBox.classList.remove('hidden');
+    this.el.explainBox.innerHTML = '<span class="muted">Explaining explore move…</span>';
+    const res = await getExploreMoveExplanation(ex.lastRec, this.getPrefs(), {
+      forceRegen,
+      onStatus: (msg) => { this.el.explainBox.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
+    });
+    this.el.explainBox.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-explore-why="1"' });
+    this.el.explainBox.querySelector('[data-retry-explore-why]')?.addEventListener('click', () => this.explainExploreMove(true));
+    return res;
+  }
+
+  _renderExploreState() {
+    const ex = this.exploreState;
+    if (!ex || !this.cg) return;
+    const turnColor = ex.chess.turn() === 'w' ? 'white' : 'black';
+    const lastUci = ex.movesUci.length ? ex.movesUci[ex.movesUci.length - 1] : null;
+    const lastMovePair = (lastUci && lastUci.length >= 4) ? [lastUci.slice(0, 2), lastUci.slice(2, 4)] : undefined;
+    const shapes = (this.showArrows && ex.lastArrow)
+      ? [{ orig: ex.lastArrow.orig, dest: ex.lastArrow.dest, brush: 'green' }]
+      : [];
+    this.cg.set({
+      fen: ex.chess.fen(),
+      orientation: this.orientation,
+      viewOnly: ex.busy || ex.chess.isGameOver(),
+      turnColor,
+      lastMove: lastMovePair,
+      check: checkColorFor(ex.chess),
+      movable: (!ex.busy && !ex.chess.isGameOver())
+        ? { color: turnColor, dests: getDestsMap(ex.chess) }
+        : { color: undefined, dests: new Map() },
+      drawable: { autoShapes: shapes },
+      highlight: { lastMove: true, check: true, custom: new Map() }
+    });
+    if (typeof this.cg.redrawAll === 'function') this.cg.redrawAll();
+    this.el.badgeOverlay.innerHTML = '';
+    if (this.el.explorePanel) {
+      this.el.explorePanel.classList.remove('hidden');
+      if (this.el.exploreTurn) this.el.exploreTurn.textContent = `${turnColor === 'white' ? 'White' : 'Black'} to move`;
+      if (this.el.exploreStatus) this.el.exploreStatus.textContent = ex.statusText;
+      if (this.el.exploreMoves) {
+        if (ex.movesSan.length) {
+          this.el.exploreMoves.classList.remove('hidden');
+          this.el.exploreMoves.innerHTML = ex.movesSan.map((s, idx) =>
+            `<span class="rev-mate-san-pill ${idx === ex.movesSan.length - 1 ? 'is-cur' : ''}">${idx + 1}. ${escapeHtml(s)}</span>`
+          ).join('');
+        } else {
+          this.el.exploreMoves.classList.add('hidden');
+          this.el.exploreMoves.innerHTML = '';
+        }
+      }
+      if (this.el.btnExploreOpp) this.el.btnExploreOpp.disabled = ex.busy || ex.chess.isGameOver();
+      if (this.el.btnExploreWhy) this.el.btnExploreWhy.disabled = ex.busy || !ex.lastRec;
+      if (this.el.btnExploreUndo) this.el.btnExploreUndo.disabled = ex.busy || !ex.movesUci.length;
+    }
+  }
+
+  async explainBestMove(forceRegen = false) {
     if (!this.reviewData || this.curPly < 0) return;
     const p = this.reviewData.plies[this.curPly];
     if (!p || !p.bestUci) return;
     this.el.explainBox.classList.remove('hidden');
     this.el.explainBox.innerHTML = '<span class="muted">Explaining why the best move is stronger…</span>';
     const persp = getMovePerspective(p.color, this.activeUserColor);
-    const res = await getBestMoveExplanation(p, this.getPrefs(), persp);
-    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    const res = await getBestMoveExplanation(p, this.getPrefs(), persp, {
+      forceRegen,
+      onStatus: (msg) => { this.el.explainBox.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
+    });
+    this.el.explainBox.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-best="1"' });
+    this.el.explainBox.querySelector('[data-retry-best]')?.addEventListener('click', () => this.explainBestMove(true));
     return res;
   }
 
@@ -7154,22 +7644,27 @@ class ReviewController {
     };
   }
 
-  async explainCurrent() {
+  async explainCurrent(forceRegen = false) {
     if (!this.reviewData || this.curPly < 0) return;
     const p = this.reviewData.plies[this.curPly];
     this.el.explainBox.classList.remove('hidden');
     this.el.explainBox.innerHTML = '<span class="muted">Generating explanation from verified Stockfish facts…</span>';
     const persp = getMovePerspective(p.color, this.activeUserColor);
-    const res = await getMoveExplanation(p, this.getPrefs(), persp);
-    this.el.explainBox.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Facts: Stockfish + chess.js</span></div>`;
+    const res = await getMoveExplanation(p, this.getPrefs(), persp, {
+      forceRegen,
+      onStatus: (msg) => { this.el.explainBox.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
+    });
+    this.el.explainBox.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-cur="1"' });
+    this.el.explainBox.querySelector('[data-retry-cur]')?.addEventListener('click', () => this.explainCurrent(true));
+    return res;
   }
 
   async _loadCachedOrPromptStory() {
     if (!this.reviewData) return;
     const lang = this.getPrefs().explainLang || 'english';
     const sideKey = (this.reviewData.userColor === 'w' || this.reviewData.userColor === 'b') ? this.reviewData.userColor : 'n';
-    const cached = await dbGet('explanations', `story:${this.reviewData.id}:${lang}:${sideKey}`);
-    if (cached) {
+    const cached = await dbGet('explanations', `v18:story:${this.reviewData.id}:${lang}:${sideKey}`);
+    if (cached && String(cached.source || '').startsWith('Gemini')) {
       this.el.storyBody.classList.remove('muted');
       this.el.storyBody.innerHTML = `${renderSafeMarkdown(cached.text)}<div class="explain-meta"><span>Source: ${escapeHtml(cached.source)} (cached)</span><span>Verified Key Moments</span></div>`;
     } else {
@@ -7184,11 +7679,18 @@ class ReviewController {
     this.el.storyBody.classList.remove('muted');
     this.el.storyBody.innerHTML = '<span class="muted">Building Game Story from verified key moments…</span>';
     try {
-      const res = await getGameStory(this.reviewData, this.getPrefs(), forceRegen);
-      this.el.storyBody.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Verified Key Moments</span></div>`;
+      const res = await getGameStory(this.reviewData, this.getPrefs(), forceRegen, {
+        onStatus: (msg) => { this.el.storyBody.innerHTML = `<span class="muted">${escapeHtml(msg)}</span>`; }
+      });
+      this.el.storyBody.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-story="1"', extraMeta: 'Verified Key Moments' });
+      this.el.storyBody.querySelector('[data-retry-story]')?.addEventListener('click', () => this.generateGameStory(true));
+      return res;
     } catch {
       const fallback = buildFallbackGameStory(buildGameStoryFacts(this.reviewData), this.getPrefs().explainLang || 'english');
-      this.el.storyBody.innerHTML = `${renderSafeMarkdown(fallback)}<div class="explain-meta"><span>Source: Facts-Based Fallback</span><span>Verified Key Moments</span></div>`;
+      const res = { text: fallback, source: 'Offline explanation', isFallback: true };
+      this.el.storyBody.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-story="1"', extraMeta: 'Verified Key Moments' });
+      this.el.storyBody.querySelector('[data-retry-story]')?.addEventListener('click', () => this.generateGameStory(true));
+      return res;
     } finally {
       this.el.btnStory.disabled = false;
     }
@@ -7269,7 +7771,7 @@ class ReviewController {
       orientation: turnColor,
       turnColor,
       lastMove: undefined,
-      check: this.drillChess.inCheck(),
+      check: checkColorFor(this.drillChess),
       drawable: { autoShapes: [] },
       movable: { color: turnColor, dests: getDestsMap(this.drillChess) }
     });
@@ -7297,8 +7799,9 @@ class ReviewController {
       playSound('success');
       this.drillCg.set({
         fen: this.drillChess.fen(),
+        turnColor: this.drillChess.turn() === 'w' ? 'white' : 'black',
         lastMove: [orig, dest],
-        check: this.drillChess.inCheck(),
+        check: checkColorFor(this.drillChess),
         movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: [{ orig, dest, brush: 'green' }] }
       });
@@ -7532,7 +8035,7 @@ class PuzzleController {
 
     this.cg.set({
       fen: this.chess.fen(), orientation: color, turnColor: color,
-      lastMove: undefined, check: this.chess.inCheck(),
+      lastMove: undefined, check: checkColorFor(this.chess),
       drawable: { autoShapes: [] },
       movable: { color, dests: getDestsMap(this.chess) }
     });
@@ -7559,7 +8062,7 @@ class PuzzleController {
       playSound(mv.captured ? 'capture' : 'move');
       this.stepIdx++;
       this.hintStep = 0;
-      this.cg.set({ fen: this.chess.fen(), lastMove: [orig, dest], check: this.chess.inCheck(), drawable: { autoShapes: [] } });
+      this.cg.set({ fen: this.chess.fen(), turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: [orig, dest], check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
 
       if (this.stepIdx >= this.current.moves.length || this.chess.isCheckmate()) {
         this._finishPuzzle(true);
@@ -7576,7 +8079,7 @@ class PuzzleController {
         this.stepIdx++;
         playSound(om.captured ? 'capture' : 'move');
         const col = this.chess.turn() === 'w' ? 'white' : 'black';
-        this.cg.set({ fen: this.chess.fen(), lastMove: [om.from, om.to], check: this.chess.inCheck(), movable: { color: col, dests: getDestsMap(this.chess) } });
+        this.cg.set({ fen: this.chess.fen(), turnColor: col, lastMove: [om.from, om.to], check: checkColorFor(this.chess), movable: { color: col, dests: getDestsMap(this.chess) } });
         this.el.fbTitle.textContent = 'Keep going!';
         this.el.fbSub.textContent = 'Good move — find the follow-up.';
       }, 320);
@@ -7725,7 +8228,7 @@ class LessonController {
 
     this.cg.set({
       fen: this.chess.fen(), orientation: col, turnColor: col,
-      lastMove: undefined, check: this.chess.inCheck(),
+      lastMove: undefined, check: checkColorFor(this.chess),
       drawable: { autoShapes: [] },
       movable: { color: col, dests: getDestsMap(this.chess) }
     });
@@ -7742,7 +8245,7 @@ class LessonController {
     if (ex.accepted.includes(played)) {
       this.chess.move({ from: orig, to: dest, promotion });
       playSound('success');
-      this.cg.set({ fen: this.chess.fen(), lastMove: [orig, dest], check: this.chess.inCheck(), movable: { color: undefined, dests: new Map() }, drawable: { autoShapes: [] } });
+      this.cg.set({ fen: this.chess.fen(), turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: [orig, dest], check: checkColorFor(this.chess), movable: { color: undefined, dests: new Map() }, drawable: { autoShapes: [] } });
       this.el.fb.classList.remove('hidden');
       this.el.fb.innerHTML = `<strong style="color:var(--accent);">✅ Correct!</strong> ${escapeHtml(ex.explain)}`;
 
@@ -8912,6 +9415,76 @@ function describePieceMoveHint(fen, uci, ChessCtor = Chess) {
     return `Look at the piece on ${orig}.`;
   }
 }
+
+function checkColorFor(chessObj) {
+  if (!chessObj || typeof chessObj.inCheck !== 'function') return false;
+  if (!chessObj.inCheck()) return false;
+  return chessObj.turn() === 'w' ? 'white' : 'black';
+}
+
+function shouldRecheckBrilliantCandidate(fenBefore, fenAfter, playedUci, initialEv, depth = 10) {
+  if (!fenBefore || !fenAfter || !playedUci || !initialEv) return false;
+  if (depth >= 14) return false;
+  if (initialEv.label === 'book') return false;
+  return detectSoundSacrifice(fenBefore, fenAfter, playedUci);
+}
+
+function normalizeUsernameLoose(name) {
+  return String(name || '').toLowerCase().replace(/[\s_-]+/g, '').trim();
+}
+
+function levenshteinDistance(a, b) {
+  const s = String(a || '');
+  const t = String(b || '');
+  const m = s.length, n = t.length;
+  if (!m) return n;
+  if (!n) return m;
+  const prev = Array.from({ length: n + 1 }, (_, j) => j);
+  const curr = new Array(n + 1);
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= n; j++) prev[j] = curr[j];
+  }
+  return prev[n];
+}
+
+function findFuzzyUsernameMatch(headers, savedUsername) {
+  const saved = String(savedUsername || '').trim();
+  if (!saved || isGenericPlayerName(saved)) return { color: null, matchedName: '', savedUsername: '', distance: null };
+  const h = headers || {};
+  // Exact match is handled by detectUserColor; never duplicate as fuzzy
+  if (detectUserColor(h, saved)) return { color: null, matchedName: '', savedUsername: '', distance: null };
+  const normSaved = normalizeUsernameLoose(saved);
+  if (normSaved.length < 3) return { color: null, matchedName: '', savedUsername: '', distance: null };
+
+  const candidates = [
+    { color: 'w', raw: String(h.White || '').trim() },
+    { color: 'b', raw: String(h.Black || '').trim() }
+  ];
+  let best = null;
+  for (const cand of candidates) {
+    if (!cand.raw || isGenericPlayerName(cand.raw)) continue;
+    const normCand = normalizeUsernameLoose(cand.raw);
+    if (normCand.length < 3) continue;
+    const dist = levenshteinDistance(normSaved, normCand);
+    let prefix = 0;
+    while (prefix < normSaved.length && prefix < normCand.length && normSaved[prefix] === normCand[prefix]) prefix++;
+    let suffix = 0;
+    while (suffix < normSaved.length - prefix && suffix < normCand.length - prefix &&
+           normSaved[normSaved.length - 1 - suffix] === normCand[normCand.length - 1 - suffix]) suffix++;
+    const maxLen = Math.max(normSaved.length, normCand.length);
+    const sharedRatio = (prefix + suffix) / maxLen;
+    const isMatch = (normSaved === normCand) || (dist <= 2) || (maxLen >= 10 && dist <= 3 && sharedRatio >= 0.70);
+    if (isMatch && (!best || dist < best.distance)) {
+      best = { color: cand.color, matchedName: cand.raw, savedUsername: saved, distance: dist };
+    }
+  }
+  return best || { color: null, matchedName: '', savedUsername: '', distance: null };
+}
 /* === PURE LOGIC END === */
 
 function parsePgnWithClocks(rawPgn) {
@@ -8993,63 +9566,46 @@ function buildFallbackMyGamesCoach(facts, lang = 'english') {
   return lines.join('\n');
 }
 
-async function getMyGamesCoachSummary(insights, prefs, forceRegen = false) {
+async function getMyGamesCoachSummary(insights, prefs, forceRegen = false, { onStatus = null } = {}) {
   const lang = prefs.explainLang || 'english';
   const facts = buildAggregatedInsightsFacts(insights);
   const factsHash = mgShortHash(JSON.stringify(facts));
-  const cacheId = `mg_ai_${factsHash}_${lang}`;
+  const cacheId = `mg_ai_v18_${factsHash}_${lang}`;
   if (!forceRegen) {
     const cached = await mgGet('meta', cacheId);
-    if (cached && cached.text) {
-      return { text: cached.text, source: `${cached.source} (cached)`, cached: true, facts };
+    if (cached && cached.text && String(cached.source || '').startsWith('Gemini')) {
+      return { text: cached.text, source: `${cached.source} (cached)`, cached: true, facts, isFallback: false };
     }
   }
   const fallback = buildFallbackMyGamesCoach(facts, lang);
-  if (!prefs.apiKey || navigator.onLine === false) {
-    return { text: fallback, source: 'Facts-Based Fallback (offline / no API key)', cached: false, facts };
-  }
-
-  const model = (prefs.modelName || 'gemini-2.5-flash').trim();
   const langRule = lang === 'hinglish'
-    ? 'Write in clear, natural Hinglish (Hindi in Latin script).'
-    : 'Write in clear, concise English.';
+    ? 'Write in natural Roman Hindi (Hinglish) with English chess terms.'
+    : 'Write in friendly, plain English.';
 
-  const prompt = `You are a chess coach summarizing a player's multi-game insights strictly from the VERIFIED JSON below.
-HARD RULES:
+  const prompt = `You are a friendly chess coach summarizing a ~1000-rated blitz player's multi-game insights strictly from the VERIFIED JSON below.
+RULES:
 1. NEVER invent ANY chess move, opening, count, or percentage not explicitly present in the JSON below.
-2. Output 5 to 8 concise lines summarizing the stats, followed by exactly 3 bullet points (- ...) for "3 ghar ka kaam" / homework.
+2. Output 4 to 6 concise lines summarizing the stats, followed by 3 short bullet points (- ...) for homework.
 3. ${langRule}
 
 VERIFIED AGGREGATED FACTS JSON:
 ${JSON.stringify(facts)}`;
 
-  try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.apiKey.trim() },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 420, temperature: 0.2 }
-        })
-      }
-    );
-    if (resp.status === 429) {
-      return { text: fallback + '\n\n(Gemini rate limit 429 — showing facts-based fallback.)', source: 'Fallback (429)', cached: false, facts };
-    }
-    if (!resp.ok) {
-      return { text: fallback + `\n\n(Gemini HTTP ${resp.status} — showing facts-based fallback.)`, source: `Fallback (HTTP ${resp.status})`, cached: false, facts };
-    }
-    const data = await resp.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) return { text: fallback, source: 'Fallback (empty reply)', cached: false, facts };
-
-    await mgPut('meta', { id: cacheId, text, source: `Gemini (${model})`, ts: Date.now() });
-    return { text, source: `Gemini (${model})`, cached: false, facts };
-  } catch {
-    return { text: fallback + '\n\n(Network error contacting Gemini — showing facts-based fallback.)', source: 'Fallback (network)', cached: false, facts };
+  const gem = await callGeminiWithRetry(prompt, prefs, { maxOutputTokens: 420, temperature: 0.2, onStatus });
+  if (gem.ok) {
+    await mgPut('meta', { id: cacheId, text: gem.text, source: gem.source, ts: Date.now() });
+    return { text: gem.text, source: gem.source, cached: false, facts, isFallback: false, attempts: gem.attempts };
   }
+  return {
+    text: fallback,
+    source: 'Offline explanation',
+    cached: false,
+    facts,
+    isFallback: true,
+    authError: Boolean(gem.authError),
+    errorMsg: gem.errorMsg || '',
+    attempts: gem.attempts
+  };
 }
 
 async function saveMyGamesMistakesToSrs(positions) {
@@ -10253,7 +10809,7 @@ class MyGamesController {
       orientation: turnColor,
       turnColor,
       lastMove: undefined,
-      check: this.drillChess.inCheck(),
+      check: checkColorFor(this.drillChess),
       drawable: { autoShapes: [] },
       movable: { color: turnColor, dests: getDestsMap(this.drillChess) }
     });
@@ -10279,8 +10835,9 @@ class MyGamesController {
       playSound('success');
       this.drillCg?.set({
         fen: this.drillChess.fen(),
+        turnColor: this.drillChess.turn() === 'w' ? 'white' : 'black',
         lastMove: [orig, dest],
-        check: this.drillChess.inCheck(),
+        check: checkColorFor(this.drillChess),
         movable: { color: undefined, dests: new Map() },
         drawable: { autoShapes: [{ orig, dest, brush: 'green' }] }
       });
@@ -10352,9 +10909,12 @@ class MyGamesController {
     if (this.el.btnAi) this.el.btnAi.disabled = true;
     if (this.el.aiBody) this.el.aiBody.innerHTML = '<div class="muted">Generating verified coaching plan…</div>';
     try {
-      const res = await getMyGamesCoachSummary(this.lastInsights, this.getPrefs(), forceRegen);
+      const res = await getMyGamesCoachSummary(this.lastInsights, this.getPrefs(), forceRegen, {
+        onStatus: (msg) => { if (this.el.aiBody) this.el.aiBody.innerHTML = `<div class="muted">${escapeHtml(msg)}</div>`; }
+      });
       if (this.el.aiBody) {
-        this.el.aiBody.innerHTML = `${renderSafeMarkdown(res.text)}<div class="explain-meta"><span>Source: ${escapeHtml(res.source)}</span><span>Verified Stats Only</span></div>`;
+        this.el.aiBody.innerHTML = renderExplainHtml(res, { retryAttr: 'data-retry-mg-ai="1"', extraMeta: 'Verified Stats Only' });
+        this.el.aiBody.querySelector('[data-retry-mg-ai]')?.addEventListener('click', () => this.generateAiPlan(true));
       }
       return res;
     } finally {
@@ -10651,6 +11211,15 @@ window.RookWiseTestHooks = {
   hasStoredMateLine,
   filterMissedMates,
   describePieceMoveHint,
+  checkColorFor,
+  shouldRecheckBrilliantCandidate,
+  normalizeUsernameLoose,
+  levenshteinDistance,
+  findFuzzyUsernameMatch,
+  callGeminiWithRetry,
+  GEMINI_RETRY_CONFIG,
+  getExploreMoveExplanation,
+  parseRetryAfterMs,
   dbGet,
   dbPut,
   dbGetAll
