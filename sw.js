@@ -1,5 +1,5 @@
 // RookWise Service Worker (GPL-3.0) — v29: Master v18 (Contrast Fixes, Gemini Retry/Fallback, Better Explanations, Fuzzy Username, Before/After Toggle, Check Highlight, Brilliant Recheck & Explore)
-const CACHE_NAME = 'rookwise-v29';
+const CACHE_NAME = 'rookwise-v30';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -2683,9 +2683,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent-bright); margin: 4
         <div class="card">
           <div class="card-title">
             <span>App Version &amp; Cache</span>
-            <span class="status-pill" id="app-version-badge">v18</span>
+            <span class="status-pill" id="app-version-badge">v19</span>
           </div>
-          <p class="muted" style="margin-top:0;">RookWise PWA v18 (cache <code>rookwise-v29</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
+          <p class="muted" style="margin-top:0;">RookWise PWA v19 (cache <code>rookwise-v30</code>). Clearing cache refreshes app files without deleting your saved progress or settings.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-clear-cache" class="btn btn-sm btn-danger">Clear cache &amp; reload</button>
           </div>
@@ -4943,7 +4943,7 @@ class CoachController {
     });
   }
 
-  startFromFen(fen, { userColor = null, isCustom = true } = {}) {
+  startFromFen(fen, { userColor = null, isCustom = true, headerLabel = '', isOpponentMove = false } = {}) {
     const check = validateSetupFen(fen, Chess);
     if (!check.ok) return check;
     this.engine.cancelOwner('coach');
@@ -4952,9 +4952,12 @@ class CoachController {
     this.isCustomPosition = Boolean(isCustom && check.isCustom);
     this.startFen = this.isCustomPosition ? check.fen : null;
     this.chess = new Chess(check.fen);
-    this.playerColor = (userColor === 'white' || userColor === 'black')
-      ? userColor
-      : (this.chess.turn() === 'w' ? 'white' : 'black');
+    const normColor = (userColor === 'white' || userColor === 'w')
+      ? 'white'
+      : ((userColor === 'black' || userColor === 'b') ? 'black' : null);
+    this.playerColor = normColor || (this.chess.turn() === 'w' ? 'white' : 'black');
+    this.practiceHeaderLabel = String(headerLabel || '');
+    this.practiceIsOpponentMove = Boolean(isOpponentMove);
     this.moveRecords = [];
     this.selectedRec = null;
     this.lastCoachRec = null;
@@ -4973,11 +4976,13 @@ class CoachController {
     this._renderMoveList();
     this._syncCoachHelperButtons();
     this.cg.set({ fen: this.chess.fen(), orientation: this.playerColor, turnColor: this.chess.turn() === 'w' ? 'white' : 'black', lastMove: undefined, check: checkColorFor(this.chess), drawable: { autoShapes: [] } });
-    this._setFeedback(
-      null,
-      this.isCustomPosition ? 'Custom position' : 'New game started',
-      `Play as ${this.playerColor} from this position against Coach.`
-    );
+    const fbTitle = this.practiceHeaderLabel
+      || (this.isCustomPosition ? 'Custom position' : 'New game started');
+    const sideTitle = this.playerColor === 'white' ? 'White' : 'Black';
+    const fbBody = this.practiceIsOpponentMove
+      ? `Practicing opponent's move as ${sideTitle} against Coach.`
+      : `Play as ${sideTitle} from this position against Coach.`;
+    this._setFeedback(null, fbTitle, fbBody);
     this._persistGame();
     if (!this.gameOver) {
       const playerTurnCode = this.playerColor === 'white' ? 'w' : 'b';
@@ -5002,6 +5007,8 @@ class CoachController {
     this._stopClock();
     this.startFen = null;
     this.isCustomPosition = false;
+    this.practiceHeaderLabel = '';
+    this.practiceIsOpponentMove = false;
     this.chess.reset();
     this.moveRecords = [];
     this.selectedRec = null;
@@ -6049,6 +6056,7 @@ class ReviewController {
     this.el.btnStory.addEventListener('click', () => this.generateGameStory(true));
     this.el.btnPractice.addEventListener('click', () => {
       if (!this.reviewData) return;
+      this.exitExploreFromHere({ skipRender: true });
       const cur = this.curPly >= 0 ? this.reviewData.plies[this.curPly] : null;
       if (cur && isMissedMatePly(cur)) {
         if (hasStoredMateLine(cur)) {
@@ -6058,8 +6066,19 @@ class ReviewController {
         }
         return;
       }
-      const fen = this.curPly < 0 ? this.reviewData.startFen : this.reviewData.plies[this.curPly].fenBefore;
-      this.onPracticeFen(fen);
+      const cfg = resolveReviewPracticeConfig({
+        reviewData: this.reviewData,
+        curPly: this.curPly,
+        activeUserColor: this.activeUserColor,
+        learnFrom: this.learnFrom
+      });
+      if (!cfg || !cfg.fen) return;
+      this.onPracticeFen(cfg.fen, {
+        userColor: cfg.userColor,
+        headerLabel: cfg.headerLabel,
+        isOpponentMove: cfg.isOpponentMove,
+        isCustom: true
+      });
     });
     this.el.btnStartDrill.addEventListener('click', () => this.startMistakeDrill());
     this.el.btnDrillHint.addEventListener('click', () => this._showDrillHint());
@@ -6999,6 +7018,7 @@ class ReviewController {
     if (!p || !isMissedMatePly(p) || !hasStoredMateLine(p) || !p.fenBefore) return;
     const validated = buildValidatedMateLine(p.fenBefore, p.mateLineUci);
     if (!validated.uci.length) return;
+    this.exitExploreFromHere({ skipRender: true });
     this.branchActive = false;
     this.matePractice = {
       mode: 'practice',
@@ -7023,6 +7043,7 @@ class ReviewController {
     if (!p || !isMissedMatePly(p) || !hasStoredMateLine(p) || !p.fenBefore) return;
     const validated = buildValidatedMateLine(p.fenBefore, p.mateLineUci);
     if (!validated.uci.length) return;
+    this.exitExploreFromHere({ skipRender: true });
     this.branchActive = false;
     this.matePractice = {
       mode: 'viewer',
@@ -7288,6 +7309,7 @@ class ReviewController {
       this.el.explorePanel?.classList.add('hidden');
       return;
     }
+    this.engine?.cancelOwner?.('review');
     this.exploreState = null;
     this.el.explorePanel?.classList.add('hidden');
     if (!skipRender && this.reviewData) {
@@ -7723,6 +7745,7 @@ class ReviewController {
   }
 
   startMistakeDrill() {
+    this.exitExploreFromHere({ skipRender: true });
     const items = this._getDrillCandidates();
     if (!items.length) { showToast('No mistakes to drill for this side.'); return; }
     this.drillQueue = items;
@@ -7749,7 +7772,11 @@ class ReviewController {
     const moveNum = `${Math.floor(p.ply / 2) + 1}${p.color === 'w' ? '.' : '...'}`;
 
     const promptInfo = formatDrillPromptParts(p, this.activeUserColor);
-    this.el.drillTitle.textContent = `Mistake ${this.drillIdx + 1} / ${this.drillQueue.length}`;
+    const isOppDrill = Boolean((this.activeUserColor === 'w' || this.activeUserColor === 'b') && p.color !== this.activeUserColor);
+    const drillSideName = turnColor === 'white' ? 'White' : 'Black';
+    this.el.drillTitle.textContent = isOppDrill
+      ? `Practicing as ${drillSideName} - opponent's move (${this.drillIdx + 1} / ${this.drillQueue.length})`
+      : `Mistake ${this.drillIdx + 1} / ${this.drillQueue.length}`;
     this.el.drillProgress.textContent = `${this.drillSolved} solved`;
     this.el.drillPrompt.innerHTML = `${getBadgeSvg(p.label, 16)} On <strong>${moveNum}</strong> ${escapeHtml(promptInfo.actorText)} <strong>${escapeHtml(p.san)}</strong> (${LABELS[p.label].name}, -${p.winLoss}%). Find the best move for <strong>${turnColor === 'white' ? 'White' : 'Black'}</strong>!`;
     this.el.drillFeedback.classList.add('hidden');
@@ -8388,10 +8415,15 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 
 const engine = new StockfishEngine();
 const coach = new CoachController(engine, () => prefs);
-const review = new ReviewController(engine, () => prefs, (fen) => {
+const review = new ReviewController(engine, () => prefs, (fen, opts = {}) => {
   switchTab('coach');
-  coach.startFromFen(fen);
-  showToast('Loaded position into Coach!');
+  coach.startFromFen(fen, {
+    userColor: opts.userColor || null,
+    headerLabel: opts.headerLabel || '',
+    isOpponentMove: Boolean(opts.isOpponentMove),
+    isCustom: opts.isCustom !== false
+  });
+  showToast(opts.headerLabel ? `${opts.headerLabel}` : 'Loaded position into Coach!');
 });
 coach.onSaveReview = (rec, openNow) => {
   review.renderSavedList();
@@ -9484,6 +9516,39 @@ function findFuzzyUsernameMatch(headers, savedUsername) {
     }
   }
   return best || { color: null, matchedName: '', savedUsername: '', distance: null };
+}
+
+function resolveReviewPracticeConfig({ reviewData, curPly, activeUserColor, learnFrom } = {}) {
+  if (!reviewData) return null;
+  const knownUser = (activeUserColor === 'w' || activeUserColor === 'b') ? activeUserColor : null;
+  if (typeof curPly === 'number' && curPly >= 0 && reviewData.plies && reviewData.plies[curPly]) {
+    const p = reviewData.plies[curPly];
+    const fen = p.fenBefore || reviewData.startFen;
+    const fenTurn = String(fen || '').split(' ')[1];
+    const sideCode = (p.color === 'w' || p.color === 'b')
+      ? p.color
+      : (fenTurn === 'b' ? 'b' : 'w');
+    const userColor = sideCode === 'w' ? 'white' : 'black';
+    const sideName = sideCode === 'w' ? 'White' : 'Black';
+    const isOpponentMove = Boolean(knownUser && sideCode !== knownUser);
+    const headerLabel = isOpponentMove
+      ? `Practicing as ${sideName} - opponent's move`
+      : `Practicing as ${sideName}`;
+    return { fen, userColor, sideCode, isOpponentMove, headerLabel, learnFrom: learnFrom || 'my' };
+  }
+  const fen = reviewData.startFen || STANDARD_START_FEN;
+  const fenTurn = String(fen || '').split(' ')[1];
+  const sideCode = knownUser || (fenTurn === 'b' ? 'b' : 'w');
+  const userColor = sideCode === 'w' ? 'white' : 'black';
+  const sideName = sideCode === 'w' ? 'White' : 'Black';
+  return {
+    fen,
+    userColor,
+    sideCode,
+    isOpponentMove: false,
+    headerLabel: `Practicing as ${sideName}`,
+    learnFrom: learnFrom || 'my'
+  };
 }
 /* === PURE LOGIC END === */
 
@@ -11220,6 +11285,7 @@ window.RookWiseTestHooks = {
   GEMINI_RETRY_CONFIG,
   getExploreMoveExplanation,
   parseRetryAfterMs,
+  resolveReviewPracticeConfig,
   dbGet,
   dbPut,
   dbGetAll
